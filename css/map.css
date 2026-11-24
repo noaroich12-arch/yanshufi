@@ -1,0 +1,80 @@
+/* map.css: מפת האוצר, מפת המסע, האותיות וטולי */
+/* ===== מפת אוצר ועמוד בית ===== */
+.welcome .bubble{font-size:1.05em}
+.btn.big{font-size:1.25em;padding:16px 30px}
+.mapwrap{background:#fff;border:3px solid var(--line);border-radius:28px;padding:10px;margin:14px 0;text-align:center}
+.tmap{width:100%;max-width:900px;height:auto;display:block;margin:0 auto}
+.mstn{cursor:pointer}
+.mstn:hover circle,.mstn:focus circle{filter:brightness(1.06)}
+.mstn:hover{transform-box:fill-box}
+.pulse{animation:pulseR 1.8s ease-in-out infinite;transform-origin:center;transform-box:fill-box}
+@keyframes pulseR{50%{opacity:.25;transform:scale(1.15)}}
+.hometiles{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:14px 0}
+@media (max-width:560px){.hometiles{grid-template-columns:repeat(2,1fr)}}
+.htile{background:#fff;border:3px solid var(--line);border-radius:22px;padding:14px 8px;display:flex;flex-direction:column;align-items:center;gap:6px;color:var(--ink);font-size:1.05em}
+.htile span{font-size:2.4em;line-height:1.1}
+.htile:hover{border-color:var(--accent)}
+.sthead{display:flex;gap:18px;align-items:center}
+.bigdot{width:110px;height:110px;flex-shrink:0;border-radius:50%;background:#fff4e2;border:6px solid var(--accent);display:flex;align-items:center;justify-content:center;font-size:3em}
+.howbox{background:#fff;border:3px solid rgba(0,0,0,.08);border-radius:20px;padding:14px 18px;margin:14px 0}
+.howbox h3{margin:0 0 8px}
+.tulibox{display:flex;gap:14px;align-items:center;background:#f3fbef;border-color:#bfe3b0}
+/* ===== מפת המסע ===== */
+.guide summary{cursor:pointer;font-size:1.15em;padding:4px 0}
+.gitems p{margin:10px 0}
+.glist{margin:6px 0 10px;padding-right:22px}
+.glist li{margin:6px 0}
+.qrow{margin-top:8px}
+.maptitle{text-align:center;font-size:1.6em;margin:26px 0 6px}
+.trail{position:relative;padding-bottom:6px}
+.trail:before{content:"";position:absolute;right:46px;top:10px;bottom:10px;border-right:8px dashed #d9c39a;z-index:0}
+.tflag{position:relative;z-index:1;margin:22px 0;background:#fff4c2;border:3px dashed #e0b400;border-radius:18px;padding:12px 18px;font-weight:bold;text-align:center;font-size:1.05em}
+.tflag.start,.tflag.end{background:#fff;border-style:solid;border-color:var(--accent);font-size:1.15em}
+.stn{display:flex;gap:14px;align-items:flex-start;position:relative;z-index:1;margin:20px 0}
+.dot{width:100px;height:100px;flex-shrink:0;border-radius:50%;border:6px solid #fff;box-shadow:0 3px 10px rgba(0,0,0,.15);font-size:2.5em;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1}
+.dot small{font-size:.38em;font-weight:bold;color:var(--soft);margin-top:2px}
+.stn.done .dot{border-color:var(--ok);color:var(--ok);font-weight:bold}
+.stn.cur .dot{border-color:var(--accent);animation:glow 2s ease-in-out infinite}
+@keyframes glow{50%{box-shadow:0 0 0 10px rgba(224,138,46,.25)}}
+.stn.future{opacity:.62}
+.scard{flex:1;min-width:0;border-radius:22px;border:3px solid rgba(0,0,0,.08);padding:12px 16px}
+.stn.cur .scard{border-color:var(--accent)}
+.shead{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;cursor:pointer}
+.stitle{font-size:1.2em}
+.ssub{margin-top:4px}
+.here{background:var(--accent);color:#fff;border-radius:12px;padding:2px 10px;font-size:.85em;font-weight:bold;white-space:nowrap}
+.donebadge{background:#d7f0e0;color:#1d5e3a;border-radius:12px;padding:2px 10px;font-size:.85em;font-weight:bold}
+.soon{background:#eee6d8;border-radius:12px;padding:2px 10px;font-size:.85em}
+.chev{font-size:1.2em;color:var(--soft)}
+.sbody{margin-top:10px;border-top:2px dashed rgba(0,0,0,.12);padding-top:6px}
+.sbody h4{margin:14px 0 6px;font-size:1.1em}
+.gchips{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
+.gchip{background:#fff;border:3px solid var(--line);border-radius:16px;padding:10px;text-align:right;color:var(--ink);display:flex;flex-direction:column;gap:4px;font-size:.95em}
+.gchip span{color:var(--soft);font-size:.9em}
+.gchip.on{border-color:var(--accent);background:#fff4e2}
+.fcard{background:#fffdf5;border:4px solid #f3d8ae;border-radius:24px;padding:18px;margin:10px auto;max-width:640px;box-shadow:0 4px 0 #ecd2a4}
+.sboxes .chunks{gap:10px}
+.sboxes .ch{border:3px solid #b8d4f5;border-radius:14px;padding:4px 10px;background:#f4f9ff}
+/* ===== האותיות ===== */
+.lgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:10px;direction:ltr;margin-top:12px}
+.ltl{background:#fff;border:3px solid #b8d4f5;border-radius:16px;padding:10px;font-family:Verdana,Arial;font-size:1.6em;color:var(--ink)}
+.ltl b{font-size:1.25em}
+.ltl.seen{background:#e1efff}
+.lcard{text-align:center}
+.lbig{display:flex;justify-content:center;gap:40px;direction:ltr;font-family:Verdana,Arial;font-size:7em;font-weight:bold;line-height:1.1;color:#1f3d7a}
+.lname{font-size:1.4em}
+.lsnd{font-size:1.2em;display:flex;flex-direction:column;gap:6px;align-items:center;margin:8px 0}
+.lex{display:flex;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap;margin-top:10px}
+.small2{padding:8px 14px;min-width:0;font-size:.85em}
+/* ===== טולי ===== */
+.tiny.tulib{background:#eaf7e4;border:2px solid #9fd38a;border-radius:12px;color:#2b4a1f;text-decoration:none;padding:6px 14px;font-size:.95em;font-weight:bold}
+.tulifab{position:fixed;left:18px;bottom:18px;width:74px;height:74px;border-radius:50%;background:#dff3d6;border:4px solid #9fd38a;font-size:40px;line-height:1;overflow:hidden;z-index:44;display:none;box-shadow:0 4px 12px rgba(0,0,0,.15);padding:0}
+body.hasTuli .tulifab{display:block}
+#app .tulib,#app .tulihint{display:none !important} /* עזרה של טולי רק דרך הציור שלה בפינה, אחיד בכל המסכים */
+.morepill{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#fff8d6;border:3px solid #e0b400;border-radius:30px;
+  padding:6px 18px;font-size:1em;font-weight:bold;color:#3a2e00;z-index:45;white-space:nowrap;box-shadow:0 4px 14px rgba(0,0,0,.2);cursor:pointer;
+  font-family:inherit;animation:bob 1.6s ease-in-out infinite;max-width:calc(100vw - 40px)}
+@keyframes bob{0%,100%{transform:translate(-50%,0)}50%{transform:translate(-50%,-7px)}}
+@keyframes bobside{0%,100%{transform:translate(0,0)}50%{transform:translate(0,-7px)}}
+.tulipeek{position:fixed;left:18px;bottom:104px;max-width:340px;background:#fff;border:3px solid #9fd38a;border-radius:20px;padding:14px;z-index:46;box-shadow:0 6px 18px rgba(0,0,0,.18);animation:popin .35s;font-size:1em}
+.tf{min-width:200px;font-size:1.2em}
