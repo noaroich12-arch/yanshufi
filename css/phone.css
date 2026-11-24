@@ -1,0 +1,27 @@
+/* phone.css: התאמות לטלפון */
+/* ---------- טלפון: שום דבר לא רחב מהמסך, כפתורים וטקסט גדולים ---------- */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{overflow-x:hidden}
+img,svg,video,canvas{max-width:100%}
+@media (max-width:640px){
+  /* הפס העליון עטף לשורות במקום לצאת מהמסך (זה מה שגרם לטלפון לכווץ את כל הדף) */
+  .top{flex-wrap:wrap;gap:6px;padding:8px 10px;position:static}
+  .top h1{flex:1 1 55%;min-width:0;font-size:1.05em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .top .owl{font-size:1.3em!important}
+  .small{min-height:46px;min-width:46px;padding:6px 12px}
+  #app{padding:10px}
+  .card{padding:16px;border-radius:18px}
+  .btn{min-height:52px}
+  .opt{min-width:0}
+  .row{gap:10px}
+  .text{font-size:1.7em;line-height:1.9}
+  .ladder{font-size:1.9em}
+  .node{width:calc(50% - 8px)}
+  /* הכפתור הירוק של טולי והכפתור הצהוב לא יושבים אחד על השני */
+  .tulifab{width:60px;height:60px;font-size:32px;left:10px;bottom:10px}
+  .morepill{left:auto;right:10px;transform:none;bottom:12px;max-width:calc(100% - 90px);animation-name:bobside}
+  .say{gap:10px}
+  .say .owl{font-size:2.3em}
+  .mapwrap{display:none}
+  .stlist{display:grid;gap:10px;margin:14px 0}
+}

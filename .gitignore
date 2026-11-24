@@ -4,3 +4,6 @@
 *.md
 *.pyw
 probe.js
+
+__pycache__/
+*.pyc

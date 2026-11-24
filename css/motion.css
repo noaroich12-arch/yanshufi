@@ -1,0 +1,7 @@
+/* motion.css: למי שביקש במערכת ההפעלה פחות תנועה: מבטלים אנימציות קישוט (קונפטי, פעימות, קפיצות).
+   אנימציות שהמשחק תלוי בהן (בלונים שעולים, נשימה מודרכת) נשארות, ולכן ב-<html> יש class="keep-motion"
+   שמבטל את הכלל הכללי של a11y-base.css. */
+@media (prefers-reduced-motion: reduce) {
+  .shake, .bounce, .pulse, .plus, .confetti, .pop .card, .tulipeek, .morepill, .btn.mic.on, .stn.cur .dot { animation: none !important; }
+  .confetti { display: none; }
+}
