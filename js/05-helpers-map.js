@@ -111,6 +111,7 @@ function goMap(){
         <button class="htile" data-act="showNest()"><span>🦉</span><b>הקן והארון</b></button>
         <button class="htile" data-act="showTools()"><span>🧰</span><b>המילים שלי</b></button>
         <button class="htile" data-act="showWheel()"><span>🎡</span><b>גלגל המזל</b></button>
+        <button class="htile" style="grid-column:1/-1;background:#e1efff" data-act="${introOn("simfile","showSimFile()")}"><span>📄</span><b>מילים דומות אך שונות</b></button>
       </div>`;
   if(location.hostname==="localhost") h += `<div class="row"><button class="btn ghost" data-act="sendToWeb()">📤 להעביר את ההתקדמות לגרסה באינטרנט</button></div>`;
   $app.innerHTML = h; window.scrollTo(0,0);
