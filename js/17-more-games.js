@@ -63,7 +63,7 @@ function stationIntro(id){
     <div class="card intro">
       <div style="text-align:center"><div class="bigdot" style="margin:0 auto">${c.e}</div><h2 style="margin:10px 0 4px">תחנה ${i}: ${c.t}</h2><p style="font-size:1.1em;margin:0">${c.sub}</p></div>
       <div class="howbox"><h3>🧭 מה עושים בתחנה?</h3><div style="font-size:1.12em;line-height:1.9">${what}</div></div>
-      <div class="howbox tulibox"><span style="font-size:2.2em">🐛</span><div><b>נתקעת?</b> למטה בצד יש כפתור ירוק עגול: זו טולי התולעת. לוחצים עליה, והיא מסבירה בדיוק את מה שמולך. ואם טועים פעמיים, היא מציעה עזרה בעצמה.</div></div>
+      <div class="howbox tulibox"><span style="font-size:2.2em">🐛</span><div><b>נתקעת?</b> לוחצים על הכפתור הירוק 🐛 למטה, וטולי עוזרת.</div></div>
       <p style="text-align:center">⭐ על כל תשובה נכונה: כוכב ובלוט לינשופי. אין שעון ואין לחץ.</p>
       <div class="row"><button class="btn big" data-act="showStation('${id}',true)">יאללה, נכנסים לתחנה ←</button></div>
       <p style="text-align:center;margin-top:14px"><label style="cursor:pointer"><input type="checkbox" style="width:22px;height:22px;vertical-align:middle" data-change="setSkipStIntro(this.checked)"> בפעם הבאה לדלג על ההסבר הזה</label></p>
@@ -175,7 +175,7 @@ function showIntroG(id, idx){
     <div class="card intro" style="background:${s.bg}">
       <div style="text-align:center">${sis(g.sis,2.2)}<h2 style="margin:8px 0">${g.e} ${g.name}</h2>${g.d?`<p style="font-size:1.1em">${g.d}</p>`:""}</div>
       <div class="howbox"><h3>🧭 מה עושים כאן?</h3><div style="font-size:1.12em;line-height:1.9">${HOW[id]||g.d}</div></div>
-      <div class="howbox tulibox"><span style="font-size:2.2em">🐛</span><div><b>נתקעת?</b> למטה בצד יש כפתור ירוק עגול: זו טולי התולעת. לוחצים עליה, והיא מסבירה בדיוק את מה שמולך. ואם טועים פעמיים, היא מציעה עזרה בעצמה.</div></div>
+      <div class="howbox tulibox"><span style="font-size:2.2em">🐛</span><div><b>נתקעת?</b> לוחצים על הכפתור הירוק 🐛 למטה, וטולי עוזרת.</div></div>
       <p style="text-align:center">⭐ על כל תשובה נכונה: כוכב ובלוט לינשופי. בסוף המשחק: מדבקה לאלבום. אין שעון ואין לחץ.</p>
       <div class="row"><button class="btn big" data-act="runIntro(${idx})">יאללה, מתחילים ←</button></div>
       <p style="text-align:center;margin-top:14px"><label style="cursor:pointer"><input type="checkbox" style="width:22px;height:22px;vertical-align:middle" data-change="setSkipIntro('${id}',this.checked)"> בפעם הבאה לדלג על ההסבר של המשחק הזה</label></p>

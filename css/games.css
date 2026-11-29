@@ -97,3 +97,8 @@
 .scope-warn{color:#8a4b00;font-weight:bold;text-align:right}
 .tile.nofit{border-style:dashed}
 
+
+/* הסבר קצר ועוד הסבר (js/18j-explain-more.js) */
+.more{margin:8px 0;text-align:center}
+.more-body{text-align:right;margin-top:8px}
+.more-body[hidden]{display:none}
