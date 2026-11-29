@@ -1,0 +1,16 @@
+{
+  "name": "המסע של ינשופי",
+  "short_name": "ינשופי",
+  "description": "משחק ללימוד קריאה באנגלית",
+  "lang": "he",
+  "dir": "rtl",
+  "start_url": "./%D7%94%D7%9E%D7%A1%D7%A2%20%D7%A9%D7%9C%20%D7%99%D7%A0%D7%A9%D7%95%D7%A4%D7%99.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#fbf6ec",
+  "theme_color": "#fff3d6",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}
