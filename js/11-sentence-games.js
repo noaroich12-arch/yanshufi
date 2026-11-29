@@ -61,7 +61,7 @@ function startGrTopic(i){
   drawGrammar();
 }
 /** כרטיס ההסבר של חוק הדקדוק של הנושא הנוכחי. */
-function grRuleCard(){ const t=GR.topic; return `<div class="card" style="background:#f6f1ff">${sisSay("dikduka",`<b>${gIcon(t)} ${gName(t)}</b> &nbsp;${gEn(t)}<br>${t.rule}`)}<div class="row"><button class="btn" data-act="${act(()=>{GR.showRule=false;drawGrammar()})}">הבנתי, לתרגול ←</button></div></div>`; }
+function grRuleCard(){ const t=GR.topic, short=grammarShort(t); return `<div class="card" style="background:#f6f1ff">${sisSay("dikduka",`<b>${gIcon(t)} ${gName(t)}</b> &nbsp;${gEn(t)}<br>${short||t.rule}`)}${short?moreBox(t.rule):""}<div class="row"><button class="btn" data-act="${act(()=>{GR.showRule=false;drawGrammar()})}">הבנתי, לתרגול ←</button></div></div>`; }
 /** מצייר את השאלה הנוכחית בדקדוק, או את ההסבר, או את הסיכום. */
 function drawGrammar(){
   if(GR.showRule){ $app.innerHTML=gameTop("dikduka","משפטים חכמים")+grRuleCard(); window.scrollTo(0,0); return; }

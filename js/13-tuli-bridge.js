@@ -24,13 +24,13 @@ function tuliTarget(){
       if(st.t==="ladder") return {w:S.L.ladder[S.li2]};
       if(st.t==="read") return {s:st.r[0], he:st.r[1]};
       if(st.t==="para") return {s:S.L.para[S.pi][0], he:S.L.para[S.pi][1]};
-      return {rule:S.L.rule};
+      return {rule:S.L.rule, ruleShort:ruleShort(S.L)};
     }
-    if(ACTIVE==="grammar" && GR && GR.qs && GR.qs[GR.i]) return {x:GR.qs[GR.i].x, rule:GR.topic&&GR.topic.rule};
+    if(ACTIVE==="grammar" && GR && GR.qs && GR.qs[GR.i]) return {x:GR.qs[GR.i].x, rule:GR.topic&&GR.topic.rule, ruleShort:grammarShort(GR.topic)};
     if(ACTIVE==="tuli" && TQ && TQ.qs[TQ.i]) return {x:TQ.qs[TQ.i].x, say:TQ.qs[TQ.i].say};
     if(ACTIVE==="bridge" && BR) return brTarget();
     if(ACTIVE==="qz" && QZ && QZ.items[QZ.i]) return {tip:(QZ.items[QZ.i].tip||QZ.intro||"קראי שוב לאט, ונסי לפסול קודם את התשובות שבטוח לא נכונות.")+(QZ.items[QZ.i].hint?"<br>"+QZ.items[QZ.i].hint:"")};
-    if(ACTIVE==="simfile" && SIM && SIM.it) return {tip:"הסתכלי קודם על האותיות הצהובות: הן מה שמבדיל בין המילים בצ'אנק. אמרי כל מילה בשקט לעצמך, ושימי לב איך היא נשמעת. לא בטוחה? אפשר ללחוץ על 🔊 ולשמוע, וטעות היא רק ניסיון 🙂"};
+    if(ACTIVE==="simfile" && SIM && SIM.it) return {tip:"הסתכלי על האותיות הצהובות: הן מה שמבדיל בין המילים. לא בטוחה? לחצי על 🔊 ושמעי. טעות היא רק ניסיון 🙂"};
     if(ACTIVE==="nonsense" && NWS && NWS.ws[NWS.i]) return {w:NWS.ws[NWS.i]};
     // נחשים וסולמות: המילה שמולך עכשיו (ולא המילה הקודמת שהושמעה)
     if(ACTIVE==="startSL" && SLG){
@@ -123,21 +123,22 @@ function tuliHelpHTML(tg){
     h+=syls ? sylHTML(syls) : chunksHTML(w, L?L.focus:(v||""), true);
     h+=`<div class="row"><button class="btn alt" data-act="speakSlow('${w}',this)">🐢 לאט מאוד, צליל אחרי צליל</button><button class="btn ghost" data-act="${act((p0)=>{slowTok++;speak(p0,0.9)}, w)}">🔊 רגיל</button></div>`;
     if(he) h+=`<div class="arbox" style="font-size:1.2em;text-align:center"><b>פירוש:</b> ${he}</div>`;
-    if(L) h+=`<div class="arbox"><b>החוק שעוזר כאן</b>, מהשלב ${bidiT(L.title)}:<br>${L.rule}</div>`;
+    if(L) h+= ruleShort(L) ? `<div class="arbox"><b>החוק שעוזר כאן:</b><br>${ruleShort(L)}</div>${moreBox(`<b>מהשלב ${bidiT(L.title)}:</b><br>${L.rule}`)}`
+      : `<div class="arbox"><b>החוק שעוזר כאן</b>, מהשלב ${bidiT(L.title)}:<br>${L.rule}</div>`;
     else if(v && ANCHOR[v]) h+=`<div class="arbox">התנועה כאן היא <bdi class="en">${v}</bdi>, כמו ב-<bdi class="en">${ANCHOR[v][0]}</bdi>. <button class="tiny" data-act="speak('${ANCHOR[v][0]}',0.6)">🔊</button></div>`;
   } else if(tg.s){
     const parts=autoCue(tg.s), clean=tg.s.replace(/\s*\/\s*/g," ");
-    h+=tuliSay("משפט שלם מתערבל? קוראים <b>חלק אחד</b>, עוצרים, נושמים, ורק אז החלק הבא. העין נחה בכל קו. לחיצה על חלק משמיעה רק אותו.");
+    h+=tuliSay("משפט מתערבל? קוראים <b>חלק אחד</b>, עוצרים, ואז החלק הבא. לחיצה על חלק משמיעה אותו.");
     h+=`<div class="cue">${parts.map(p=>`<span data-act="${act((p0)=>{speak(p0,0.6)}, p.replace(/`/g,""))}" style="cursor:pointer">${p}</span>`).join(" ")}</div>`;
     h+=`<div class="row"><button class="btn alt" data-act="speak(\`${clean}\`,0.55)">🐢 כל המשפט לאט</button></div>`;
     if(tg.he) h+=`<div class="arbox" style="font-size:1.15em"><b>פירוש:</b> ${tg.he}</div>`;
     if(tg.extra) h+=tg.extra;
   } else if(tg.x){
     h+=tuliSay(tg.x)+(tg.say?`<div class="row"><button class="btn alt" data-act="${act((p0)=>{speak(p0,0.6)}, tg.say.replace(/'/g,""))}">🔊 להקשיב</button></div>`:"");
-    if(tg.rule) h+=`<div class="arbox"><b>החוק:</b> ${tg.rule}</div>`;
+    if(tg.rule) h+= tg.ruleShort ? `<div class="arbox"><b>החוק:</b> ${tg.ruleShort}</div>${moreBox(tg.rule)}` : `<div class="arbox"><b>החוק:</b> ${tg.rule}</div>`;
   } else if(tg.tip){ h+=tuliSay(tg.tip);
   } else {
-    h+=tuliSay("אני כאן 🐛 כשמשהו מבלבל: אפשר להקשיב שוב 🔊, לקרוא לאט יותר, או לדלג ולחזור אחר כך. אין לחץ, וכל ניסיון מלמד.");
+    h+=tuliSay("אני כאן 🐛 אפשר להקשיב שוב 🔊, לקרוא לאט, או לדלג. אין לחץ.");
   }
   return h;
 }

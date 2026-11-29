@@ -65,14 +65,17 @@ function stepCardHTML(st){
 
 /** כרטיס החוק של השלב: ההסבר, מילות עוגן, דוגמה והשוואה לערבית. */
 function stepRuleHTML(){
-  const L=S.L;
-  return `<div class="card">${owlSay("<b>החוק של השלב:</b><br>"+L.rule)}
-      <p class="hint" style="margin-top:16px"><b>מילות עוגן:</b> מילים שאת כבר מכירה, ויש בהן בדיוק את הצליל הזה. לחצי והקשיבי לאות המסומנת.</p>
+  const L=S.L, short=ruleShort(L);
+  const arabic=(L.ar||ARABIC[L.focus])?`<div class="arbox"><b>${L.arTitle||"הכי קרוב בערבית ובעברית"}:</b> ${L.ar||ARABIC[L.focus]}</div>`:"";
+  // שורה אחת ברורה בהתחלה. ההסבר המלא (והשוואה לערבית) נפתחים בכפתור "עוד הסבר"
+  return `<div class="card">${owlSay("<b>החוק של השלב:</b><br>"+(short||L.rule))}
+      <p class="hint" style="margin-top:16px"><b>מילות עוגן:</b> לחצי והקשיבי לאות המסומנת.</p>
       ${anchorsRow(L.focus, L.anchors)}
-      ${(L.ar||ARABIC[L.focus])?`<div class="arbox"><b>${L.arTitle||"הכי קרוב בערבית ובעברית"}:</b> ${L.ar||ARABIC[L.focus]}</div>`:""}
+      ${short?"":arabic}
       ${wordHTML(L,L.ex)}
       <p class="hint">${(L.words.find(x=>x[0]===L.ex)||[])[2]?"":"מתחת לכל אות כתוב איך היא נשמעת. מחברים את הצלילים לאט, ואז מהר."}</p>
       <div class="row"><button class="btn alt" data-act="speak('${L.ex}',0.55)">🔊 הקשבה</button></div>
+      ${short?moreBox(`<div class="arbox"><b>ההסבר המלא:</b><br>${L.rule}</div>${arabic}`):""}
       <div class="row"><button class="btn" data-act="next()">יאללה, מתחילים ←</button></div></div>`;
 }
 
