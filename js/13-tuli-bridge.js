@@ -30,6 +30,7 @@ function tuliTarget(){
     if(ACTIVE==="tuli" && TQ && TQ.qs[TQ.i]) return {x:TQ.qs[TQ.i].x, say:TQ.qs[TQ.i].say};
     if(ACTIVE==="bridge" && BR) return brTarget();
     if(ACTIVE==="qz" && QZ && QZ.items[QZ.i]) return {tip:(QZ.items[QZ.i].tip||QZ.intro||"קראי שוב לאט, ונסי לפסול קודם את התשובות שבטוח לא נכונות.")+(QZ.items[QZ.i].hint?"<br>"+QZ.items[QZ.i].hint:"")};
+    if(ACTIVE==="simfile" && SIM && SIM.it) return {tip:"הסתכלי קודם על האותיות הצהובות: הן מה שמבדיל בין המילים בצ'אנק. אמרי כל מילה בשקט לעצמך, ושימי לב איך היא נשמעת. לא בטוחה? אפשר ללחוץ על 🔊 ולשמוע, וטעות היא רק ניסיון 🙂"};
     if(ACTIVE==="nonsense" && NWS && NWS.ws[NWS.i]) return {w:NWS.ws[NWS.i]};
     // נחשים וסולמות: המילה שמולך עכשיו (ולא המילה הקודמת שהושמעה)
     if(ACTIVE==="startSL" && SLG){

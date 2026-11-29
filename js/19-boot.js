@@ -41,7 +41,7 @@ if(save.wallet===undefined) save.wallet=save.total||0; // כוכבים שנאס�
     window[name]=function(...a){ ACTIVE=val; tuliMiss=0; closePeek(); document.body.classList.toggle("hasTuli",!!val); return f.apply(this,a); }; };
   set("startLevel","level"); set("startGrammar",null); set("startGrTopic","grammar"); set("startTuliQuiz","tuli");
   ["startMemory","startMissing","startBaskets","startBalloons","startBuild","startPyramid","startSL","startPairs","startQuiz"].forEach(n=>set(n,n));
-  ["goMap","showGames","showNest","showWardrobe","showAlbum","showBank","showWheel","showBridge","showRS","showStation","showGuide","showTools"].forEach(n=>set(n,null));
+  ["goMap","showGames","showNest","showWardrobe","showAlbum","showBank","showWheel","showBridge","showRS","showStation","showGuide","showTools","showSimFile"].forEach(n=>set(n,null));
   // יוצאים מהתחנה (למפה, לתחנה אחרת או לגן המשחקים): המשחקים חוזרים לקחת מילים מכל מה שנלמד
   ["goMap","showGames","showStation","stationIntro","showTexts","showBank","showTools"].forEach(n=>{ const f=window[n]; if(typeof f!=="function") return;
     window[n]=function(...a){ SCOPE_W=null; return f.apply(this,a); }; });
@@ -75,7 +75,7 @@ const NAV_FNS=["goMap","startLevel","startPairs","showNest","showBank","startQui
   "startBalloons","startBuild","startPyramid","startGrammar","startGrTopic","startSL","showAlbum","showShop","showWardrobe","showWheel",
   "startTuliQuiz","showBridge","showRS","startText","showLetters","startLGame","startNonsense","startSoundBox","startChain","startSort",
   "showChants","startChant","startCards","startMeaning","startComplete","startConnect","startRestate","stationIntro","showStation",
-  "showGuide","showTools","showIntroG","showTexts"];
+  "showGuide","showTools","showIntroG","showTexts","showSimFile"];
 /** כתובת של מסלול: המפה בלי תוספת, אחרת #s= עם המסלול. */
 function navURL(route){ return route[0]==="goMap" ? location.pathname+location.search : "#s="+encodeURIComponent(JSON.stringify(route)); }
 NAV_FNS.forEach(n=>{ const f=window[n]; if(typeof f!=="function") return;
