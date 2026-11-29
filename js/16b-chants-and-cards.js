@@ -121,8 +121,8 @@ function startRestate(st){
 }
 // משחקים חדשים בגן המשחקים
 GAMES.push(
- {id:"nonsense",e:"🔊❓",name:"מילות תפל",sis:"tzlila",run:"startNonsense()",d:"מילים שלא קיימות, כמו zop. אי אפשר לנחש, אז מאמנים פענוח אמיתי. מקליטים ומשווים."},
- {id:"sbox",e:"📦",name:"קופסאות צלילים",sis:"tzlila",run:"startSoundBox()",d:"שומעים מילה וסופרים כמה צלילים יש בה. ואז היא מתחלקת לקופסאות."},
+ {id:"nonsense",e:"🔊❓",name:"מילות תפל",sis:"tzlila",run:"startNonsense()",d:"מילים שלא קיימות, כמו zop. קוראים צליל אחרי צליל."},
+ {id:"sbox",e:"📦",name:"קופסאות צלילים",sis:"tzlila",run:"startSoundBox()",d:"שומעים מילה וסופרים כמה צלילים יש בה."},
  {id:"chain",e:"⛓️",name:"שרשרת מילים",sis:"otiya",run:"startChain()",d:"משנים אות אחת, למשל מ-cat ל-hat. בוחרים את המילה ששמעת."},
  {id:"sort",e:"🗂️",name:"מיון מילים",sis:"otiya",run:"startSort()",d:"ממיינים מילים לשתי קבוצות לפי הצליל. בכל סיבוב זוג אחר."},
  {id:"chants",e:"🎵",name:"שירי קריאה",sis:"zrima",run:"showChants()",d:"חרוזים מצחיקים. קודם הד: שומעים וחוזרים, ואז קוראים יחד."}
