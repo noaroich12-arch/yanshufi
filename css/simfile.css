@@ -1,0 +1,24 @@
+/* simfile.css: העיצוב של "מילים דומות מהקובץ" (בחירת צ'אנקים ומבחן). */
+.smk{background:#ffe94d;color:#1f1a14;border-radius:4px;padding:0 2px}
+.smiss{background:#ffd9d2;color:#8a1c0c;border-radius:4px;padding:0 2px;font-weight:bold}
+.sim-q{text-align:center;font-size:1.15em;font-weight:bold;margin:4px 0 10px}
+.sim-he{font-size:1.6em;text-align:center;margin:8px 0}
+.sim-note{background:#fff4c2;border:2px solid #e0b400}
+.sim-up{position:relative;cursor:pointer;display:inline-block}
+.sim-up:focus-within{outline:4px solid var(--focus,#1b5fa8);outline-offset:3px}
+.sim-file{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.sim-list{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.sim-chunk{display:flex;align-items:center;gap:12px;border:2px solid var(--line);border-radius:16px;padding:10px 14px;background:#fff;cursor:pointer;font-size:1.1em}
+.sim-chunk input{width:44px;height:44px;flex-shrink:0;accent-color:#1f6b4a}
+.btn .hint{color:#1f1a14}
+.sim-words{display:flex;flex-wrap:wrap;gap:4px 16px;direction:ltr}
+#simArea .slots{flex-wrap:wrap}
+#simArea .slot{min-width:48px;height:60px;font-size:1.8em;text-align:center}
+.sim-new{background:#e6f5ec;border:2px solid var(--ok);border-radius:10px;padding:0 8px;font-size:.8em;font-weight:bold}
+.sim-match{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:10px 0}
+.sim-col{display:flex;flex-direction:column;gap:10px}
+.sim-col .opt{width:100%}
+.sim-col .opt.sel{outline:4px solid var(--accent);background:#fff4e2}
+.sim-weak{text-align:right;background:#fffaf2;border:2px solid #f3d8ae;border-radius:18px;padding:10px 16px;margin:10px 0}
+.sim-weak p{margin:6px 0;font-size:1.1em}
+@media (max-width:520px){ .sim-match{gap:8px} .sim-col .opt{font-size:.95em;padding:10px 6px} }
