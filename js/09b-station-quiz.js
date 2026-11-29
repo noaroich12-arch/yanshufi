@@ -127,7 +127,6 @@ function showGames(){
     <div class="tiles">${GAMES.map(g=>{ const s=SISTERS[g.sis]; return `<button class="tile" style="background:${s.bg}" data-act="${g.id==="bridge"?actFrom(g.run):introOn(g.id,g.run)}">
       <span class="e">${g.e}</span><b>${g.name}</b><span>${sis(g.sis,.8)} עם ${s.name}</span><span style="color:var(--ink);font-size:.95em">${g.d}</span></button>`; }).join("")}</div>
     <div class="tiles" style="margin-top:14px">
-      <button class="tile" style="background:#e1efff" data-act="${introOn("simfile","showSimFile()")}"><span class="e">📄</span><b>מילים דומות מהקובץ</b><span class="hint">מבחן מהקובץ שלך</span></button>
       <button class="tile" style="background:#fff" data-act="showWheel()"><span class="e">🎡</span><b>גלגל המזל</b><span class="hint">${wheelReady()?"מחכה לך היום!":"חוזר מחר"}</span></button>
       <button class="tile" style="background:#fff" data-act="showAlbum()"><span class="e">📔</span><b>אלבום המדבקות</b><span class="hint">${(save.stickers||[]).length} מתוך ${STICKERS.length}</span></button>
       <button class="tile" style="background:#fff" data-act="showWardrobe()"><span class="e">🚪</span><b>הארון של ינשופי</b><span class="hint">🌰 ${save.wallet||0} בלוטים</span></button>
