@@ -124,8 +124,9 @@ function gamesCard(){
 function showGames(){
   if(window.speechSynthesis) speechSynthesis.cancel(); CUR_L=null;
   let h=`<div class="card">${owlSay("ברוכה הבאה לגן המשחקים! 🎪 האחיות שלי מחכות לך. כל אחת מתמחה במשהו אחר.<br>אין כאן לחץ ואין שעון שרודף אחרייך. משחקים בקצב שלך.")}</div>
-    <div class="tiles">${GAMES.map(g=>{ const s=SISTERS[g.sis]; return `<button class="tile" style="background:${s.bg}" data-act="${g.id==="bridge"?actFrom(g.run):introOn(g.id,g.run)}">
-      <span class="e">${g.e}</span><b>${g.name}</b><span>${sis(g.sis,.8)} עם ${s.name}</span><span style="color:var(--ink);font-size:.95em">${g.d}</span></button>`; }).join("")}</div>
+    ${scopeBar()}
+    <div class="tiles">${GAMES.map(g=>{ const s=SISTERS[g.sis], fit=scopeFits(g.id); return `<button class="tile ${fit?"":"nofit"}" style="background:${s.bg}" data-act="${g.id==="bridge"?actFrom(g.run):introOn(g.id,g.run)}">
+      <span class="e">${g.e}</span><b>${g.name}</b><span>${sis(g.sis,.8)} עם ${s.name}</span><span style="color:var(--ink);font-size:.95em">${g.d}</span>${fit?"":`<span class="hint">לא מתאים לתחנה שבחרת: ייקחו מילים מכל מה שלמדת</span>`}</button>`; }).join("")}</div>
     <div class="tiles" style="margin-top:14px">
       <button class="tile" style="background:#fff" data-act="showWheel()"><span class="e">🎡</span><b>גלגל המזל</b><span class="hint">${wheelReady()?"מחכה לך היום!":"חוזר מחר"}</span></button>
       <button class="tile" style="background:#fff" data-act="showAlbum()"><span class="e">📔</span><b>אלבום המדבקות</b><span class="hint">${(save.stickers||[]).length} מתוך ${STICKERS.length}</span></button>
