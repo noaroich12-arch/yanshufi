@@ -50,20 +50,36 @@ const strip = w => (w||"").toLowerCase().trim().replace(/[^a-z]/g,"");
 function myPairs(){ return (save.mine||[]); }
 // כל התאומים של מילה: מהקבוצות, מהזוגות המיוחדים, ומהזוגות שהיא הוסיפה
 function twinsOf(w){
-  const out=[], add=(x,he,note)=>{ if(x!==w && !out.some(o=>o.x===x)) out.push({x,he:he||TWIN_HE[x]||"",note:note||""}); };
+  const out=[], add=(x,he,note,all)=>{ if(x!==w && !out.some(o=>o.x===x)) out.push({x,he:he||TWIN_HE[x]||"",note:note||"",all:!!all}); };
   PAIRS.filter(g=>g.includes(w)).forEach(g=>g.forEach(x=>add(x)));
   EXTRA_PAIRS.concat(myPairs()).forEach(p=>{
     if(p.a===w) add(p.b,p.bh,p.note);
     if(p.b===w) add(p.a,p.ah,p.note);
   });
+  // כרטיס לכל מילה בשלבים (data/twin-words.js): מילים שדומות בכתיב או בצליל, גם מצירוף אותיות אחר
+  ((window.TWIN_ALL||{})[w]||[]).forEach(t=>add(t[0],t[1],twinNoteHe(t[2]),true));
   return out;
+}
+/** מרחיב קוד הערה קצר (מ-data/twin-words.js) למשפט בעברית על ההבדל בין שתי מילים. */
+function twinNoteHe(code){
+  const [k,x,y]=String(code||"D").split(":"), b=l=>`<bdi class="en">${l}</bdi>`;
+  switch(k){
+    case "H": return "נשמעות אותו הדבר, אבל כתובות אחרת ופירושן שונה. צריך לזכור את הכתיב.";
+    case "A": return "אותן אותיות בסדר אחר. כדאי לקרוא לאט, אות אחרי אות.";
+    case "V": return `ההבדל באות התנועה: ${b(x)} מול ${b(y)}.`;
+    case "L": return `ההבדל באות אחת: ${b(x)} מול ${b(y)}.`;
+    case "M": return "כמה אותיות שונות. כדאי להסתכל על כל אות.";
+    case "E1": return `במילה הראשונה יש אות נוספת: ${b(x)}.`;
+    case "E2": return `במילה השנייה יש אות נוספת: ${b(x)}.`;
+    default: return "מילים שנראות דומות. כדאי להסתכל על ההבדל.";
+  }
 }
 /** תוספת טקסט שמראה איזו תנועה יש במילה x וכמו באיזו מילת עוגן היא נשמעת. */
 function vowelLine(x){ const m=x.match(/[aeiou]/); if(!m||!ANCHOR[m[0]]) return ""; return `, עם <bdi>${m[0]}</bdi> כמו ב-<bdi>${ANCHOR[m[0]][0]}</bdi>`; }
 function twinBox(w){
   // ביחידה של צירוף אותיות (ai, sh, ou...) מציגים רק מילה דומה שגם היא מכילה את הצירוף של היחידה
   const fits=x=>!CUR_L || !Array.isArray(CUR_L.focus) || CUR_L.focus.some(f=>x.includes(f));
-  const t=twinsOf(w).filter(o=>fits(o.x)); if(!t.length) return "";
+  const t=twinsOf(w).filter(o=>o.all||fits(o.x)); if(!t.length) return "";
   return `<div class="twin">⭐ <b>שימי לב!</b> יש גם מילים שנראות ונשמעות כמעט אותו דבר:
     ${t.map(o=>`<div class="twinrow"><button class="anc" data-act="${act((p0, p1)=>{speak(p1,0.55,()=>setTimeout(()=>speak(p0,0.55),500))}, o.x, w)}">🔊 <bdi>${hlWord(w,"[aeiouy]")}</bdi> מול <bdi>${hlWord(o.x,"[aeiouy]")}</bdi></button>
       <span><bdi>${o.x}</bdi>${o.he?" = "+o.he:""}${o.note?". "+o.note:vowelLine(o.x)}</span> ${bankBtn(o.x)} ${pairBtn(w,o.x)}</div>`).join("")}
