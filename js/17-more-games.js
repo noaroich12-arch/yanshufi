@@ -99,8 +99,6 @@ function showTools(){
     + bankCard()
     + `<div class="card" style="text-align:center">${owlSay("<b>מילים דומות אבל שונות</b> 👀 כמו <span class='en'>hat</span> ו-<span class='en'>hot</span>. אימון קצר של העין והאוזן, לאות האמצעית.")}
       <div class="row"><button class="btn alt" data-act="${introOn("pairs","startPairs()")}">👂👀 לאימון מילים דומות</button></div></div>`
-    + `<div class="card" style="text-align:center">${owlSay("<b>מילים דומות מהקובץ שלך</b> 📄 מעלים את הקובץ <b>מילים דומות אך שונות</b>, בוחרים צ'אנקים, ומתרגלים את ההבדלים בהרבה דרכים.")}
-      <div class="row"><button class="btn alt" data-act="${introOn("simfile","showSimFile()")}">📄 למבחן מהקובץ</button></div></div>`
     + myPairsCard()
     + `<p class="legend">🎤 המיקרופון עובד ב-Edge או ב-Chrome כשיש אינטרנט. בפעם הראשונה הדפדפן ישאל אם מותר להשתמש בו, ולוחצים "אפשר".<br>מילה עם קו מנוקד ירוק היא <b>מילה שזוכרים בעל פה</b>, כמו the ו-is, כי היא לא לפי החוק.</p>`;
   window.scrollTo(0,0);
