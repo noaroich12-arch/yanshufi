@@ -5,8 +5,8 @@
    🐛 טולי התולעת: עוזרת כשנתקעים, ופינה משלה עם שאלות על חוקי הקריאה
    ================================================================== */
 SISTERS.tuli = {name:"טולי", acc:"", bg:"#e4f5dc", face:"🐛", what:"התולעת של החוקים"};
-GAMES.unshift({id:"bridge",e:"📖",name:"מהמילה לפסקה",sis:"zrima",run:"showBridge()",d:"טקסטים מכל הסוגים: סיפור, מכתב, מודעה, כתבה. קוראים בשקט, צעד אחר צעד, ועונים על שאלות."});
-GAMES.push({id:"tuli",e:"🐛📜",name:"הפינה של טולי",sis:"tuli",run:"startTuliQuiz()",d:"שאלות על חוקי הקריאה: נכון או לא נכון, ובחירה מתוך ארבע. כל כמה תשובות, פרס."});
+GAMES.unshift({id:"bridge",e:"📖",name:"מהמילה לפסקה",sis:"zrima",run:"showBridge()",d:"קוראים סיפורים, מכתבים ומודעות צעד אחר צעד, ועונים על שאלות."});
+GAMES.push({id:"tuli",e:"🐛📜",name:"הפינה של טולי",sis:"tuli",run:"startTuliQuiz()",d:"שאלות קצרות על חוקי הקריאה, עם פרס."});
 /** בועת דיבור של טולי התולעת עם הטקסט html. */
 function tuliSay(html){ return `<div class="say"><div class="owl">🐛</div><div class="bubble" style="background:#eaf7e4;border-color:#bfe3b0"><b>טולי:</b> ${html}</div></div>`; }
 /** העולם הגבוה ביותר שהתחילה. */

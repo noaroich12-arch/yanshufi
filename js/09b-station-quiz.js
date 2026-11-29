@@ -27,7 +27,7 @@ function drawQuiz(){
   let h=`<div class="progress"><div style="width:${p}%"></div></div><div class="hint">מבחן מבנק המילים</div>`;
   if(Q.i>=Q.items.length){
     h+=`<div class="card" style="text-align:center"><div class="owl" style="font-size:4em">🦉📒</div><h2>${Q.good} מתוך ${Q.items.length}</h2>
-      <p>מילים שטעית בהן חזרו להתחלה ויופיעו יותר במבחן הבא. כך הן נדבקות לאט לאט.</p>
+      <p>מילים שהיו קשות חזרו להתחלה, ויופיעו יותר במבחן הבא. כך הן נדבקות לאט לאט.</p>
       <div class="row"><button class="btn alt" data-act="startQuiz()">✏️ עוד מבחן</button><button class="btn ghost" data-act="showBank()">📒 לבנק</button><button class="btn" data-act="goMap()">🗺️ למפה</button></div></div>`;
     $app.innerHTML=h; return;
   }
@@ -111,7 +111,7 @@ const GAMES = [
   {id:"baskets", e:"🧺",   name:"סלסלות הצלילים", sis:"tzlila",   run:"startBaskets()",  d:"מקשיבים למילה ומכניסים לסלסלה של הצליל."},
   {id:"build",   e:"🧩",   name:"בונים מילה",     sis:"otiya",    run:"startBuild()",    d:"שומעים, רואים תמונה, ובונים את המילה מאותיות."},
   {id:"memory",  e:"🃏",   name:"זיכרון תמונות",  sis:"zichrona", run:"startMemory()",   d:"הופכים קלפים ומחברים מילה לתמונה שלה."},
-  {id:"pyramid", e:"🔺",   name:"פירמידת משפט",   sis:"zrima",    run:"startPyramid()",  d:"המשפט גדל מילה אחרי מילה. ואז קוראים שוב ושוב, ומרגישים איך זה זורם."},
+  {id:"pyramid", e:"🔺",   name:"פירמידת משפט",   sis:"zrima",    run:"startPyramid()",  d:"המשפט גדל מילה אחרי מילה, וקוראים אותו שוב ושוב."},
   {id:"grammar", e:"✏️",   name:"משפטים חכמים",   sis:"dikduka",  run:"startGrammar()",  d:"a או an? is או are? בוחרים את המילה שמשלימה."}
 ];
 /** כרטיס הכניסה לגן המשחקים במפה. */
@@ -123,7 +123,7 @@ function gamesCard(){
 /** מציג את גן המשחקים: אריחי המשחקים של ינשופי והאחיות. */
 function showGames(){
   if(window.speechSynthesis) speechSynthesis.cancel(); CUR_L=null;
-  let h=`<div class="card">${owlSay("ברוכה הבאה לגן המשחקים! 🎪 האחיות שלי מחכות לך. כל אחת מתמחה במשהו אחר.<br>אין כאן לחץ ואין שעון שרודף אחרייך. משחקים בקצב שלך.")}</div>
+  let h=`<div class="card">${owlSay("ברוכה הבאה לגן המשחקים! 🎪 בוחרים משחק, ומשחקים בקצב שלך.")}</div>
     ${scopeBar()}
     <div class="tiles">${GAMES.map(g=>{ const s=SISTERS[g.sis], fit=scopeFits(g.id); return `<button class="tile ${fit?"":"nofit"}" style="background:${s.bg}" data-act="${g.id==="bridge"?actFrom(g.run):introOn(g.id,g.run)}">
       <span class="e">${g.e}</span><b>${g.name}</b><span>${sis(g.sis,.8)} עם ${s.name}</span><span style="color:var(--ink);font-size:.95em">${g.d}</span>${fit?"":`<span class="hint">לא מתאים לתחנה שבחרת: ייקחו מילים מכל מה שלמדת</span>`}</button>`; }).join("")}</div>

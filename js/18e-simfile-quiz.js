@@ -64,7 +64,7 @@ function simEnd(early){
   const weak=SIM.chunks.filter(c=>simStat(c).miss.length);
   const extra=weak.length ? `<div class="sim-weak"><h3>כדאי לתרגל שוב:</h3>${weak.map(c=>
       `<p>${c.words.map(w=>`<bdi class="en">${simMarkHTML(w)}</bdi>`).join(" ")}</p>`).join("")}
-      <div class="row"><button class="btn" data-act="${act(()=>simRetry())}">🔁 לתרגל רק את מה שטעיתי בו</button></div></div>`
+      <div class="row"><button class="btn" data-act="${act(()=>simRetry())}">🔁 לתרגל את מה שהיה קשה</button></div></div>`
     : `<p>אין צ'אנק שמבלבל כרגע. כל הכבוד על העין החדה! 👀</p>`;
   if(!SIM.total){ showSimFile(); return; }
   gameEnd("otiya","showSimFile()",SIM.good,SIM.total,extra);

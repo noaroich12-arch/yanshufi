@@ -101,7 +101,7 @@ function goMap(){
   BACK="goMap()";
   const c=curChapter();
   let h = hud()
-    + `<div class="welcome">${owlSay("שלום! 🦉 זו מפת האוצר שלנו. כל תחנה היא חוק קריאה חדש. <b>לוחצים על תחנה</b> כדי להיכנס, או ממשיכים מאיפה שעצרנו.")}
+    + `<div class="welcome">${owlSay("שלום! 🦉 זו מפת האוצר. כל תחנה היא חוק קריאה חדש. <b>לוחצים על תחנה</b>, או ממשיכים מאיפה שעצרנו.")}
        <div class="row"><button class="btn big" data-act="continueHere()">📍 להמשיך: ${c.e} ${c.t}</button></div></div>`
     + treasureMap()
     + `<div class="hometiles">
