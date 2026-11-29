@@ -1,0 +1,7 @@
+/* tour.css: הסיור הראשון (js/18h-tour-engine.js): מסגרת סביב רכיב וחלון הסבר. */
+.tour{position:fixed;inset:0;z-index:9000}
+.tour-hole{position:fixed;border:4px solid var(--accent,#e08a1e);border-radius:18px;box-shadow:0 0 0 100vmax rgba(31,26,20,.55);pointer-events:none;transition:top .25s,left .25s,width .25s,height .25s}
+.tour-card{position:fixed;left:50%;width:min(92vw,440px);max-height:92vh;overflow:auto;background:#fffaf2;color:#1f1a14;border:3px solid var(--accent,#e08a1e);border-radius:22px;padding:14px 18px;box-shadow:0 8px 30px rgba(0,0,0,.35);text-align:right}
+.tour-card h3{margin:4px 0 6px;font-size:1.3em}
+.tour-x{font-size:1.1em;line-height:1.6;margin:6px 0 10px}
+.tour-card .row{justify-content:center;margin:6px 0}
