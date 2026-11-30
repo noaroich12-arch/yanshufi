@@ -74,7 +74,7 @@ let NAV_DEPTH=0, NAV_RESTORING=false;
 const NAV_FNS=["goMap","startLevel","startPairs","showNest","showBank","startQuiz","showGames","startMemory","startMissing","startBaskets",
   "startBalloons","startBuild","startPyramid","startGrammar","startGrTopic","startSL","showAlbum","showShop","showWardrobe","showWheel",
   "startTuliQuiz","showBridge","showRS","startText","showLetters","startLGame","startNonsense","startSoundBox","startChain","startSort",
-  "showChants","startChant","startCards","startMeaning","startComplete","startConnect","startRestate","stationIntro","showStation",
+  "showChants","startChant","startCards","startPhraseCards","startPhraseMatch","startMeaning","startComplete","startConnect","startRestate","stationIntro","showStation",
   "showGuide","showTools","showIntroG","showTexts","showSimFile"];
 /** כתובת של מסלול: המפה בלי תוספת, אחרת #s= עם המסלול. */
 function navURL(route){ return route[0]==="goMap" ? location.pathname+location.search : "#s="+encodeURIComponent(JSON.stringify(route)); }

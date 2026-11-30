@@ -20,9 +20,9 @@ const CHAPTERS = [
   {flag:"🎓 מכאן: קריאה מתקדמת, צעד אחר צעד עד הפסיכומטרי"},
   {id:"f1",w:9,adv:1,e:"🏠",t:"שטף בחיי היום-יום",sub:"מיילים, מתכונים, ביקורות ופתקים. עתיד, to או ing, ו-50 מילים מהיום-יום",gram:["future","gerund"],games:["cards","meaning","complete","connect"]},
   {id:"f2",w:10,adv:1,e:"🔬",t:"טקסט שמסביר משהו",sub:"רעיון מרכזי, למי מתייחסת המילה, מילות קישור. סביל והווה מושלם",gram:["passive","perfect"],games:["cards","meaning","complete","connect"]},
-  {id:"f3",w:11,adv:1,e:"📝",t:"רמת בגרות",sub:"כתבות ומאמרי דעה, שאלות באנגלית. משפטי תנאי, who/which, must/should",gram:["cond","rel","modal"],games:["cards","meaning","complete","connect"]},
-  {id:"f4",w:12,adv:1,e:"🏛️",t:"אנגלית אקדמית",sub:"קטעים אקדמיים, לפרק משפט ארוך, הסקה, אוצר מילים אקדמי. דיבור עקיף",gram:["reported"],games:["cards","meaning","complete","connect","restate"]},
-  {id:"f5",w:13,adv:1,e:"🏆",t:"הכנה לפסיכומטרי",sub:"השלמת משפט, ניסוח מחדש והבנת הנקרא, עם מילים ברמה גבוהה",gram:[],games:["cards","meaning","complete","restate"]}
+  {id:"f3",w:11,adv:1,e:"📝",t:"רמת בגרות",sub:"כתבות ומאמרי דעה, שאלות באנגלית. משפטי תנאי, who/which, must/should",gram:["cond","rel","modal"],games:["cards","meaning","complete","connect","pcol","pphr","pmcol","pmphr"]},
+  {id:"f4",w:12,adv:1,e:"🏛️",t:"אנגלית אקדמית",sub:"קטעים אקדמיים, לפרק משפט ארוך, הסקה, אוצר מילים אקדמי. דיבור עקיף",gram:["reported"],games:["cards","meaning","complete","connect","restate","pcol","pphr","pmcol","pmphr"]},
+  {id:"f5",w:13,adv:1,e:"🏆",t:"הכנה לפסיכומטרי",sub:"השלמת משפט, ניסוח מחדש והבנת הנקרא, עם מילים ברמה גבוהה",gram:[],games:["cards","meaning","complete","restate","pcol","pphr","pmcol","pmphr"]}
 ];
 const chLevels = c => LEVELS.map((L,li)=>[L,li]).filter(([L])=>L.world===c.w && L.ready);
 /** מצב הפרק c במפה: עתידי, חדש, התחיל או הושלם. */

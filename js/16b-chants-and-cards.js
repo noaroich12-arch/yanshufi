@@ -73,9 +73,10 @@ function drawCard(){
   $app.innerHTML=`<div class="nav"><button class="small" data-act="goMap()">→ למפה</button><span class="hint">🃏 כרטיסיות · ${ch.t} · ${FC.i+1} מתוך ${FC.deck.length}</span><span></span></div>
     <div class="card" style="text-align:center">
       ${FC.i===0&&!FC.flip?sisSay("zichrona","קוראים את המילה ואת המשפט, מנסים להיזכר מה היא אומרת, ורק אז הופכים את הכרטיס. <b>ידעתי</b> = המילה תחזור בעוד כמה ימים. <b>עוד לא</b> = היא תחזור עוד מעט."):""}
-      <div class="fcard">${"⭐".repeat(b)}<div class="bigword" style="font-size:3em">${v[0]}</div>
+      <div class="fcard">${"⭐".repeat(b)}<div class="bigword" style="font-size:${cardWordSize(v[0])}">${v[0]}</div>
+        ${posChipHTML(v[0])}
         <p class="en" style="font-size:1.35em;text-align:center">${exHTML(v[2],v[0])}</p>
-        ${FC.flip?`<p style="font-size:1.6em"><b>${v[1]}</b></p>`:""}</div>
+        ${FC.flip?`<p style="font-size:1.6em"><b>${v[1]}</b></p>${familyHTML(v[0])}`:""}</div>
       <div class="row"><button class="btn alt" data-act="${act((p0)=>{speak(p0,0.7)}, v[0].replace(/'/g,""))}">🔊 המילה</button><button class="btn ghost" data-act="${act((p0)=>{speak(p0,0.75)}, v[2].replace(/`/g,""))}">🔊 המשפט</button></div>
       <div class="row">${FC.flip?`<button class="btn" data-act="cardMark(1)">✔ ידעתי</button><button class="btn ghost" data-act="cardMark(0)">🔁 עוד לא</button>`:`<button class="btn" data-act="${act(()=>{FC.flip=true;drawCard()})}">🔄 להפוך את הכרטיס</button>`}</div></div>`;
   window.scrollTo(0,0);
@@ -92,7 +93,7 @@ function vocabPool(set){ return ((window.VOCAB||{})[set]||[]); }
 /** מתחיל משחק פירושים לקבוצת המילים set. */
 function startMeaning(set){
   const V=vocabPool(set);
-  const items=freshPick("mean_"+set,V,8,v=>v[0]).map(v=>({show:`<div class="bigword" style="font-size:3em">${v[0]}</div><p class="en" style="text-align:center">${exHTML(v[2],v[0])}</p><p>מה פירוש המילה?</p>`,
+  const items=freshPick("mean_"+set,V,8,v=>v[0]).map(v=>({show:`<div class="bigword" style="font-size:${cardWordSize(v[0])}">${v[0]}</div><p class="en" style="text-align:center">${exHTML(v[2],v[0])}</p><p>מה פירוש המילה?</p>`,
     opts:[v[1],...pickN([...new Set(V.map(x=>x[1]))].filter(h=>h!==v[1]),3)],ans:0,say:v[0],x:`<bdi class="en">${v[0]}</bdi> = ${v[1]}`}));
   startQZ({title:"🔤 מה פירוש המילה?",sis:"zichrona",again:`startMeaning('${set}')`,back:"goMap()",items,intro:"קוראים את המילה ואת המשפט שלה, ובוחרים פירוש. המשפט עוזר לנחש לפי ההקשר."});
 }

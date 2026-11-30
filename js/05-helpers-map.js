@@ -29,7 +29,8 @@ function focusIdx(cs, focus){
 }
 /** מצייר מילה כרצף צלילים בתיבות, עם הדגשת הצליל של השלב. מילה יוצאת דופן מוצגת בשלמותה עם הסבר. */
 function chunksHTML(word, focus, showSounds){
-  if(showSounds && IRREG[word]) return `<div class="chunks"><div class="ch"><span class="l">${word}</span></div></div><div class="hint">⚠️ ${IRREG[word]}</div>`;
+  // מילה ארוכה במסך צר מצטמצמת כדי שלא תיחתך (120/אורך המילה באחוזי רוחב המסך); במסך רחב הגודל הרגיל
+  if(showSounds && IRREG[word]) return `<div class="chunks"><div class="ch"><span class="l" style="font-size:min(3.4em,${(120/Math.max(word.length,5)).toFixed(1)}vw)">${word}</span></div></div><div class="hint">⚠️ ${IRREG[word]}</div>`;
   const cs=chunk(word), fi=new Set(focusIdx(cs,focus)), mg=magicIdx(cs);
   const isMagic = mg.length && (focus==="@magic" || magicWords().has(word));
   if(isMagic) mg.forEach(i=>fi.add(i));

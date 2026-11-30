@@ -1,0 +1,50 @@
+/* מילות לב 7 ו-8: תוכן היחידות. ראו heart-words-levels.js. */
+Object.assign(window.MORE_LEVELS = window.MORE_LEVELS || {}, {
+
+ heart7:{ focus:"@none", anchors:["four","touch","soup"], ex:"door",
+  rule:"עוד ❤️ <b>מילות לב</b>.<br>ב-<b>door, floor, poor, four, pour, court, board</b> הצליל הוא <b>or</b> (אוֹר), גם כשהכתיב שונה.<br>ב-<b>touch, country, couple, trouble, cousin</b> הצמד ou נשמע <b>אַ</b>.<br>וב-<b>group, soup</b> הצמד ou נשמע <b>אוּ</b>.<br>מתחת לכל מילה כתוב מה מיוחד בה.",
+  words:[["door","דלת"],["floor","רצפה, קומה"],["poor","עני, מסכן"],["four","ארבע"],["pour","לשפוך"],["court","מגרש, בית משפט"],["board","לוח"],["touch","לגעת"],["country","מדינה, כפר"],["couple","זוג"],["trouble","צרה"],["cousin","בן דוד, בת דודה"],["group","קבוצה"],["soup","מרק"]],
+  irreg:{door:"נשמעת <b>\"דוֹר\"</b>: oor נשמעת כמו or.",
+   floor:"נשמעת <b>\"פְלוֹר\"</b>: oor נשמעת כמו or.",
+   poor:"נשמעת <b>\"פּוֹר\"</b>: oor נשמעת כמו or.",
+   four:"נשמעת <b>\"פוֹר\"</b>: our נשמעת כמו or. אותו צליל כמו for.",
+   pour:"נשמעת <b>\"פּוֹר\"</b>: our נשמעת כמו or.",
+   court:"נשמעת <b>\"קוֹרְט\"</b>: ou נשמעת כמו o.",
+   board:"נשמעת <b>\"בּוֹרְד\"</b>: oar נשמעת כמו or.",
+   touch:"נשמעת <b>\"טַאץ׳\"</b>: ou נשמעת אַ, ו-ch כמו תמיד.",
+   country:"נשמעת <b>\"קַאנְטרי\"</b>: ou נשמעת אַ, ו-y בסוף נשמעת אִי.",
+   couple:"נשמעת <b>\"קַאפֶּל\"</b>: ou נשמעת אַ.",
+   trouble:"נשמעת <b>\"טְרַאבֶּל\"</b>: ou נשמעת אַ.",
+   cousin:"נשמעת <b>\"קַאזֶן\"</b>: ou נשמעת אַ, ו-s נשמעת ז.",
+   group:"נשמעת <b>\"גְרוּפּ\"</b>: ou נשמעת אוּ.",
+   soup:"נשמעת <b>\"סוּפּ\"</b>: ou נשמעת אוּ, כמו ב-group."},
+  listen:[["four",["four","for","fur"]],["soup",["soup","soap","sip"]],["touch",["touch","teach","torch"]],["door",["door","dog","dorm"]]],
+  reads:[["The door is open.","הדלת פתוחה."],["Pour the soup in the pot.","שפכי את המרק לסיר."],["Four kids sit on the floor.","ארבעה ילדים יושבים על הרצפה."],["My cousin is in the band.","בן הדוד שלי בלהקה."],["Do not touch the hot pot!","אל תיגעי בסיר החם!"]],
+  para:[["Four kids go to a farm.","ארבעה ילדים נוסעים לחווה."],["Their cousin has a group of ducks.","לבן הדוד שלהם יש קבוצה של ברווזים."],["A duck sits on the floor of the barn.","ברווז יושב על רצפת האסם."],["The kids pour corn for the ducks.","הילדים שופכים תירס לברווזים."],["Oh no, trouble! The door is open!","אוי לא, צרה! הדלת פתוחה!"],["All the ducks run out. What a day!","כל הברווזים רצים החוצה. איזה יום!"]]
+ },
+
+ heart8:{ focus:"@none", anchors:["went","gave","found"], ex:"went",
+  rule:"ברוב הפעלים מוסיפים <b>ed</b> כדי לדבר על העבר: <span class='en'>jump</span> ← <span class='en'>jumped</span>.<br>אבל יש פעלים שהעבר שלהם <b>נראה אחרת לגמרי</b>: <span class='en'>go</span> ← <b class='en'>went</b>.<br>את המילים האלה קוראים רגיל, ורק זוכרים שהן העבר. ❤️ מילות לב.<br>מתחת לכל מילה כתוב של איזה פועל היא.",
+  words:[["went","הלך, נסע"],["came","בא"],["gave","נתן"],["found","מצא"],["felt","הרגיש"],["kept","שמר"],["left","עזב, שמאל"],["sold","מכר"],["built","בנה"],["wrote","כתב"],["began","התחיל"],["held","החזיק"],["lost","איבד, אבוד"],["sent","שלח"],["wore","לבש"],["broke","שבר"]],
+  irreg:{went:"נשמעת <b>\"וֶנְט\"</b>: קוראים רגיל. זה העבר של go.",
+   came:"נשמעת <b>\"קֵיים\"</b>: e קסומה, כמו שלמדנו. זה העבר של come.",
+   gave:"נשמעת <b>\"גֵייב\"</b>: e קסומה. זה העבר של give.",
+   found:"נשמעת <b>\"פַאונְד\"</b>: ou כמו ב-out. זה העבר של find.",
+   felt:"נשמעת <b>\"פֶלְט\"</b>: קוראים רגיל. זה העבר של feel.",
+   kept:"נשמעת <b>\"קֶפְּט\"</b>: קוראים רגיל. זה העבר של keep.",
+   left:"נשמעת <b>\"לֶפְט\"</b>: זה העבר של leave. וגם: שמאל.",
+   sold:"נשמעת <b>\"סוֹלְד\"</b>: ה-o אומרת את שמה. זה העבר של sell.",
+   built:"נשמעת <b>\"בִּילְט\"</b>: ui נשמעת כמו i קצרה. זה העבר של build.",
+   wrote:"נשמעת <b>\"רוֹט\"</b>: ה-w שקטה, ו-e קסומה. זה העבר של write.",
+   began:"נשמעת <b>\"בִּיגַן\"</b>: קוראים בשתי הברות. זה העבר של begin.",
+   held:"נשמעת <b>\"הֶלְד\"</b>: קוראים רגיל. זה העבר של hold.",
+   lost:"נשמעת <b>\"לוֹסְט\"</b>: ה-o נשמעת אוֹ קצרה. זה העבר של lose.",
+   sent:"נשמעת <b>\"סֶנְט\"</b>: קוראים רגיל. זה העבר של send.",
+   wore:"נשמעת <b>\"וּוֹר\"</b>: ore נשמעת כמו or. זה העבר של wear.",
+   broke:"נשמעת <b>\"בְּרוֹק\"</b>: e קסומה. זה העבר של break."},
+  listen:[["went",["went","west","wet"]],["felt",["felt","fell","fit"]],["held",["held","hold","help"]],["sent",["sent","send","sand"]]],
+  reads:[["Jan sold her old hat.","ג׳ן מכרה את הכובע הישן שלה."],["Tom wrote a note and sent it.","טום כתב פתק ושלח אותו."],["We found a lost cat.","מצאנו חתול אבוד."],["Pam held a cup and felt happy.","פאם החזיקה כוס והרגישה שמחה."],["The kids built a nest.","הילדים בנו קן."]],
+  para:[["Jack wore a red cap.","ג׳ק לבש כובע אדום."],["He went to the park.","הוא הלך לפארק."],["He began to run and lost his cap.","הוא התחיל לרוץ ואיבד את הכובע."],["Jack looked and looked.","ג׳ק חיפש וחיפש."],["He found it in the grass.","הוא מצא אותו בעשב."],["He kept it and went home.","הוא שמר עליו והלך הביתה."]]
+ }
+
+});
