@@ -1,0 +1,52 @@
+/* מילות לב 9 ו-10: תוכן היחידות. ראו heart-words-levels.js. */
+Object.assign(window.MORE_LEVELS = window.MORE_LEVELS || {}, {
+
+ heart9:{ focus:"@none", anchors:["everyone","something","family"], ex:"family",
+  rule:"עוד ❤️ <b>מילות לב</b>, והפעם ארוכות.<br>קודם מפרקים לחלקים קטנים: <b>every + one</b>, <b>some + thing</b>, <b>to + gether</b>.<br>ובמילים כמו <b>family</b> ו-<b>different</b> יש אות באמצע שכמעט לא נשמעת.<br>מתחת לכל מילה כתוב איך לקרוא אותה.",
+  words:[["family","משפחה"],["favorite","אהוב, מועדף"],["different","שונה"],["chocolate","שוקולד"],["comfortable","נוח"],["several","כמה, מספר"],["business","עסק"],["together","ביחד"],["another","עוד אחד"],["everyone","כולם"],["something","משהו"],["everything","הכול"],["anything","משהו (בשאלה)"],["someone","מישהו"],["sometimes","לפעמים"],["between","בין"]],
+  irreg:{family:"נשמעת <b>\"פֶמְלי\"</b>: שלוש הברות על הנייר, אבל האמצע כמעט נעלם.",
+   favorite:"נשמעת <b>\"פֵייבְרִט\"</b>: ה-o באמצע נעלמת.",
+   different:"נשמעת <b>\"דִיפְרֶנְט\"</b>: ה-e באמצע נעלמת.",
+   chocolate:"נשמעת <b>\"צ׳וֹקְלֶט\"</b>: ה-o באמצע נעלמת, והסוף ate נשמע קצר.",
+   comfortable:"נשמעת <b>\"קַאמְפְטֶבֶּל\"</b>: חלק באמצע נעלם. קוראים מהר: קאמפטבל.",
+   several:"נשמעת <b>\"סֶבְּרֶל\"</b>: ה-e באמצע נעלמת.",
+   business:"נשמעת <b>\"בִּיזְנֶס\"</b>: ה-i שקטה, ו-s נשמעת ז.",
+   together:"נשמעת <b>\"טוּגֶדֶ׳ר\"</b>: מפרקים: to + geth + er.",
+   another:"נשמעת <b>\"אנַאדֶ׳ר\"</b>: מפרקים: an + other.",
+   everyone:"נשמעת <b>\"אֶבְרִיוַאן\"</b>: מפרקים: every + one.",
+   something:"נשמעת <b>\"סַאמְת׳ינג\"</b>: מפרקים: some + thing.",
+   everything:"נשמעת <b>\"אֶבְרִיתִינג\"</b>: מפרקים: every + thing.",
+   anything:"נשמעת <b>\"אֶנִיתִינג\"</b>: מפרקים: any + thing.",
+   someone:"נשמעת <b>\"סַאמְוַאן\"</b>: מפרקים: some + one.",
+   sometimes:"נשמעת <b>\"סַאמְטַיימז\"</b>: מפרקים: some + times.",
+   between:"נשמעת <b>\"בִּיטְווִין\"</b>: מפרקים: be + tween."},
+  listen:[["everyone",["everyone","everything","every"]],["something",["something","sometimes","someone"]],["between",["between","better","butter"]],["another",["another","other","mother"]]],
+  reads:[["My family went together.","המשפחה שלי הלכה ביחד."],["Chocolate is my favorite.","שוקולד זה האהוב עליי."],["Everyone has something different.","לכולם יש משהו שונה."],["Sometimes I have another cup.","לפעמים יש לי כוס נוספת."],["Is anything in the box?","יש משהו בקופסה?"]],
+  para:[["Everyone in my family likes sweets.","כולם במשפחה שלי אוהבים ממתקים."],["Chocolate is my favorite.","שוקולד זה האהוב עליי."],["My brother has something different.","לאחי יש משהו שונה."],["Sometimes he sits between us and sings.","לפעמים הוא יושב בינינו ושר."],["Another day, we cooked everything together.","ביום אחר, בישלנו הכול ביחד."],["Someone said: Is anything left?","מישהו אמר: נשאר משהו?"]]
+ },
+
+ heart10:{ focus:"@none", anchors:["through","thought","guide"], ex:"guide",
+  rule:"עוד ❤️ <b>מילות לב</b>.<br>הצמד <b>ough</b> נשמע אחרת כמעט בכל מילה: <b>thought, through, though</b>. לא מנסים לנחש. לומדים כל מילה לבד.<br>ויש עוד אותיות שקטות ומוזרות: ה-u ב-<b>guess</b>, ה-w ב-<b>whole</b>.<br>מתחת לכל מילה כתוב איך היא נשמעת.",
+  words:[["through","דרך"],["though","למרות ש-"],["thought","חשב, מחשבה"],["bought","קנה"],["brought","הביא"],["caught","תפס"],["taught","לימד"],["daughter","בת"],["height","גובה"],["straight","ישר"],["mountain","הר"],["science","מדע"],["special","מיוחד"],["whole","שלם, כל ה-"],["guess","לנחש"],["guide","מדריך, להדריך"]],
+  irreg:{through:"נשמעת <b>\"ת׳רוּ\"</b>: ough נשמעת אוּ.",
+   though:"נשמעת <b>\"דֶ׳ו\"</b>: ough נשמעת אוֹ, ו-th רכה.",
+   thought:"נשמעת <b>\"ת׳וֹט\"</b>: ough נשמעת אוֹ. זה העבר של think.",
+   bought:"נשמעת <b>\"בּוֹט\"</b>: ough נשמעת אוֹ. זה העבר של buy.",
+   brought:"נשמעת <b>\"בְּרוֹט\"</b>: ough נשמעת אוֹ. זה העבר של bring.",
+   caught:"נשמעת <b>\"קוֹט\"</b>: augh נשמעת אוֹ. זה העבר של catch.",
+   taught:"נשמעת <b>\"טוֹט\"</b>: augh נשמעת אוֹ. זה העבר של teach.",
+   daughter:"נשמעת <b>\"דוֹטֶר\"</b>: augh נשמעת אוֹ, ו-er נשמעת אֶר.",
+   height:"נשמעת <b>\"הַייט\"</b>: eigh נשמעת אַיי.",
+   straight:"נשמעת <b>\"סְטְרֵייט\"</b>: aigh נשמעת אֵיי.",
+   mountain:"נשמעת <b>\"מַאוּנְטֶן\"</b>: ou כמו ב-out, והסוף ain נבלע.",
+   science:"נשמעת <b>\"סַיינְס\"</b>: sc נשמעת ס, ו-i נשמעת אַיי.",
+   special:"נשמעת <b>\"ספֶּשֶל\"</b>: ci נשמעת ש.",
+   whole:"נשמעת <b>\"הוֹל\"</b>: ה-w שקטה, ו-e קסומה.",
+   guess:"נשמעת <b>\"גֶס\"</b>: ה-u שקטה.",
+   guide:"נשמעת <b>\"גַייד\"</b>: ה-u שקטה, ו-e קסומה."},
+  listen:[["thought",["thought","taught","tight"]],["through",["through","threw","three"]],["whole",["whole","hole","who"]],["guess",["guess","guide","dress"]]],
+  reads:[["We went through the gate.","עברנו דרך השער."],["Dad bought a whole cake.","אבא קנה עוגה שלמה."],["The mountain is very high.","ההר גבוה מאוד."],["My daughter caught a fish.","הבת שלי תפסה דג."],["Guess what? Science is fun!","נחשי מה? מדע זה כיף!"]],
+  para:[["A guide brought us to the mountain.","מדריך הביא אותנו להר."],["He taught us about the height of the rocks.","הוא לימד אותנו על הגובה של הסלעים."],["We walked straight through the woods.","הלכנו ישר דרך היער."],["I thought it was a special day.","חשבתי שזה יום מיוחד."],["Dad bought a snack for his daughter.","אבא קנה חטיף לבת שלו."],["We ate the whole snack. Guess who was happy!","אכלנו את כל החטיף. נחשי מי היה שמח!"]]
+ }
+
+});

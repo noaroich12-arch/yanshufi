@@ -1,0 +1,7 @@
+/* word-family.css: תג חלק דיבר ו"המשפחה של המילה" בכרטיסיות האוצר (js/16c-word-family.js). */
+.posChip{display:inline-block;margin:4px 0;padding:2px 12px;border-radius:14px;background:#fff3d6;color:#1f1a14;border:2px solid #e08a1e;font-size:1.05em;font-weight:bold}
+.topicChip{background:#e6f0fb;border-color:#2a5d9f}
+.famBox{margin:12px auto 4px;padding:10px 12px;max-width:520px;background:#f1f7ee;border:2px solid #4a7c3a;border-radius:16px;color:#1f1a14;font-size:1.15em}
+.famRow{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:8px}
+.famWord{font:inherit;font-size:1.05em;color:#1f1a14;background:#fff;border:2px solid #4a7c3a;border-radius:14px;padding:6px 12px;cursor:pointer}
+.famWord .famPos{font-size:.85em;color:#3c3c3c}
