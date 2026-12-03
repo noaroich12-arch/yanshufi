@@ -1,5 +1,5 @@
 {
-  "status": "draft",
+  "status": "final",
   "site": {
     "name": "המסע של ינשופי",
     "url": "https://noaroich12-arch.github.io/yanshufi/",
@@ -8,16 +8,16 @@
     "description": "משחק ללימוד קריאה באנגלית: אותיות, צלילים, מילים, משפטים וטקסטים, עם הקראה ומשחקים"
   },
   "owner": {
-    "name": "",
-    "email": "",
+    "name": "נועה רויך",
+    "email": "noaroich12+yanshufi@gmail.com",
     "phone": ""
   },
   "accessibility": {
     "audit_by": "self",
     "auditor": "",
     "coordinator": {
-      "name": "",
-      "email": "",
+      "name": "נועה רויך",
+      "email": "noaroich12+yanshufi@gmail.com",
       "phone": ""
     },
     "response_days": 14,
@@ -68,7 +68,12 @@
         "retention": "עד שמבטלים בדף הפרטיות"
       }
     ],
-    "cache": []
+    "cache": [
+      {
+        "name": "yanshufi-v1",
+        "purpose": "שמירת קבצי המשחק במכשיר כדי שייפתח מהר וגם בלי רשת"
+      }
+    ]
   },
   "third_parties": [],
   "allowed_links": [],
