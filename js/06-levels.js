@@ -167,9 +167,9 @@ function micWord(w){
     if(!alts){ setMsg("לא שמעתי. לחצי שוב על 🎤 ודברי קרוב למחשב.","soft"); return; }
     const ok = heardSet(alts).has(w);
     S.tries++;
-    if(ok){ score(true); setMsg("שמעתי בדיוק! 🌟","good"); }
+    if(ok){ if(S.tries===1) srsRecord(w,true); score(true); setMsg("שמעתי בדיוק! 🌟","good"); }
     else {
-      if(S.tries===1) score(false);
+      if(S.tries===1){ score(false); srsRecord(w,false); }
       const fb=(typeof pronFeedbackHTML==="function")?pronFeedbackHTML(w,alts):null;   // איזה צליל השתנה (18s-pron-feedback.js)
       setMsg(S.tries<2
         ? (fb?fb+`<br>נסי שוב.`:`שמעתי משהו כמו "<span class="en">${alts[0]}</span>". נסי שוב, צליל אחרי צליל.`)
@@ -196,8 +196,8 @@ function micText(id){
 }
 /** תשובה בשאלת הקשבה: אם o היא המילה t מסמן נכון ומאפשר להמשיך, אחרת מסמן שגוי ומשמיע שוב. */
 function pickListen(b,o,t){
-  if(o===t){ b.classList.add("right"); if(!S.tries) score(true); setMsg("נכון! 🌟","good"); document.getElementById("nx").innerHTML=`<button class="btn" data-act="next()">הבא ←</button>`; }
-  else { b.classList.add("wrong"); bad(); if(!S.tries) score(false); S.tries++; setMsg(`זו <span class="en">${o}</span>. הקשיבי שוב 🔊`,"soft"); speak(t,0.5); }
+  if(o===t){ b.classList.add("right"); if(!S.tries){ score(true); srsRecord(t,true); } setMsg("נכון! 🌟","good"); document.getElementById("nx").innerHTML=`<button class="btn" data-act="next()">הבא ←</button>`; }
+  else { b.classList.add("wrong"); bad(); if(!S.tries){ score(false); srsRecord(t,false); } S.tries++; setMsg(`זו <span class="en">${o}</span>. הקשיבי שוב 🔊`,"soft"); speak(t,0.5); }
 }
 /* ============ סולם ============ */
 /* מסמן את החלק שהשתנה לעומת המילה הקודמת: אות אחת, או הברה/תחילית/סיומת שלמה במילים ארוכות */

@@ -62,7 +62,7 @@ function memFlip(i){
   drawMemory();
   if(M.open.length===2){
     M.moves++; const [a,b]=M.open.map(j=>M.cards[j]);
-    if(a.w===b.w){ M.got.add(a.w); M.open=[]; earn(1); speak(a.w,0.7); setTimeout(drawMemory,700); }
+    if(a.w===b.w){ M.got.add(a.w); M.open=[]; earn(1); srsRecord(a.w,true); speak(a.w,0.7); setTimeout(drawMemory,700); }
     else { M.lock=true; setTimeout(()=>{ M.open=[]; M.lock=false; drawMemory(); },1300); }
   }
 }
@@ -92,9 +92,9 @@ function drawMissing(){
 function missPick(b,o){
   const w=MS.ws[MS.i], v=w.match(/[aeiou]/)[0], k=w.indexOf(v), made=w.slice(0,k)+o+w.slice(k+1);
   document.getElementById("mw").innerHTML=w.slice(0,k)+`<span class="blank">${o}</span>`+w.slice(k+1);
-  if(o===v){ b.classList.add("right"); if(!MS.tried){MS.good++; earn(1);} speak(w,0.6); setMsg(praise()+` <bdi>${w}</bdi>, ${v} כמו ב-<bdi>${ANCHOR[v][0]}</bdi>`,"good");
+  if(o===v){ b.classList.add("right"); if(!MS.tried){MS.good++; earn(1); srsRecord(w,true);} speak(w,0.6); setMsg(praise()+` <bdi>${w}</bdi>, ${v} כמו ב-<bdi>${ANCHOR[v][0]}</bdi>`,"good");
     document.getElementById("nx").innerHTML=`<button class="btn" data-act="${act(()=>{MS.i++;drawMissing()})}">הבא ←</button>`; }
-  else { b.classList.add("wrong"); bad(); MS.tried=true; speak(made,0.6);
+  else { b.classList.add("wrong"); bad(); if(!MS.tried) srsRecord(w,false); MS.tried=true; speak(made,0.6);
     const he=TWIN_HE[made]||SENT_HE[made];
     setMsg(he?`יצא <bdi>${made}</bdi>, וזו מילה אחרת: ${he}. נסי תנועה אחרת 🙂`:`יצא <bdi>${made}</bdi>. הקשיבי שוב 🔊 ונסי תנועה אחרת.`,"soft"); }
 }
@@ -129,9 +129,9 @@ function drawBaskets(){
 function bkPick(b,v){
   const w=BK.ws[BK.i], ok=vowelOf(w)===v;
   document.getElementById("bw").innerHTML=hlWord(w,"[aeiou]");
-  if(ok){ if(!BK.tried){BK.good++; earn(1);} BK.got[v].push(w); b.classList.add("bounce"); setMsg(praise(),"good");
+  if(ok){ if(!BK.tried){BK.good++; earn(1); srsRecord(w,true);} BK.got[v].push(w); b.classList.add("bounce"); setMsg(praise(),"good");
     setTimeout(()=>{BK.i++; drawBaskets();},1100); }
-  else { bad(); BK.tried=true; b.classList.add("shake"); setTimeout(()=>b.classList.remove("shake"),450);
+  else { bad(); if(!BK.tried) srsRecord(w,false); BK.tried=true; b.classList.add("shake"); setTimeout(()=>b.classList.remove("shake"),450);
     setMsg(`זו <bdi>${w}</bdi>, עם <bdi>${vowelOf(w)}</bdi> כמו ב-<bdi>${ANCHOR[vowelOf(w)][0]}</bdi>. הקשיבי 🔊 ונסי שוב.`,"soft"); speak(w,0.5); }
 }
 
@@ -157,8 +157,8 @@ function drawBalloons(){
 }
 /** פוצץ בלון: אם o היא המילה שנשמעה מסמן נכון, אחרת מרעיד ונותן לנסות שוב. */
 function blPop(b,o){
-  if(o===BL.t){ b.classList.add("pop"); tone([[880,0,.06],[1320,.05,.12]]); if(!BL.tried){BL.good++; earn(1);} setMsg(praise()+` <bdi>${o}</bdi>`,"good"); setTimeout(()=>{BL.i++; drawBalloons();},1000); }
-  else { bad(); BL.tried=true; b.classList.add("shake"); setTimeout(()=>b.classList.remove("shake"),450); setMsg(`זה <bdi>${o}</bdi>${vowelLine(o)}. הקשיבי שוב 🔊`,"soft"); speak(o,0.55,()=>setTimeout(()=>speak(BL.t,0.5),500)); }
+  if(o===BL.t){ b.classList.add("pop"); tone([[880,0,.06],[1320,.05,.12]]); if(!BL.tried){BL.good++; earn(1); srsRecord(o,true);} setMsg(praise()+` <bdi>${o}</bdi>`,"good"); setTimeout(()=>{BL.i++; drawBalloons();},1000); }
+  else { bad(); if(!BL.tried) srsRecord(BL.t,false); BL.tried=true; b.classList.add("shake"); setTimeout(()=>b.classList.remove("shake"),450); setMsg(`זה <bdi>${o}</bdi>${vowelLine(o)}. הקשיבי שוב 🔊`,"soft"); speak(o,0.55,()=>setTimeout(()=>speak(BL.t,0.5),500)); }
 }
 
 /* ---- 🧩 בונים מילה ---- */
@@ -193,9 +193,9 @@ function bwCheck(){
   const w=BW.ws[BW.i], ok=BW.slots.every((s,i)=>s.t===BW.cs[i]);
   BW.mark=BW.slots.map((s,i)=>s.t===BW.cs[i]?"good":"bad");
   drawBuild();
-  if(ok){ BW.done=true; if(!BW.tried){BW.good++; earn(1);} speak(w,0.6); setMsg(praise()+` בנית <bdi>${w}</bdi>!`,"good");
+  if(ok){ BW.done=true; if(!BW.tried){BW.good++; earn(1); srsRecord(w,true);} speak(w,0.6); setMsg(praise()+` בנית <bdi>${w}</bdi>!`,"good");
     document.getElementById("nx").innerHTML=`<button class="btn" data-act="${act(()=>{BW.done=false;BW.i++;BW.mark=null;drawBuildInit()})}">הבא ←</button>`; }
-  else { bad(); BW.tried=true; setMsg("כמעט! הקוביות הכתומות צריכות החלפה. לחצי עליהן כדי להחזיר, והקשיבי שוב 🔊","soft"); }
+  else { bad(); if(!BW.tried) srsRecord(w,false); BW.tried=true; setMsg("כמעט! הקוביות הכתומות צריכות החלפה. לחצי עליהן כדי להחזיר, והקשיבי שוב 🔊","soft"); }
 }
 
 /* ---- 🔺 פירמידת משפט + קריאה חוזרת ---- */

@@ -44,12 +44,16 @@ function startConfusionPractice(){
   startQZ({title:"🎯 מילים שמתבלבלות",sis:"tzlila",again:"startConfusionPractice()",back:"showTools()",items:shuffle(items),empty:"אין עכשיו זוגות מילים שמתבלבלות. 🌿",
     intro:"אלה מילים שבחרת אחת במקום השנייה כמה פעמים. מקשיבים לאות האמצעית, ובוחרים. כל טעות היא רמז, לא כישלון."});
 }
-/** כרטיס "חזרה להיום" ו"מילים שמתבלבלות" בדף "המילים שלי". */
+/** כרטיס "חזרה להיום" בדף "המילים שלי". */
 function srsToolsCard(){
-  const due=srsDue().length, fl=confFlagged();
+  const due=srsDue().length;
   return `<div class="card" style="text-align:center">${owlSay("<b>חזרה להיום</b> 🔁 מילים שענית עליהן במשחקים חוזרות כאן אחרי כמה ימים, בקצב שעוזר לזכור.")}
     <p class="hint">${due?`מחכות היום ${due} מילים`:"אין היום מילים לחזרה"}</p>
-    <div class="row"><button class="btn alt" data-act="${act(()=>startTodayReview())}">🔁 לחזרה של היום</button></div>
-    ${fl.length?`<p style="margin-top:14px">שמתי לב שמילים האלה מתבלבלות לך: ${fl.slice(0,4).map(e=>`<bdi class="en">${e.a}</bdi> ו-<bdi class="en">${e.b}</bdi>`).join(", ")}</p>
-      <div class="row"><button class="btn" data-act="${act(()=>startConfusionPractice())}">🎯 תרגול ממוקד</button></div>`:""}</div>`;
+    <div class="row"><button class="btn alt" data-act="${act(()=>startTodayReview())}">🔁 לחזרה של היום</button></div></div>`;
+}
+/** חלק "מילים שמתבלבלות לך" בתוך כרטיס "מילים דומות" (איחוד האימון הישן והחדש, שלב 8.1). ריק אם עוד לא נאספו בלבולים. */
+function confusionBlock(){
+  const fl=confFlagged(); if(!fl.length) return "";
+  return `<p style="margin-top:14px">שמתי לב שמילים האלה מתבלבלות לך: ${fl.slice(0,4).map(e=>`<bdi class="en">${e.a}</bdi> ו-<bdi class="en">${e.b}</bdi>`).join(", ")}</p>
+    <div class="row"><button class="btn" data-act="${act(()=>startConfusionPractice())}">🎯 תרגול ממוקד בבלבולים שלי</button></div>`;
 }
