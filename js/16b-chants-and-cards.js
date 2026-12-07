@@ -94,7 +94,7 @@ function vocabPool(set){ return ((window.VOCAB||{})[set]||[]); }
 function startMeaning(set){
   const V=vocabPool(set);
   const items=freshPick("mean_"+set,V,8,v=>v[0]).map(v=>({show:`<div class="bigword" style="font-size:${cardWordSize(v[0])}">${v[0]}</div><p class="en" style="text-align:center">${exHTML(v[2],v[0])}</p><p>מה פירוש המילה?</p>`,
-    opts:[v[1],...pickN([...new Set(V.map(x=>x[1]))].filter(h=>h!==v[1]),3)],ans:0,say:v[0],x:`<bdi class="en">${v[0]}</bdi> = ${v[1]}`}));
+    opts:[v[1],...pickN([...new Set(V.map(x=>x[1]))].filter(h=>h!==v[1]),3)],ans:0,say:v[0],w:v[0],x:`<bdi class="en">${v[0]}</bdi> = ${v[1]}`}));
   startQZ({title:"🔤 מה פירוש המילה?",sis:"zichrona",again:`startMeaning('${set}')`,back:"goMap()",items,intro:"קוראים את המילה ואת המשפט שלה, ובוחרים פירוש. המשפט עוזר לנחש לפי ההקשר."});
 }
 /** מתחיל משחק השלמת משפטים לקבוצת המילים set. */
@@ -103,7 +103,7 @@ function startComplete(set){
   const items=freshPick("comp_"+set,V,8,v=>v[0]).map(v=>{ const re=new RegExp("\\b"+v[0]+"\\w*","i"), m=v[2].match(re);
     const shown=m?v[2].replace(re,'<span class="blank">&nbsp;&nbsp;&nbsp;&nbsp;</span>'):v[2];
     return {show:`<p class="en" style="font-size:1.6em;text-align:center;line-height:1.8">${shown}</p><p>איזו מילה משלימה את המשפט?</p>`,
-      opts:[v[0],...pickN(V.filter(x=>x!==v).map(x=>x[0]),3)],ans:0,en:true,x:`<bdi class="en">${v[0]}</bdi> = ${v[1]}`,sayAfter:v[2]}; });
+      opts:[v[0],...pickN(V.filter(x=>x!==v).map(x=>x[0]),3)],ans:0,en:true,w:v[0],x:`<bdi class="en">${v[0]}</bdi> = ${v[1]}`,sayAfter:v[2]}; });
   startQZ({title:"🧩 השלמת משפט",sis:"dikduka",again:`startComplete('${set}')`,back:"goMap()",items,intro:"כמו בפסיכומטרי: משפט עם מילה חסרה, וארבע אפשרויות. קוראים את כל המשפט, ומנסים להבין מה <b>ההקשר</b> דורש לפני שמסתכלים על התשובות."});
 }
 function startConnect(st){

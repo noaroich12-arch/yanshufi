@@ -170,8 +170,9 @@ function micWord(w){
     if(ok){ score(true); setMsg("שמעתי בדיוק! 🌟","good"); }
     else {
       if(S.tries===1) score(false);
+      const fb=(typeof pronFeedbackHTML==="function")?pronFeedbackHTML(w,alts):null;   // איזה צליל השתנה (18s-pron-feedback.js)
       setMsg(S.tries<2
-        ? `שמעתי משהו כמו "<span class="en">${alts[0]}</span>". נסי שוב, צליל אחרי צליל.`
+        ? (fb?fb+`<br>נסי שוב.`:`שמעתי משהו כמו "<span class="en">${alts[0]}</span>". נסי שוב, צליל אחרי צליל.`)
         : `בואי נקשיב יחד 🔊 ואז תחזרי אחריי.`, "soft");
       if(S.tries>=2) speak(w,0.55);
     }

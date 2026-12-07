@@ -58,13 +58,13 @@ function quizPick(b,o,ans){
   const it=Q.items[Q.i], x=it.x;
   if(o===ans){
     b.classList.add("right");
-    if(!Q.tried){ Q.good++; x.lvl=Math.min(3,x.lvl+1); earn(1); }
+    if(!Q.tried){ Q.good++; x.lvl=Math.min(3,x.lvl+1); earn(1); srsRecord(x.w,true); }
     persist();
     setMsg(`נכון! 🌟 <bdi>${x.w}</bdi> = ${x.he||""}`,"good");
     document.getElementById("nx").innerHTML=`<button class="btn" data-act="${act(()=>{Q.i++;drawQuiz()})}">הבא ←</button>`;
   } else {
     b.classList.add("wrong"); bad();
-    if(!Q.tried){ x.lvl=0; persist(); if(!Q.retry.has(x.w)){ Q.retry.add(x.w); Q.items.push({x,t:it.t}); } }
+    if(!Q.tried){ x.lvl=0; srsRecord(x.w,false); confRecord(ans,o); persist(); if(!Q.retry.has(x.w)){ Q.retry.add(x.w); Q.items.push({x,t:it.t}); } }
     Q.tried=true;
     setMsg("לא בדיוק. נסי שוב. המילה הזאת תחזור בסוף המבחן.","soft");
   }
@@ -128,6 +128,7 @@ function showGames(){
     <div class="tiles">${GAMES.map(g=>{ const s=SISTERS[g.sis], fit=scopeFits(g.id); return `<button class="tile ${fit?"":"nofit"}" style="background:${s.bg}" data-act="${g.id==="bridge"?actFrom(g.run):introOn(g.id,g.run)}">
       <span class="e">${g.e}</span><b>${g.name}</b><span>${sis(g.sis,.8)} עם ${s.name}</span><span style="color:var(--ink);font-size:.95em">${g.d}</span>${fit?"":`<span class="hint">לא מתאים לתחנה שבחרת: ייקחו מילים מכל מה שלמדת</span>`}</button>`; }).join("")}</div>
     <div class="tiles" style="margin-top:14px">
+      <button class="tile" style="background:#e6f3ff" data-act="showListening()"><span class="e">👂</span><b>הבנת הנשמע</b><span class="hint">${Object.keys(save.listen||{}).length} מתוך ${LISTEN.length} פסקאות</span></button>
       <button class="tile" style="background:#fff" data-act="showWheel()"><span class="e">🎡</span><b>גלגל המזל</b><span class="hint">${wheelReady()?"מחכה לך היום!":"חוזר מחר"}</span></button>
       <button class="tile" style="background:#fff" data-act="showAlbum()"><span class="e">📔</span><b>אלבום המדבקות</b><span class="hint">${(save.stickers||[]).length} מתוך ${STICKERS.length}</span></button>
       <button class="tile" style="background:#fff" data-act="showWardrobe()"><span class="e">🚪</span><b>הארון של ינשופי</b><span class="hint">🌰 ${save.wallet||0} בלוטים</span></button>

@@ -82,7 +82,7 @@ function showStation(id, skip){
   $app.innerHTML=`<div class="nav"><button class="small" data-act="goMap()">→ למפת האוצר</button><span class="hint">תחנה ${i} מתוך ${all.length-1}</span><span></span></div>
     <div class="card sthead"><div class="bigdot">${chState(c)==="done"?"✓":c.e}</div>
       <div><h2 style="margin:0">תחנה ${i}: ${c.t}</h2><p style="margin:6px 0">${c.sub}</p><p class="hint" style="text-align:right;margin:0">${prog}</p></div></div>
-    <div class="card">${chapterBody(c)}</div>
+    <div class="card">${chapterBody(c)}</div>${typeof stTestCard==="function"?stTestCard(c):""}
     <div class="row">${i>0?`<button class="btn ghost" data-act="showStation('${all[i-1].id}',true)">→ התחנה הקודמת</button>`:""}<button class="btn alt" data-act="goMap()">🗺️ למפה</button>${i<all.length-1?`<button class="btn ghost" data-act="showStation('${all[i+1].id}',true)">התחנה הבאה ←</button>`:""}</div>`;
   window.scrollTo(0,0);
 }
@@ -100,6 +100,7 @@ function showTools(){
     + `<div class="card" style="text-align:center">${owlSay("<b>מילים דומות אבל שונות</b> 👀 כמו <span class='en'>hat</span> ו-<span class='en'>hot</span>. אימון קצר של העין והאוזן, לאות האמצעית.")}
       <div class="row"><button class="btn alt" data-act="${introOn("pairs","startPairs()")}">👂👀 לאימון מילים דומות</button></div></div>`
     + myPairsCard()
+    + (typeof srsToolsCard==="function"?srsToolsCard():"") + (typeof ptToolsCard==="function"?ptToolsCard():"") + (typeof tgToolsCard==="function"?tgToolsCard():"")
     + `<p class="legend">🎤 המיקרופון עובד ב-Edge או ב-Chrome כשיש אינטרנט. בפעם הראשונה הדפדפן ישאל אם מותר להשתמש בו, ולוחצים "אפשר".<br>מילה עם קו מנוקד ירוק היא <b>מילה שזוכרים בעל פה</b>, כמו the ו-is, כי היא לא לפי החוק.</p>`;
   window.scrollTo(0,0);
 }

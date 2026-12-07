@@ -66,7 +66,7 @@ function startQZ(cfg){
 }
 /** מצייר את השאלה הנוכחית בחידון הכללי, ובסופו את הסיכום. */
 function drawQZ(){
-  if(QZ.i>=QZ.items.length){ gameEnd(QZ.sis,QZ.again,QZ.good,QZ.items.length,QZ.extra||""); return; }
+  if(QZ.i>=QZ.items.length){ if(QZ.onEnd) QZ.onEnd(); gameEnd(QZ.sis,QZ.again,QZ.good,QZ.items.length,QZ.extra||""); return; }
   const it=QZ.items[QZ.i]; QZ.tried=false;
   const order=it.keep?it.opts.map((o,i)=>i):shuffle(it.opts.map((o,i)=>i));
   $app.innerHTML=`<div class="nav"><button class="small" data-act="${actFrom(QZ.back||"showGames()")}">→ חזרה</button><span class="hint">${QZ.title} · ${QZ.i+1} מתוך ${QZ.items.length}</span><span></span></div>
@@ -81,13 +81,13 @@ function drawQZ(){
 /** תשובה בחידון הכללי: בודק אם i נכונה ומגיב. */
 function qzPick(b,i){
   const it=QZ.items[QZ.i];
-  if(i===it.ans){ b.classList.add("right"); if(!QZ.tried){ QZ.good++; earn(1); }
+  if(i===it.ans){ b.classList.add("right"); if(!QZ.tried){ QZ.good++; earn(1); if(it.w) srsRecord(it.w,true); }
     setMsg(praise()+(it.x?"<br><span style='font-weight:normal'>"+it.x+"</span>":""),"good");
     if(it.after) document.getElementById("qzafter").innerHTML=it.after;
     if(it.sayAfter) speak(it.sayAfter,0.75);
     document.querySelectorAll(".opt").forEach(o=>o.disabled=true);
     document.getElementById("nx").innerHTML=`<button class="btn" data-act="${act(()=>{QZ.i++;drawQZ()})}">הבא ←</button>`; }
-  else { b.classList.add("wrong"); b.disabled=true; QZ.tried=true; bad(); setMsg("לא בדיוק. "+(it.hint||it.x||"נסי שוב 🙂"),"soft"); }
+  else { b.classList.add("wrong"); b.disabled=true; if(!QZ.tried){ if(it.w) srsRecord(it.w,false); confRecord(it.opts[it.ans],it.opts[i]); } QZ.tried=true; bad(); setMsg("לא בדיוק. "+(it.hint||it.x||"נסי שוב 🙂"),"soft"); }
 }
 const pickN=(arr,n,not)=>shuffle(arr.filter(x=>!not||!not.includes(x))).slice(0,n);
 const realWords=()=>{ const s=new Set(Object.keys(allKnown())); Object.keys(PIC).forEach(w=>s.add(w)); Object.values(window.VOCAB||{}).forEach(L=>L.forEach(v=>s.add(v[0]))); (window.TEXTS||[]).forEach(t=>t.s.forEach(x=>txWords(x[0]).forEach(w=>s.add(cleanW(w))))); return s; };

@@ -45,7 +45,8 @@ function startGrammar(){
   const T=GTOPICS(), done=save.gramDone||{};
   $app.innerHTML=gameTop("dikduka","משפטים חכמים")+`<div class="card">${sisSay("dikduka","במה נתאמן היום? 🎓 בכל נושא יש <b>חוק אחד</b> שאני מסבירה, ואחריו משפטים שמתרגלים אותו לעומק. אפשר גם לערבב מכל הנושאים.")}
     <div class="tiles" style="margin-top:14px">${T.map((t,i)=>`<button class="tile" style="background:#efe6ff" data-act="startGrTopic(${i})"><span class="e">${gIcon(t)}</span><b>${gName(t)}</b>${gEn(t)}<span class="hint">${t.qs.length} משפטים${done[t.id]?` · ✓ ${done[t.id]} נכונות`:""}</span></button>`).join("")}
-      <button class="tile" style="background:#fff6cc" data-act="startGrTopic(-1)"><span class="e">🎲</span><b>ערבוב מכל הנושאים</b><span class="hint">8 משפטים מכל מקום</span></button></div></div>`;
+      <button class="tile" style="background:#fff6cc" data-act="startGrTopic(-1)"><span class="e">🎲</span><b>ערבוב מכל הנושאים</b><span class="hint">8 משפטים מכל מקום</span></button>
+      <button class="tile" style="background:#e3f6e8" data-act="startTypeGrammar()"><span class="e">⌨️</span><b>להקליד בעצמי</b><span class="hint">בלי אפשרויות, כותבים את המילה</span></button></div></div>`;
   window.scrollTo(0,0);
 }
 /** מתחיל תרגול בנושא דקדוק i (או תערובת כשאין נושא). */
@@ -61,7 +62,7 @@ function startGrTopic(i){
   drawGrammar();
 }
 /** כרטיס ההסבר של חוק הדקדוק של הנושא הנוכחי. */
-function grRuleCard(){ const t=GR.topic, short=grammarShort(t); return `<div class="card" style="background:#f6f1ff">${sisSay("dikduka",`<b>${gIcon(t)} ${gName(t)}</b> &nbsp;${gEn(t)}<br>${short||t.rule}`)}${short?moreBox(t.rule):""}<div class="row"><button class="btn" data-act="${act(()=>{GR.showRule=false;drawGrammar()})}">הבנתי, לתרגול ←</button></div></div>`; }
+function grRuleCard(){ const t=GR.topic, short=grammarShort(t); return `<div class="card" style="background:#f6f1ff">${sisSay("dikduka",`<b>${gIcon(t)} ${gName(t)}</b> &nbsp;${gEn(t)}<br>${short||t.rule}`)}${short?moreBox(t.rule):""}${typeof gMistakesHTML==="function"?gMistakesHTML(t):""}<div class="row"><button class="btn" data-act="${act(()=>{GR.showRule=false;drawGrammar()})}">הבנתי, לתרגול ←</button></div></div>`; }
 /** מצייר את השאלה הנוכחית בדקדוק, או את ההסבר, או את הסיכום. */
 function drawGrammar(){
   if(GR.showRule){ $app.innerHTML=gameTop("dikduka","משפטים חכמים")+grRuleCard(); window.scrollTo(0,0); return; }
@@ -84,10 +85,12 @@ function grPick(b,i){
   const q=GR.qs[GR.i], full=grEn(q.s).replace("___",q.o[i]).replace(" .",".").replace(" ?","?").replace(" !","!");
   document.getElementById("gs").innerHTML=grEn(q.s).replace("___",`<span class="blank">${q.o[i]}</span>`);
   if(i===q.a){ b.classList.add("right"); if(!GR.tried){GR.good++; earn(1);} speak(full,0.75);
-    setMsg(praise()+"<br><span style='font-weight:normal'>"+q.x+"</span>","good");
+    setMsg(praise()+"<br><span style='font-weight:normal'>"+q.x+"</span>"+grMore(),"good");
     document.getElementById("nx").innerHTML=`<button class="btn" data-act="${act(()=>{GR.i++;drawGrammar()})}">הבא ←</button>`; }
-  else { b.classList.add("wrong"); bad(); GR.tried=true; setMsg("לא בדיוק. רמז:<br><span style='font-weight:normal'>"+q.x+"</span>","soft"); }
+  else { b.classList.add("wrong"); bad(); GR.tried=true; setMsg("לא בדיוק. רמז:<br><span style='font-weight:normal'>"+q.x+"</span>"+grMore(),"soft"); }
 }
+/** כפתור "עוד הסבר" אחרי משוב בדקדוק: פותח את כל החוק של הנושא (המשוב עצמו נשאר משפט אחד). בערבוב נושאים אין כפתור. */
+function grMore(){ return GR.topic&&typeof moreBox==="function" ? moreBox(grammarShort(GR.topic)?grammarShort(GR.topic)+"<br>"+GR.topic.rule:GR.topic.rule) : ""; }
 
 /* ---- 🐍🎲 נחשים וסולמות ---- */
 const SL_LAD={3:11,7:15,12:20,18:26};

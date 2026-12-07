@@ -120,10 +120,10 @@ function hud(){
   const n=save.total||0, st=stageOf(n), g=nextGift(n), prevAt=(GIFTS.filter(x=>x.at<=n).pop()||{at:0}).at;
   const pct=g?Math.round(100*(n-prevAt)/(g.at-prevAt)):100, s=streak();
   const m=mood();
-  return `<div class="hud" data-act="showNest()" title="לקן של ינשופי">
+  return `<div class="hud" data-act="showWhereAmI()" title="איפה אני">
     <span class="pet" style="font-size:${2.4*st.size}em">${petHTML(st.e)}</span>
     <div class="gp"><b>${st.name}</b> ${m.e} ${m.txt} · ⭐ ${n} · 🌰 ${save.wallet||0} בלוטים ${s?`· 🔥 ${s} ${s===1?"יום":"ימים"} ברצף`:""}
-      ${g?`<div class="progress"><div style="width:${pct}%"></div></div><span class="hint">עוד ${g.at-n} ⭐ עד המתנה הבאה: ${g.e} · לחיצה כאן: לקן ולהאכלה</span>`:"<div class='hint'>אספת את כל המתנות! 👑</div>"}</div></div>`;
+      ${g?`<div class="progress"><div style="width:${pct}%"></div></div><span class="hint">עוד ${g.at-n} ⭐ עד המתנה הבאה: ${g.e} · לחיצה כאן: איפה אני</span>`:"<div class='hint'>אספת את כל המתנות! 👑</div>"}</div></div>`;
 }
 /** מצייר את הקן של ינשופי: מצב רוח, ארנק, האכלה ולבוש. */
 function showNest(said){
@@ -198,7 +198,7 @@ const RULE_QS=[
 function levelCompleted(id){
   save.done=save.done||[];
   if(save.done.includes(id)) return;
-  save.done.push(id); persist();
+  save.done.push(id); persist(); if(typeof dailyMark==="function") dailyMark("unit");
   const n=save.done.length;
   if(n%3===0) setTimeout(()=>celebrate({e:"🏅",name:"מדליה",title:`מדליה על ${n} שלבים!`,say:"ינשופי תולה אותה בגאווה בקן. ואם בא לך, טולי מחכה בפינה שלה עם שאלות על החוקים 🐛"}),1200);
 }

@@ -103,7 +103,7 @@ function goMap(){
   const c=curChapter();
   let h = hud()
     + `<div class="welcome">${owlSay("שלום! 🦉 זו מפת האוצר. כל תחנה היא חוק קריאה חדש. <b>לוחצים על תחנה</b>, או ממשיכים מאיפה שעצרנו.")}
-       <div class="row"><button class="btn big" data-act="continueHere()">📍 להמשיך: ${c.e} ${c.t}</button></div></div>`
+       <div class="row"><button class="btn big" data-act="continueHere()">📍 להמשיך: ${c.e} ${c.t}</button>${typeof dailyBtn==="function"?dailyBtn():""}</div></div>`
     + treasureMap()
     + `<div class="hometiles">
         <button class="htile" data-act="showTexts()"><span>📖</span><b>טקסטים</b></button>
@@ -113,6 +113,7 @@ function goMap(){
         <button class="htile" data-act="showTools()"><span>🧰</span><b>המילים שלי</b></button>
         <button class="htile" data-act="showWheel()"><span>🎡</span><b>גלגל המזל</b></button>
         <button class="htile" style="grid-column:1/-1;background:#e1efff" data-act="${introOn("simfile","showSimFile()")}"><span>📄</span><b>מילים דומות אך שונות</b></button>
+        ${typeof ptTile==="function"?ptTile():""}
       </div>`;
   if(location.hostname==="localhost") h += `<div class="row"><button class="btn ghost" data-act="sendToWeb()">📤 להעביר את ההתקדמות לגרסה באינטרנט</button></div>`;
   $app.innerHTML = h; window.scrollTo(0,0);

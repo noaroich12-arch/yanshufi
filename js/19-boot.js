@@ -29,6 +29,7 @@
   MAGIC_WORDS=null;
   // דקדוק מתקדם מצטרף לנושאים של דקדוקה
   (window.ADV_GRAMMAR||[]).forEach(t=>{ window.GRAMMAR_TOPICS=window.GRAMMAR_TOPICS||[]; if(!window.GRAMMAR_TOPICS.some(x=>x.id===t.id)) window.GRAMMAR_TOPICS.push(t); });
+  if(window.applyGrammarMore) window.applyGrammarMore(GNAME);   // הרחבות הדקדוק (data/grammar-more-*.js)
   Object.assign(GNAME,{future:["עתיד","will · going to","🔮"],perfect:["הווה מושלם","have done · since · for","🕰️"],passive:["סביל","is made · was built","🏭"],
     cond:["משפטי תנאי","if ... will · if ... would","🔀"],rel:["משפט זיקה","who · which · that · where","🔗"],reported:["דיבור עקיף","he said that...","💬"],
     modal:["חייב, כדאי, אולי","must · should · might","🚦"],gerund:["to או ing","want to · enjoy -ing","🎯"]});
@@ -75,7 +76,7 @@ const NAV_FNS=["goMap","startLevel","startPairs","showNest","showBank","startQui
   "startBalloons","startBuild","startPyramid","startGrammar","startGrTopic","startSL","showAlbum","showShop","showWardrobe","showWheel",
   "startTuliQuiz","showBridge","showRS","startText","showLetters","startLGame","startNonsense","startSoundBox","startChain","startSort",
   "showChants","startChant","startCards","startPhraseCards","startPhraseMatch","startMeaning","startComplete","startConnect","startRestate","stationIntro","showStation",
-  "showGuide","showTools","showIntroG","showTexts","showSimFile"];
+  "showGuide","showTools","showIntroG","showTexts","showSimFile","startStationTest","startPlacement","startTodayReview","startConfusionPractice","showWhereAmI","showDaily","showProgressFile","startTypeGrammar","showListening","startListen","showTeacherGuide","showReport"];
 /** כתובת של מסלול: המפה בלי תוספת, אחרת #s= עם המסלול. */
 function navURL(route){ return route[0]==="goMap" ? location.pathname+location.search : "#s="+encodeURIComponent(JSON.stringify(route)); }
 NAV_FNS.forEach(n=>{ const f=window[n]; if(typeof f!=="function") return;

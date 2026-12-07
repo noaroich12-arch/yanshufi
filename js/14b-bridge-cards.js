@@ -110,7 +110,8 @@ function brQuestionsHTML(){
   const q=t.q[BR.qi];
   if(!q){ brFinish(); return null; }
   BR.tried=false;
-  const opts=q[3]<0?q[2].map((o,i)=>[i,o]):shuffle(q[2].map((o,i)=>[i,o]));
+  if(q[5]) return brSpecialHTML(q);   // סידור משפטים או משפט חסר (js/14c-question-types.js)
+  const opts=(q[3]<0||q[0]==="נכון/לא")?q[2].map((o,i)=>[i,o]):shuffle(q[2].map((o,i)=>[i,o]));
   return `<div class="card"><span class="qtype">שאלה ${BR.qi+1} מתוך ${t.q.length} · ${q[0]}</span>
       ${sisSay("zrima",bidiT(q[1]))}
       <div class="row">${opts.map(([i,o])=>`<button class="opt ${/^[A-Za-z ,.'!?-]+$/.test(o)?"en":""}" data-act="brPick(this,${i})">${o}</button>`).join("")}</div>

@@ -1,0 +1,8 @@
+/* report.css: שלב 9.7. עיצוב הדוח להדפסה: בהדפסה מסתירים כפתורים, כותרת עליונה ורקעים, והטקסט שחור על לבן וגדול. */
+.report h2{margin-top:0}
+.report li{line-height:1.9;margin-bottom:4px}
+@media print{
+  body{background:#fff!important;color:#000!important}
+  .noprint,.nav,.hud,header,footer,.petbar,.tuli,#tuli,.skiplink{display:none!important}
+  .report{border:none!important;box-shadow:none!important;background:#fff!important;font-size:14pt}
+}

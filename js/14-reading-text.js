@@ -207,7 +207,8 @@ function brPick(b,i){
   if(ok){ b.classList.add("right"); if(!BR.tried){ BR.good++; earn(1); } BR.total++;
     setMsg(q[3]<0?"תודה ששיתפת! בשאלות דעה כל תשובה נכונה 💚":praise(),"good");
     document.querySelectorAll(".opt").forEach(o=>o.disabled=true);
-    document.getElementById("nx").innerHTML=`<button class="btn" data-act="${act(()=>{BR.qi++;drawBR()})}">${BR.qi===BR.t.q.length-1?"סיום ←":"השאלה הבאה ←"}</button>`; }
+    if(typeof q[4]==="number") brShowWhere(q[4]);   // נכון/לא נכון: עכשיו מסמנים איפה כתוב
+    else document.getElementById("nx").innerHTML=brNextHTML(); }
   else { b.classList.add("wrong"); b.disabled=true; if(!BR.tried) BR.total++; BR.tried=true; bad();
     setMsg("לא בדיוק. אפשר להציץ בטקסט 📖 ולחפש את המשפט שמדבר על זה.","soft"); }
 }
@@ -215,7 +216,7 @@ function brPick(b,i){
 function brFinish(){
   save.tx=save.tx||{}; const first=!save.tx[BR.id];
   save.tx[BR.id]={n:((save.tx[BR.id]||{}).n||0)+1, best:BR.runs.length?Math.min(...BR.runs,(save.tx[BR.id]||{}).best||1e9):(save.tx[BR.id]||{}).best||0};
-  persist(); if(first) earn(3,true);
+  persist(); if(first) earn(3,true); if(typeof dailyMark==="function") dailyMark("text");
   const mw=maxWorld(), nxt=(window.TEXTS||[]).find(x=>x.w<=mw && !txDone(x.id));
   const m=BR.mode==="steps"?"steps":"full", lst=m==="full"?"showTexts()":"showBridge()";
   gameEnd("zrima",`startText('${BR.id}','${m}')`,BR.good,BR.t.q.filter(q=>q[3]>=0).length,
