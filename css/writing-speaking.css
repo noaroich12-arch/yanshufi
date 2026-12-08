@@ -1,0 +1,6 @@
+/* writing-speaking.css: עיצוב למסכי כתיבה, דיבור, זיכרון וצד המורה (שלבים 11 עד 14 בתוכנית עבודה 2).
+   תיבות סימון ברשימות בדיקה גדולות מספיק למגע (44px שטח לחיצה), וכפתור הקראה קטן לא קטן מ-44px. */
+#app label:has(> input[type=checkbox]){display:flex;align-items:center;gap:10px;min-height:44px;cursor:pointer}
+#app input[type=checkbox]{width:26px;height:26px;flex:none;accent-color:#5b3d8f}
+#app .tiny{min-width:44px;min-height:44px}
+.tws.on{background:#5b3d8f;color:#fff;border-color:#5b3d8f}

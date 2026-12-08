@@ -39,7 +39,7 @@ function writeTask(id){
   if(window.speechSynthesis) speechSynthesis.cancel(); const t=WRITE_TASKS.find(x=>x.id===id); if(!t){ showWriteSpeak(); return; }
   save.write=save.write||{}; const d=save.write[id]=save.write[id]||{t:"",c:[]}; BACK=`writeTask('${id}')`;
   $app.innerHTML=`<div class="nav"><button class="small" data-act="showWriting('${t.lv}')">→ לכל המשימות</button><span class="hint">${t.e} ${t.he}</span><span></span></div>
-    <div class="card"><h3>המצב</h3><div class="text en" dir="ltr" style="text-align:left;white-space:pre-wrap">${t.situation}</div>
+    <div class="card"><h3>המצב</h3><div class="en" dir="ltr" style="text-align:left;white-space:pre-wrap;font-size:1.15em;line-height:1.7">${t.situation}</div>
       <div class="row"><button class="btn alt" data-act="${act((p0)=>speak(p0,0.8),t.situation.replace(/\n/g,". "))}">🔊 להקשיב</button></div>
       <h3>המשימה</h3><p>${t.ask}</p>${writeGuideHTML(WRITE_GUIDE[t.guide])}
       <h3>הכתיבה שלי</h3>
@@ -53,6 +53,6 @@ function writeTask(id){
 /** מציג את התשובה לדוגמה, עם הסבר שזו רק אפשרות אחת. */
 function writeShowSample(t){
   document.getElementById("wsample").innerHTML=`<div class="card" style="background:#e9f7ec;text-align:left"><p style="text-align:right"><b>תשובה לדוגמה.</b> זו אפשרות אחת מתוך הרבה. אפשר להשוות לרשימת הבדיקה, ולא צריך לכתוב אותו דבר 🙂</p>
-    <div class="text en" dir="ltr" style="white-space:pre-wrap">${t.sample}</div>
+    <div class="en" dir="ltr" style="white-space:pre-wrap;font-size:1.15em;line-height:1.7">${t.sample}</div>
     <div class="row"><button class="btn alt" data-act="${act((p0)=>speak(p0,0.8),t.sample.replace(/\n+/g,". "))}">🔊 להקשיב לדוגמה</button></div></div>`;
 }

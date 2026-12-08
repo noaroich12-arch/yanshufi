@@ -3,7 +3,7 @@
    נכנסים מהמדריך למורה (18ad). הפורמט של הרשימה: "word - עברית" או "word, עברית", שורה לכל מילה. */
 /** מנתח טקסט רשימה לשורות {w, he}. מתעלם משורות לא תקינות. */
 function twParse(txt){
-  return String(txt||"").split("\n").map(l=>l.trim()).filter(Boolean).map(l=>{ const m=/^([A-Za-z][A-Za-z' -]*?)\s*[-–:,=]\s*(.+)$/.exec(l); return m?{w:m[1].trim(),he:m[2].trim()}:null; }).filter(Boolean);
+  return String(txt||"").split("\n").map(l=>l.trim()).filter(Boolean).map(l=>{ const m=/^([A-Za-z][A-Za-z' -]*?)\s*[-–:,=]\s*(.+)$/.exec(l); return m?{w:m[1].trim(),he:m[2].trim().replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}:null; }).filter(Boolean);
 }
 /** מסך הרשימה של המורה: תיבת עריכה וחידון. */
 function showTeacherWords(){

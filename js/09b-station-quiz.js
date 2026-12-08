@@ -133,6 +133,7 @@ function showGames(){
       <button class="tile" style="background:#e6f3ff" data-act="showHomo()"><span class="e">🤔</span><b>מילים שמתבלבלות</b><span class="hint">two/too, see/sea, affect/effect</span></button>
       <button class="tile" style="background:#e6f3ff" data-act="showIntonation()"><span class="e">🎵</span><b>אינטונציה וקצב</b><span class="hint">שאלה עולה, משפט יורד</span></button>
       <button class="tile" style="background:#e6f3ff" data-act="showMini()"><span class="e">🪤</span><b>מספרים וחברים מטעים</b><span class="hint">איך קוראים 3:30 ו-1st, ומילים שמטעות</span></button>
+      <button class="tile" style="background:#f4f0fa" data-act="showMemory()"><span class="e">🧠</span><b>הזיכרון שלי</b><span class="hint">דימויים, גן מילים, מחברת טעויות, אתגר שבועי</span></button>
       <button class="tile" style="background:#e9f7ec" data-act="showWriteSpeak()"><span class="e">✍️</span><b>כתיבה ודיבור</b><span class="hint">הכתבה, כתיבה קצרה, בגרות ודיבור</span></button>
       <button class="tile" style="background:#fff" data-act="showWheel()"><span class="e">🎡</span><b>גלגל המזל</b><span class="hint">${wheelReady()?"מחכה לך היום!":"חוזר מחר"}</span></button>
       <button class="tile" style="background:#fff" data-act="showAlbum()"><span class="e">📔</span><b>אלבום המדבקות</b><span class="hint">${(save.stickers||[]).length} מתוך ${STICKERS.length}</span></button>

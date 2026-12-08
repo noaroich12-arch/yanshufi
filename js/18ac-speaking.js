@@ -14,10 +14,10 @@ function speakTask(i){
   if(window.speechSynthesis) speechSynthesis.cancel(); const t=SPEAK_TASKS[i]; if(!t){ showSpeaking(); return; } const rd=t.kind==="read", model=rd?t.text:t.model;
   $app.innerHTML=`<div class="nav"><button class="small" data-act="showSpeaking()">→ לכל המשימות</button><span class="hint">${t.e} ${t.he}</span><span></span></div>
     <div class="card" style="text-align:center">${owlSay(rd?"קראי בקול, לאט ובנחת. אפשר קודם להקשיב לדוגמה.":"ענו בשניים-שלושה משפטים. אפשר להקשיב לדוגמה ולהגיד אותה במילים שלך.")}
-      ${rd?`<div class="text en" dir="ltr" style="text-align:left;font-size:1.4em">${t.text}</div>`:`<div class="bigword" dir="ltr"><bdi class="en">${t.q}</bdi></div><p class="hint">${t.hint}</p>`}
+      ${rd?`<div class="en" dir="ltr" style="text-align:left;font-size:1.3em;line-height:1.8">${t.text}</div>`:`<div class="bigword" dir="ltr"><bdi class="en">${t.q}</bdi></div><p class="hint">${t.hint}</p>`}
       <div class="row"><button class="btn alt" data-act="${act((p0)=>speak(p0,0.75),rd?t.text:t.q)}">🔊 ${rd?"להקשיב לדוגמה":"להקשיב לשאלה"}</button>${rd?"":`<button class="btn alt" data-act="${act((p0)=>speak(p0,0.8),model)}">🔊 דוגמה לתשובה</button>`}</div>
       <div class="row">${recBtn(()=>model)}</div><div class="msg" id="msg"></div>
-      ${rd?"":`<details style="text-align:left"><summary style="text-align:right">לראות את התשובה לדוגמה</summary><div class="text en" dir="ltr">${model}</div></details>`}
+      ${rd?"":`<details style="text-align:left"><summary style="text-align:right">לראות את התשובה לדוגמה</summary><div class="en" dir="ltr" style="font-size:1.15em;line-height:1.7">${model}</div></details>`}
       <div class="row"><button class="btn" data-act="${act(()=>{ save.speak=save.speak||{}; if(!save.speak[t.id]) earn(1); save.speak[t.id]=true; persist(); showSpeaking(); })}">✔ ניסיתי</button></div></div>`;
   window.scrollTo(0,0);
 }
