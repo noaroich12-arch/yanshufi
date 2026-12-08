@@ -9,6 +9,7 @@ function reportLearned(){
     <li>מילים שנפגשו בתרגול: <b>${w.seen}</b>, מהן חזקות: <b>${w.strong}</b></li>
     <li>טקסטים שנקראו: <b>${tx.filter(t=>txDone(t.id)).length}</b> מתוך ${tx.length}</li>
     <li>נושאי דקדוק שתורגלו: <b>${g}</b></li><li>פסקאות הבנת הנשמע: <b>${ls}</b> מתוך ${(window.LISTEN||[]).length}</li>
+    <li>משימות כתיבה: <b>${Object.values(save.write||{}).filter(x=>x.done).length}</b> מתוך ${(window.WRITE_TASKS||[]).length}, משימות דיבור: <b>${Object.keys(save.speak||{}).length}</b> מתוך ${(window.SPEAK_TASKS||[]).length}</li>
     <li>ימי למידה: <b>${(save.days||[]).length}</b>, כוכבים: <b>${save.total||0}</b></li>`;
 }
 /** טעויות חוזרות: מילים חלשות וצלילים בהגייה. */

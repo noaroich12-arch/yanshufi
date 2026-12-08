@@ -54,10 +54,10 @@ function startGrTopic(i){
   const T=GTOPICS();
   if(i<0||!T[i]){
     const all=T.flatMap(t=>t.qs).concat(GRAMMAR.filter(g=>!T.some(t=>t.qs.some(q=>q.s===g.s))));
-    GR={ti:-1,topic:null,qs:freshPick("grammar_mix",all,8,q=>q.s),i:0,good:0,tried:false,showRule:false};
+    GR={ti:-1,topic:null,qs:freshPick("grammar_mix",all,8,q=>q.s+"|"+q.x),i:0,good:0,tried:false,showRule:false};
   } else {
     const t=T[i], n=Math.min(8,Math.floor(t.qs.length/2)); // חצי מהנושא בכל סיבוב, כדי שסיבוב צמוד לא יחזור על אותם משפטים
-    GR={ti:i,topic:t,qs:freshPick("gr_"+t.id,t.qs,n,q=>q.s),i:0,good:0,tried:false,showRule:true};
+    GR={ti:i,topic:t,qs:freshPick("gr_"+t.id,t.qs,n,q=>q.s+"|"+q.x),i:0,good:0,tried:false,showRule:true};
   }
   drawGrammar();
 }

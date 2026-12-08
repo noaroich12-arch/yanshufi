@@ -6,6 +6,10 @@ const PRON_TIPS = {
   sh:"הצליל <b>sh</b>: מעגלים את השפתיים ואומרים \"ש\" ארוכה.",
   ch:"הצליל <b>ch</b>: מתחילים ב\"ט\" ומיד \"ש\", כמו \"צ׳\".",
   wv:"ההבדל בין <b>w</b> ל-<b>v</b>: ב-w השפתיים מעוגלות כמו ב\"וּ\". ב-v השיניים העליונות נוגעות בשפה התחתונה.",
+  rl:"ההבדל בין <b>r</b> ל-<b>l</b>: ב-r הלשון מתקפלת לאחור ולא נוגעת בחך. ב-l קצה הלשון נוגע בחך מאחורי השיניים.",
+  pb:"ההבדל בין <b>p</b> ל-<b>b</b>: ב-p יוצא פוף של אוויר (נייר מול הפה יזוז). ב-b הקול רוטט מההתחלה ואין פוף.",
+  fv:"ההבדל בין <b>f</b> ל-<b>v</b>: בשניהם השיניים העליונות נוגעות בשפה התחתונה. ב-f אין קול, וב-v הקול רוטט.",
+  sz:"ההבדל בין <b>s</b> ל-<b>z</b>: ב-s האוויר יוצא בלי קול. ב-z הקול רוטט, כמו זמזום.",
   ng:"הצליל <b>ng</b>: הצליל נשאר באף, בלי \"ג\" בסוף. כמו ב-sing.",
   h:"הצליל <b>h</b> בהתחלה: נשיפה קלה של אוויר, כמו כשמחממים אצבעות קפואות.",
   end:"הצליל האחרון במילה לא נשמע. אפשר לסיים את המילה בבירור.",
@@ -26,6 +30,8 @@ function pronClosest(w,alts){
   words.forEach(h=>{ const d=pronLev(w,h); if(d<bd){ bd=d; best=h; } });
   return best?{heard:best,dist:bd}:null;
 }
+/** האם ההבדל בין שתי המילים הוא רק החלפה בין האותיות x ו-y (בכל כיוון). */
+function pronSwap(r,x,y){ return (r.tMid===x&&r.hMid===y)||(r.tMid===y&&r.hMid===x); }
 /** משווה מילה מבוקשת t למילה ששמענו h. מחזירה {pre,tMid,hMid,suf,id,tip} או null אם זהות, או אם המילים רחוקות מדי. */
 function pronDiff(t,h){
   if(t===h) return null;
@@ -39,6 +45,10 @@ function pronDiff(t,h){
   else if(/ch/.test(t)&&!/ch/.test(h)) r.id="ch";
   else if(/ng/.test(t)&&!/ng/.test(h)) r.id="ng";
   else if((r.tMid==="w"&&r.hMid==="v")||(r.tMid==="v"&&r.hMid==="w")) r.id="wv";
+  else if(pronSwap(r,"r","l")) r.id="rl";
+  else if(pronSwap(r,"p","b")) r.id="pb";
+  else if(pronSwap(r,"f","v")) r.id="fv";
+  else if(pronSwap(r,"s","z")) r.id="sz";
   else if(t[0]==="h"&&h[0]!=="h"&&r.pre==="") r.id="h";
   else if(V.test(r.tMid)&&V.test(r.hMid)) r.id="vowel"+r.tMid+r.hMid;
   else if(r.hMid===""&&r.suf==="") r.id="end";

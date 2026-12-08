@@ -22,6 +22,10 @@
   Object.entries(window.SENT_PATCH||{}).forEach(([id,m])=>{ const L=LEVELS.find(x=>x.id===id); if(!L) return;
     Object.entries(m).forEach(([k,v])=>{ const arr=k[0]==="R"?L.reads:L.para, i=+k.slice(1); if(arr&&arr[i]) arr[i]=[v[0],v[1]].concat(arr[i].slice(2)); }); });
   Object.entries(window.MORE_SENT_HE||{}).forEach(([k,v])=>{ if(!SENT_HE[k]) SENT_HE[k]=v; });
+  // מילים עם כמה משמעויות (gloss-multi-meaning.js): הפירוש החדש מחליף את הישן ביחידות ובתחנות המתקדמות
+  const GP=window.GLOSS_PATCH||{};
+  LEVELS.forEach(L=>(L.words||[]).forEach(w=>{ if(GP[w[0]]) w[1]=GP[w[0]]; }));
+  Object.values(window.VOCAB||{}).forEach(L=>L.forEach(w=>{ if(GP[w[0]]) w[1]=GP[w[0]]; }));
   (window.MORE_PAIRS||[]).forEach(g=>{ if(!PAIRS.some(p=>p.join()===g.join())) PAIRS.push(g); });
   Object.entries(window.MORE_TWIN||{}).forEach(([k,v])=>{ if(!TWIN_HE[k]) TWIN_HE[k]=v; });
   const used=new Set(Object.values(PIC).map(v=>v[0]));
@@ -76,7 +80,7 @@ const NAV_FNS=["goMap","startLevel","startPairs","showNest","showBank","startQui
   "startBalloons","startBuild","startPyramid","startGrammar","startGrTopic","startSL","showAlbum","showShop","showWardrobe","showWheel",
   "startTuliQuiz","showBridge","showRS","startText","showLetters","startLGame","startNonsense","startSoundBox","startChain","startSort",
   "showChants","startChant","startCards","startPhraseCards","startPhraseMatch","startMeaning","startComplete","startConnect","startRestate","stationIntro","showStation",
-  "showGuide","showTools","showIntroG","showTexts","showSimFile","startStationTest","startPlacement","startTodayReview","startConfusionPractice","showWhereAmI","showDaily","showProgressFile","startTypeGrammar","showListening","startListen","showTeacherGuide","showReport"];
+  "showGuide","showTools","showIntroG","showTexts","showSimFile","startStationTest","startPlacement","startTodayReview","startConfusionPractice","showWhereAmI","showDaily","showProgressFile","startTypeGrammar","showListening","startListen","showTeacherGuide","showReport","showLifeWords","lifeTopic","showHomo","homoList","showIntonation","intonLesson","showMini","miniTopic","showWriteSpeak","startTyped","showWriting","writeTask","showSpeaking","speakTask","showPrintList","showTeacherWords","teacherQuiz","showTeacherText"];
 /** כתובת של מסלול: המפה בלי תוספת, אחרת #s= עם המסלול. */
 function navURL(route){ return route[0]==="goMap" ? location.pathname+location.search : "#s="+encodeURIComponent(JSON.stringify(route)); }
 NAV_FNS.forEach(n=>{ const f=window[n]; if(typeof f!=="function") return;

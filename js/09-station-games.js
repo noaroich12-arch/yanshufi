@@ -77,7 +77,10 @@ const isCVC = w => /^[^aeiou][aeiou][^aeiouy]$/.test(w);
 /** בודק שכל מילה בקבוצה g פשוטה (עיצור-תנועה-עיצור) או כבר נלמדה. */
 function okGroup(g){ const s=learnedWords(); return g.every(w=>isCVC(w)||s.has(w)); }
 /** מחזיר פירוש בעברית למילה w מהבנק, מהטקסט הפתוח או מרשימות המילים של המשחק. */
-function heOf(w){
+/** פירוש מילה: קודם המילה כמו שהיא, ואם אין, צורה של מילה מוכרת (רבים, עבר, ing...) דרך formHe (18v-word-forms.js). */
+function heOf(w){ return heOfExact(w) || (window.formHe ? formHe(w) : ""); }
+/** פירוש של המילה בדיוק כמו שהיא כתובה, בלי ניחוש צורות. */
+function heOfExact(w){
   if(save.bankHe && save.bankHe[w]) return save.bankHe[w];
   if(window.BR && BR.t && BR.t.gl && BR.t.gl[w]) return BR.t.gl[w];
   for(const L of Object.values(window.VOCAB||{})){ const f=L.find(v=>v[0]===w); if(f) return f[1]; }

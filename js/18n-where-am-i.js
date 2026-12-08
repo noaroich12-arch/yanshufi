@@ -34,6 +34,8 @@ function showWhereAmI(){
       <div class="row">${due?`<button class="btn alt" data-act="${act(()=>startTodayReview())}">🔁 לחזרה של היום</button>`:""}<button class="btn ghost" data-act="showTools()">🧰 המילים שלי</button></div></div>
     <div class="card"><h3>📖 קריאה</h3><p>קראת ${txRead} מתוך ${tx.length} טקסטים.</p>
       <div class="row"><button class="btn ghost" data-act="showTexts()">📖 לטקסטים</button></div></div>
+    <div class="card"><h3>✍️ כתיבה ודיבור</h3><p>כתבת ${Object.values(save.write||{}).filter(x=>x.done).length} מתוך ${(window.WRITE_TASKS||[]).length} משימות כתיבה, וניסית ${Object.keys(save.speak||{}).length} מתוך ${(window.SPEAK_TASKS||[]).length} משימות דיבור.</p>
+      <div class="row"><button class="btn ghost" data-act="showWriteSpeak()">✍️ לכתיבה ודיבור</button></div></div>
     <div class="row">${typeof dailyBtn==="function"?dailyBtn():""}<button class="btn alt" data-act="showNest()">🦉 לקן של ינשופי</button><button class="btn ghost" data-act="${act(()=>showProgressFile())}">💾 לשמור את ההתקדמות</button><button class="btn ghost" data-act="showReport()">🖨️ דוח להדפסה</button></div>`;
   window.scrollTo(0,0);
 }

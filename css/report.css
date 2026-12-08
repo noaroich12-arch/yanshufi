@@ -6,3 +6,6 @@
   .noprint,.nav,.hud,header,footer,.petbar,.tuli,#tuli,.skiplink{display:none!important}
   .report{border:none!important;box-shadow:none!important;background:#fff!important;font-size:14pt}
 }
+.ptab{width:100%;border-collapse:collapse;font-size:1.15em}
+.ptab th,.ptab td{border:1px solid #999;padding:8px 10px;text-align:right}
+@media print{.ptab{font-size:14pt}.ptab td{height:2.2em}}

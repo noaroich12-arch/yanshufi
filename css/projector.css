@@ -1,0 +1,7 @@
+/* projector.css: מצב הקרנה (שלב 13.8 בתוכנית עבודה 2). המחלקה proj על body מופעלת מהמדריך למורה.
+   גופן גדול, בלי כוכבים ובלי כפתורי עזר, כדי שיהיה קריא על מסך או מקרן בכיתה. הצבעים נשארים כהים על בהיר. */
+body.proj #app{font-size:1.35em;line-height:1.7}
+body.proj .hud,body.proj .petbar,body.proj #morepill,body.proj .tulifab,body.proj .progress{display:none!important}
+body.proj .btn,body.proj .tile{font-size:1.15em}
+body.proj .bigword,body.proj .big-en{font-size:3.4em}
+body.proj .hint{font-size:1em;color:#333}

@@ -1,0 +1,33 @@
+/* gloss-text-words-a.js: פירוש בעברית למילים שמופיעות בטקסטים של תחנות 0 עד 8 ולא היה להן פירוש של מילה בודדת (שלב 2.2 בתוכנית עבודה 2).
+   כשלוחצים על מילה בטקסט, טולי מחפש אותה כאן דרך SENT_HE. מילה עם שתי משמעויות נפוצות מקבלת שתיהן. שמות פרטיים מסומנים "שם פרטי". */
+Object.assign(window.MORE_SENT_HE = window.MORE_SENT_HE || {}, {
+  able:"מסוגל, יכול", act:"לפעול, להתנהג. גם: מעשה", activities:"פעילויות", actually:"בעצם, באמת", admit:"להודות", advisor:"יועץ", age:"גיל",
+  ah:"אה", always:"תמיד", among:"בין, בקרב", amy:"שם פרטי", anyone:"מישהו, כל אחד", apart:"בנפרד, רחוק זה מזה", appears:"נראה, מופיע",
+  apply:"להגיש בקשה. גם: להפעיל", attached:"מחובר, מצורף", bakery:"מאפייה", balcony:"מרפסת", battles:"קרבות", became:"נהיה, הפך", become:"להפוך, להיות",
+  becomes:"הופך, נהיה", before:"לפני", beneath:"מתחת ל-", beside:"ליד", birch:"ליבנה (עץ)", bodies:"גופים", body:"גוף", brent:"שם פרטי",
+  bring:"להביא", build:"לבנות", buildings:"בניינים", but:"אבל", cannot:"לא יכול", champ:"אלוף", change:"לשנות, שינוי. גם: עודף", changed:"שינה, השתנה",
+  changes:"שינויים, משנה", charge:"לטעון, לחייב", chicken:"עוף, תרנגולת", "children's":"של הילדים", classrooms:"כיתות", clear:"ברור, שקוף", clock:"שעון קיר",
+  close:"לסגור. גם: קרוב", closely:"מקרוב, בקפידה", coconut:"קוקוס", cohen:"שם משפחה", color:"צבע", considering:"בהתחשב ב-, שוקל", copy:"להעתיק, העתק",
+  costs:"עולה, עלויות", created:"יצר, נוצר", customer:"לקוח", dana:"שם פרטי", daniel:"שם פרטי", dear:"יקר, יקרה", department:"מחלקה", device:"מכשיר",
+  diary:"יומן אישי", difference:"הבדל", disappointing:"מאכזב", "don't":"לא, אל (קיצור של do not)", dr:"ד״ר", drink:"לשתות, משקה", drinks:"שותה, משקאות", during:"במהלך",
+  earlier:"קודם, מוקדם יותר", early:"מוקדם", easy:"קל", either:"גם לא, או זה או זה", eleven:"אחד עשר", elm:"בוקיצה (עץ)", emergency:"חירום", enemies:"אויבים",
+  english:"אנגלית", ever:"אי פעם", excellent:"מצוין", excuse:"תירוץ. גם: לסלוח", experts:"מומחים", farmers:"חקלאים", fast:"מהר, מהיר", faye:"שם פרטי", fear:"פחד",
+  film:"סרט", finger:"אצבע", finish:"לסיים", flat:"שטוח. גם: דירה", force:"כוח, לכפות", forty:"ארבעים", forward:"קדימה", fought:"נלחם", fran:"שם פרטי",
+  friday:"יום שישי", frustrating:"מתסכל", "goat's":"של העז", golden:"זהוב, מזהב", gramps:"סבא (בחיבה)", grandmother:"סבתא", ha:"הא (צחוק)", haifa:"חיפה",
+  happily:"בשמחה", hawaii:"הוואי", hello:"שלום", here:"כאן", himself:"בעצמו", hooray:"הידד", hundred:"מאה", hunters:"ציידים", include:"לכלול", inside:"בתוך",
+  its:"שלו, שלה (של דבר)", itself:"בעצמו, בעצמה (דבר)", july:"יולי", june:"יוני", kindness:"טוב לב", "king's":"של המלך", kingdom:"ממלכה", lady:"גברת",
+  large:"גדול", less:"פחות", "let's":"בואו נ-", lia:"שם פרטי", library:"ספרייה", lily:"שם פרטי. גם: חבצלת", limited:"מוגבל", lion:"אריה", liquid:"נוזל",
+  lucy:"שם פרטי", make:"לעשות, ליצור", melts:"נמס", mia:"שם פרטי", models:"דגמים", monday:"יום שני", moral:"מוסר השכל", more:"יותר, עוד", mr:"מר", ms:"גב׳",
+  neal:"שם פרטי", nearby:"קרוב, בקרבת מקום", "night's":"של הלילה", nineteenth:"התשעה עשר", nobody:"אף אחד", nora:"שם פרטי", nothing:"כלום", noticed:"שם לב",
+  office:"משרד", ok:"בסדר", ordered:"הזמין, ציווה", ordinary:"רגיל", organized:"מאורגן", outdoor:"בחוץ, חיצוני", own:"שלו, שלך (עצמי). גם: להיות הבעלים", parents:"הורים",
+  pass:"לעבור, להעביר", passes:"עובר, מעביר", past:"עבר, ליד", pasta:"פסטה", pearl:"פנינה", percent:"אחוז", photographers:"צלמים", pottery:"קדרות",
+  power:"כוח, חשמל", powerful:"חזק", press:"ללחוץ, עיתונות", pressure:"לחץ", process:"תהליך", proud:"גאה", rae:"שם פרטי", raindrops:"טיפות גשם", rd:"רחוב (קיצור של road)",
+  removed:"הסיר, הוסר", replant:"לשתול מחדש", reply:"לענות, תשובה", request:"בקשה", rid:"להיפטר", rises:"עולה, קם", rivera:"שם משפחה", riverside:"שפת הנהר", rode:"רכב",
+  scientists:"מדענים", scroll:"מגילה, לגלול", second:"שנייה, שני", seconds:"שניות", separate:"נפרד, להפריד", serious:"רציני", servant:"משרת", signs:"שלטים, סימנים", silver:"כסף (מתכת)",
+  since:"מאז, מכיוון ש-", sincerely:"בכנות", sixty:"שישים", sneak:"להתגנב", soldiers:"חיילים", solid:"מוצק", solve:"לפתור", studies:"לומד, לימודים", suddenly:"פתאום",
+  suggest:"להציע", sunday:"יום ראשון", surface:"פני השטח", swing:"נדנדה, להתנדנד", taste:"טעם, לטעום", teenagers:"בני נוער", themselves:"בעצמם", thousand:"אלף", thousands:"אלפים",
+  thursday:"יום חמישי", till:"עד", tired:"עייף", "today's":"של היום", trash:"זבל", tricks:"תעלולים, טריקים", tries:"מנסה, ניסיונות", truth:"אמת", twelve:"שתים עשרה",
+  twentieth:"העשרים", twice:"פעמיים", universe:"היקום", until:"עד", using:"משתמש ב-", usually:"בדרך כלל", valuable:"יקר ערך", volcanic:"געשי", website:"אתר אינטרנט",
+  wednesday:"יום רביעי", welcome:"ברוכים הבאים", "what's":"מה זה, מה ה-", while:"בזמן ש-", whoever:"מי ש-, כל מי ש-", wildlife:"חיות בר", "wind's":"של הרוח", without:"בלי",
+  woman:"אישה", won:"ניצח", wright:"שם משפחה", year:"שנה", years:"שנים"
+});

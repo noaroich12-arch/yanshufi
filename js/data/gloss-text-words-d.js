@@ -1,0 +1,33 @@
+/* gloss-text-words-d.js: פירוש בעברית למילים בטקסטים של תחנות 11 עד 13 (חלק שני, מ-laboratories עד yael; שלב 2.4 בתוכנית עבודה 2).
+   הפירוש לפי ההקשר הנפוץ בטקסט, ובמילה עם כמה משמעויות נפוצות מופיעות שתיהן. חלק ראשון בקובץ gloss-text-words-c.js. */
+Object.assign(window.MORE_SENT_HE = window.MORE_SENT_HE || {}, {
+  laboratories:"מעבדות", lack:"חוסר, להיות חסר", lacks:"חסר ל-", largely:"ברובו", larger:"גדול יותר", lead:"להוביל, עופרת", leave:"לעזוב", legal:"חוקי, משפטי",
+  libraries:"ספריות", limit:"הגבלה, להגביל", limits:"גבולות, מגביל", linguists:"בלשנים", lior:"שם פרטי", lose:"להפסיד, לאבד", losing:"מפסיד, מאבד", major:"עיקרי, גדול",
+  mall:"קניון", manufactured:"יוצר, יוצר בתעשייה", matters:"עניינים, חשוב", mechanism:"מנגנון", merely:"רק, בסך הכול", mesopotamia:"מסופוטמיה", method:"שיטה",
+  millions:"מיליונים", mistake:"טעות", mistakes:"טעויות", mistaking:"מתבלבל בין", model:"דגם, מודל", moderate:"מתון, בינוני", modern:"מודרני", musical:"מוזיקלי",
+  natural:"טבעי", neither:"גם לא, אף אחד משניהם", network:"רשת", nevertheless:"למרות זאת", non:"לא, בלי (תחילית)", nor:"וגם לא", nurseries:"משתלות, גנים", objects:"חפצים, מתנגד",
+  observation:"התבוננות, תצפית", occasionally:"מדי פעם", odor:"ריח", offers:"מציע, הצעות", opportunities:"הזדמנויות", opposite:"הפוך, מול", option:"אפשרות", original:"מקורי",
+  origins:"מקורות", otherwise:"אחרת", ourselves:"בעצמנו", particularly:"במיוחד", partnership:"שותפות", passed:"עבר, הועבר", passing:"עובר", performance:"ביצוע, הופעה",
+  performed:"ביצע, הופיע", performs:"מבצע, מופיע", person:"אדם", personal:"אישי", phenomenon:"תופעה", poetry:"שירה", politics:"פוליטיקה", population:"אוכלוסייה",
+  portrayed:"תיאר, הציג", postpone:"לדחות", practical:"מעשי", prepared:"הכין, מוכן", pressed:"לחץ", prevention:"מניעה", printing:"הדפסה", probably:"כנראה", processes:"תהליכים",
+  produce:"לייצר, תוצרת", produced:"ייצר, הופק", programs:"תוכניות", progress:"התקדמות", projects:"פרויקטים", proposed:"הציע", protecting:"מגן", psychologist:"פסיכולוג",
+  psychologists:"פסיכולוגים", public:"ציבור, ציבורי", pupils:"תלמידים", purpose:"מטרה", raised:"הרים, גידל", rapidly:"במהירות", rate:"קצב, שיעור", rather:"דווקא, למדי",
+  readers:"קוראים", reality:"מציאות", reason:"סיבה", recall:"להיזכר", receive:"לקבל", receives:"מקבל", record:"להקליט, שיא", recording:"הקלטה", recovery:"החלמה",
+  reduction:"הפחתה", regarded:"נחשב, ראה", regardless:"בלי קשר ל-", regular:"רגיל, קבוע", regularly:"באופן קבוע", relationship:"קשר, מערכת יחסים", relatively:"יחסית",
+  release:"לשחרר, שחרור", reliable:"אמין", religions:"דתות", rely:"להסתמך", relying:"מסתמך", remain:"להישאר", remained:"נשאר", remains:"נשאר, שרידים", remarkable:"מדהים",
+  remarkably:"באופן מדהים", remove:"להסיר", replaced:"החליף, הוחלף", replacement:"תחליף", report:"דוח, לדווח", reported:"דיווח", reports:"דוחות, מדווח", represent:"לייצג",
+  represented:"ייצג", require:"לדרוש", requires:"דורש", research:"מחקר", researcher:"חוקר", respond:"להגיב", responses:"תגובות", resulting:"שנוצר כתוצאה", revival:"תחייה",
+  revolution:"מהפכה", rhythm:"קצב, ריתמוס", rigidity:"קשיחות", risk:"סיכון", salaries:"משכורות", samples:"דגימות", satisfaction:"שביעות רצון", scale:"סולם, קנה מידה",
+  scholars:"חוקרים, מלומדים", scientific:"מדעי", scientist:"מדען", season:"עונה", self:"עצמי", sense:"תחושה, היגיון", series:"סדרה", session:"מפגש", shira:"שם פרטי",
+  signal:"אות, סימן", signals:"אותות, סימנים", significant:"משמעותי", significantly:"באופן משמעותי", silk:"משי", simply:"בפשטות", single:"יחיד, רווק", situations:"מצבים",
+  skills:"כישורים", smartphones:"סמארטפונים", social:"חברתי", society:"חברה", solar:"סולארי, של השמש", source:"מקור", sources:"מקורות", spanish:"ספרדית, ספרדי",
+  speak:"לדבר", speaker:"דובר, רמקול", "speaker's":"של הדובר", speaks:"מדבר", specific:"מסוים, ספציפי", speech:"נאום, דיבור", spoken:"מדובר", starve:"לרעוב",
+  state:"מדינה, מצב", strategy:"אסטרטגיה", strengthens:"מחזק", strikes:"מכה, שביתות", struggle:"מאבק, להיאבק", studying:"לומד", styles:"סגנונות", submit:"להגיש",
+  sufficient:"מספיק", suggests:"מציע, רומז", suited:"מתאים", suits:"מתאים, חליפות", supplement:"תוסף, השלמה", supporters:"תומכים", survival:"הישרדות", systems:"מערכות",
+  tablets:"טאבלטים, כדורים", taken:"נלקח", task:"משימה", tasks:"משימות", technologies:"טכנולוגיות", technology:"טכנולוגיה", tends:"נוטה", test:"מבחן, לבדוק",
+  tested:"נבדק, בדק", testing:"בדיקה", text:"טקסט", theory:"תיאוריה", those:"אלה, ההם", throughout:"לאורך, בכל", tissue:"רקמה, ממחטה", topics:"נושאים", track:"מסלול, לעקוב",
+  traded:"סחר", traditional:"מסורתי", traditionally:"באופן מסורתי", transportation:"תחבורה", type:"סוג, להקליד", typically:"בדרך כלל", ultimately:"בסופו של דבר",
+  uncertainty:"חוסר ודאות", universities:"אוניברסיטאות", university:"אוניברסיטה", unpleasant:"לא נעים", updates:"עדכונים", valid:"תקף", versa:"(vice versa) ולהפך",
+  vice:"(vice versa) ולהפך. גם: סגן", view:"השקפה, מבט", views:"דעות, מבטים", vote:"הצבעה, להצביע", voting:"הצבעה", wake:"להתעורר, להעיר", whatever:"כל דבר ש-, מה שלא",
+  whether:"אם, האם", wisely:"בחוכמה", "won't":"לא (will not)", workplace:"מקום עבודה", "world's":"של העולם", worthwhile:"שווה את המאמץ", yael:"שם פרטי"
+});

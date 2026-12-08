@@ -129,6 +129,11 @@ function showGames(){
       <span class="e">${g.e}</span><b>${g.name}</b><span>${sis(g.sis,.8)} עם ${s.name}</span><span style="color:var(--ink);font-size:.95em">${g.d}</span>${fit?"":`<span class="hint">לא מתאים לתחנה שבחרת: ייקחו מילים מכל מה שלמדת</span>`}</button>`; }).join("")}</div>
     <div class="tiles" style="margin-top:14px">
       <button class="tile" style="background:#e6f3ff" data-act="showListening()"><span class="e">👂</span><b>הבנת הנשמע</b><span class="hint">${Object.keys(save.listen||{}).length} מתוך ${LISTEN.length} פסקאות</span></button>
+      <button class="tile" style="background:#fff4e2" data-act="showLifeWords()"><span class="e">🧺</span><b>מילים מהחיים</b><span class="hint">${(window.LIFE_RAW||[]).length} נושאים: בגדים, אוכל, בית...</span></button>
+      <button class="tile" style="background:#e6f3ff" data-act="showHomo()"><span class="e">🤔</span><b>מילים שמתבלבלות</b><span class="hint">two/too, see/sea, affect/effect</span></button>
+      <button class="tile" style="background:#e6f3ff" data-act="showIntonation()"><span class="e">🎵</span><b>אינטונציה וקצב</b><span class="hint">שאלה עולה, משפט יורד</span></button>
+      <button class="tile" style="background:#e6f3ff" data-act="showMini()"><span class="e">🪤</span><b>מספרים וחברים מטעים</b><span class="hint">איך קוראים 3:30 ו-1st, ומילים שמטעות</span></button>
+      <button class="tile" style="background:#e9f7ec" data-act="showWriteSpeak()"><span class="e">✍️</span><b>כתיבה ודיבור</b><span class="hint">הכתבה, כתיבה קצרה, בגרות ודיבור</span></button>
       <button class="tile" style="background:#fff" data-act="showWheel()"><span class="e">🎡</span><b>גלגל המזל</b><span class="hint">${wheelReady()?"מחכה לך היום!":"חוזר מחר"}</span></button>
       <button class="tile" style="background:#fff" data-act="showAlbum()"><span class="e">📔</span><b>אלבום המדבקות</b><span class="hint">${(save.stickers||[]).length} מתוך ${STICKERS.length}</span></button>
       <button class="tile" style="background:#fff" data-act="showWardrobe()"><span class="e">🚪</span><b>הארון של ינשופי</b><span class="hint">🌰 ${save.wallet||0} בלוטים</span></button>
