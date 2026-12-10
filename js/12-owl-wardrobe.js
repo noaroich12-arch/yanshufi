@@ -178,7 +178,9 @@ function spinWheel(){
   if(!wheelReady()) return; save.wheelDay=todayStr(); persist();
   document.getElementById("spinb").disabled=true;
   const win=Math.floor(Math.random()*WHEEL.length), total=WHEEL.length*3+win; let k=0, delay=60;
-  const step=()=>{ document.querySelectorAll(".wheel div").forEach(d=>d.classList.remove("lit")); document.getElementById("wh"+(k%WHEEL.length)).classList.add("lit"); tone([[700,0,.03]]);
+  const step=()=>{ const cell=document.getElementById("wh"+(k%WHEEL.length));
+    if(cell){ document.querySelectorAll(".wheel div").forEach(d=>d.classList.remove("lit")); cell.classList.add("lit"); tone([[700,0,.03]]); }
+    else k=total;   // עזבו את המסך באמצע הסיבוב: מדלגים על האנימציה, והפרס עדיין ניתן
     if(k>=total){ WHEEL[win].f(); persist(); tone(SFX.gift); confetti(); setMsg(`זכית ב: ${WHEEL[win].e} ${WHEEL[win].t}! 🎉`,"good"); return; }
     k++; delay*=1.09; setTimeout(step,delay); };
   step();

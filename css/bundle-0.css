@@ -1,0 +1,531 @@
+/* css/bundle-0.css: חבילה אוטומטית מ-tools/build_bundle.py. לא לערוך כאן, עורכים את קבצי המקור ומריצים שוב. */
+/* ---- css/a11y-base.css ---- */
+/* a11y-base.css: סגנון נגישות בסיסי. מתווסף לעיצוב של האתר ולא מחליף אותו.
+   מכיל: קישור דילוג, סימון פוקוס, טקסט לקורא מסך בלבד, תנועה מופחתת, יעדי מגע, וחלון הסכמה. */
+
+/* דילוג לתוכן: מופיע רק כשמגיעים אליו במקלדת */
+.skip-link {
+  position: absolute; inset-inline-start: 8px; top: -80px; z-index: 100000;
+  background: #1f1a14; color: #ffffff; padding: 12px 18px; border-radius: 10px;
+  font: 700 1.2rem Arial, Helvetica, sans-serif; text-decoration: none;
+}
+.skip-link:focus { top: 8px; }
+
+/* סימון פוקוס: טבעת כהולה עם הילה לבנה, גלויה על רקע בהיר וכהה */
+:where(a, button, input, select, textarea, summary, [tabindex], [role="button"]):focus-visible {
+  outline: 3px solid #0b4a8f; outline-offset: 2px; box-shadow: 0 0 0 6px #ffffff;
+}
+
+/* טקסט שמיועד רק לקורא מסך */
+.sr-only {
+  position: absolute !important; width: 1px; height: 1px; margin: -1px; padding: 0;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+
+/* מי שביקש פחות תנועה במערכת ההפעלה: מבטלים אנימציות ומעברים.
+   באתר שהתנועה בו היא חלק מהמשחק (בלונים, נחשים) מוסיפים class="keep-motion" ל-<html>,
+   ובקובץ CSS משלו מבטלים רק אנימציות קישוט (קונפטי, פעימות) ושומרים על אלה שהמשחק תלוי בהן. */
+@media (prefers-reduced-motion: reduce) {
+  html:not(.keep-motion) *, html:not(.keep-motion) *::before, html:not(.keep-motion) *::after {
+    animation-duration: 0.01ms !important; animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important; scroll-behavior: auto !important;
+  }
+}
+
+/* מסך מגע: יעד לחיצה של 44 פיקסלים לפחות */
+@media (pointer: coarse) {
+  :where(button, [role="button"], select, summary) { min-height: 44px; }
+}
+
+/* הודעת שגיאה כללית (error-boundary.js) */
+.site-guard {
+  position: fixed; inset-inline: 12px; bottom: 12px; z-index: 100001;
+  background: #fff3cd; color: #3d2c00; border: 3px solid #b45309; border-radius: 14px;
+  padding: 14px 16px; font: 1.1rem/1.5 Arial, Helvetica, sans-serif; box-shadow: 0 6px 20px rgba(0,0,0,.25);
+}
+.site-guard button { margin-inline-end: 10px; margin-top: 8px; padding: 10px 16px; min-height: 44px; font: 700 1.2rem Arial, sans-serif;
+  border-radius: 10px; border: 2px solid #3d2c00; background: #ffffff; color: #3d2c00; cursor: pointer; }
+
+/* חלון הסכמה לשירות חיצוני (consent-gate.js) */
+.cg-backdrop { position: fixed; inset: 0; background: rgba(31,26,20,.55); z-index: 100002;
+  display: flex; align-items: center; justify-content: center; padding: 16px; }
+.cg-dialog { background: #fffdf8; color: #1f1a14; border-radius: 16px; max-width: 34rem; width: 100%;
+  max-height: 90vh; overflow: auto; padding: 20px; font: 1.1rem/1.6 Arial, Helvetica, sans-serif; }
+.cg-dialog h2 { margin: 0 0 10px; font-size: 1.4rem; }
+.cg-dialog p { margin: 0 0 10px; }
+.cg-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+.cg-actions button { flex: 1 1 10rem; min-height: 48px; padding: 10px 16px; font: 700 1.2rem Arial, sans-serif;
+  border-radius: 12px; border: 2px solid #0b4a8f; cursor: pointer; }
+.cg-actions .cg-yes { background: #0b4a8f; color: #ffffff; }
+.cg-actions .cg-no { background: #ffffff; color: #0b4a8f; }
+.cg-more { display: inline-flex; align-items: center; min-height: 44px; margin-top: 6px; color: #0b4a8f; }
+
+/* כותרת תחתונה עם קישורי הצהרות (legal-footer.js) */
+.site-legal { padding: 14px 16px; text-align: center; font: 1rem/1.6 Arial, Helvetica, sans-serif; font-size: max(1.0625rem, 17px); color: #1f1a14; }
+.site-legal a { color: #0b4a8f; text-decoration: underline; margin-inline: 8px; display: inline-flex; align-items: center; min-height: 44px; padding: 6px 4px; }
+/* ---- css/base.css ---- */
+/* base.css: בסיס, כפתורים, חלונות קופצים ופירוק מילה לצלילים */
+:root{
+  --bg:#fbf6ec; --card:#ffffff; --ink:#1f1a14; --soft:#4f463b;
+  --accent:#e08a2e; --accent2:#3d8b6e; --focus:#c0392b; --ok:#2e8b57; --try:#c96f12;
+  --line:#e8dcc6; --lock:#a89d8c; --fs:1;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI",Arial,sans-serif;font-size:calc(22px*var(--fs));line-height:1.5}
+button{font-family:inherit;font-size:1em;cursor:pointer;border:none;border-radius:16px}
+.top{display:flex;align-items:center;gap:10px;padding:10px 16px;background:#fff;border-bottom:2px solid var(--line);position:sticky;top:0;z-index:5}
+.top h1{font-size:1.1em;margin:0;flex:1}
+.small{background:#f1e7d6;color:var(--ink);padding:6px 14px;font-size:.85em}
+#app{max-width:920px;margin:0 auto;padding:16px}
+.card{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:22px;margin:14px 0}
+.owl{font-size:3.2em;line-height:1}
+.say{display:flex;gap:14px;align-items:center}
+.bubble{background:#fff4e2;border:2px solid #f3d8ae;border-radius:18px;padding:12px 16px;flex:1}
+.en{direction:ltr;font-family:Verdana,Arial,sans-serif;letter-spacing:.03em;word-spacing:.25em}
+.focus{color:var(--focus)}
+.row{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:16px}
+.btn{background:var(--accent);color:#1f1a14;padding:14px 22px;font-weight:bold;min-width:120px}
+.btn.alt{background:#2c7358;color:#fff}
+.btn.ghost{background:#f1e7d6;color:var(--ink)}
+.btn.mic{background:var(--focus);color:#fff;font-size:1.15em;padding:16px 30px}
+.btn.mic.on{animation:pulse 1s infinite}
+@keyframes pulse{50%{opacity:.6}}
+.opt{background:#fff;border:3px solid var(--line);color:var(--ink);padding:14px 18px;min-width:160px}
+.opt.en{font-size:1.5em}
+.opt.right{border-color:var(--ok);background:#e6f5ec}
+.opt.wrong{border-color:var(--try);background:#fdf0e2}
+/* מילה מפורקת לצלילים */
+.chunks{display:flex;direction:ltr;justify-content:center;gap:6px;margin:10px 0}
+.ch{display:flex;flex-direction:column;align-items:center;min-width:1.4em}
+.ch .l{font-family:Verdana,Arial,sans-serif;font-size:3.4em;font-weight:bold;line-height:1.1}
+.ch .hs{font-size:.95em;color:var(--soft);direction:rtl;min-height:1.4em;font-weight:bold}
+.ch.f .l,.ch.f .hs{color:var(--focus)}
+.ch.now,.syl.now{background:#fff2a8;border-radius:12px;box-shadow:0 0 0 3px #f2c230}
+.ch.silent .l{color:#9a8f80}
+.ar{font-family:"Segoe UI",Tahoma,Arial;font-size:1.35em;direction:rtl;unicode-bidi:isolate;font-weight:bold}
+.twin{background:#fff8d6;border:2px dashed #e0b400;border-radius:14px;padding:10px 14px;margin-top:14px;font-size:.95em}
+.inp{font-size:1em;padding:10px 12px;border:3px solid var(--line);border-radius:14px;width:150px;font-family:inherit;color:var(--ink);background:#fff}
+.twinrow{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:8px}
+.arbox{background:#eef6f2;border:2px solid #cfe5da;border-radius:14px;padding:10px 14px;margin-top:12px;font-size:.95em}
+.anc{background:#fff4e2;border:2px solid #f3d8ae;color:var(--ink);font-size:.85em;padding:4px 10px;border-radius:12px;font-weight:bold;white-space:nowrap}
+.anc .focus,.opt .focus{color:var(--focus);text-decoration:underline;text-underline-offset:4px}
+.mean{text-align:center;font-size:1.1em;color:var(--soft);min-height:1.6em}
+.w{cursor:pointer;border-radius:8px;padding:0 3px}
+.w:hover{background:#fff1d6}
+.w.ok{background:#d7f0e0}
+.w.tryw{background:#fde3c8;outline:2px solid #f0b77a}
+.w.sight{border-bottom:3px dotted var(--accent2)}
+.text{font-size:2em;line-height:2.1;text-align:left}
+.para .s{opacity:.25;transition:.2s;display:block;padding:6px 10px;border-radius:12px}
+.para .s.cur{opacity:1;background:#fff8e8;outline:3px solid #f3d8ae}
+.para .s.done{opacity:.55}
+.tr{color:var(--soft);font-size:.6em;direction:rtl;text-align:right;font-family:"Segoe UI",Arial;word-spacing:normal;letter-spacing:normal;line-height:1.4}
+.para{font-size:1.65em;line-height:1.9}
+.ladder{display:flex;direction:ltr;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap;font-family:Verdana,Arial;font-size:2.4em;font-weight:bold}
+.ladder .rung{padding:4px 14px;border-radius:14px;border:3px solid var(--line);opacity:.35}
+.ladder .rung.cur{opacity:1;border-color:var(--accent)}
+.ladder .rung.done{opacity:.8;border-color:var(--ok)}
+.ladder .arr{color:var(--lock);font-size:.6em}
+.progress{height:14px;background:#efe4d0;border-radius:10px;overflow:hidden;margin:6px 0 4px}
+.progress div{height:100%;background:var(--accent2);transition:.3s}
+.msg{min-height:1.6em;text-align:center;font-weight:bold;margin-top:12px;font-size:1.05em}
+.msg.good{color:var(--ok)} .msg.soft{color:var(--try)}
+.nav{display:flex;justify-content:space-between;align-items:center;margin:6px 0}
+.small:disabled{opacity:.35;cursor:default}
+.hud{display:flex;gap:10px;align-items:center;flex-wrap:wrap;background:#fff;border:2px solid var(--line);border-radius:20px;padding:10px 16px;margin-bottom:10px;cursor:pointer}
+.hud .pet{font-size:2.6em;line-height:1}
+.hud .gp{flex:1;min-width:180px}
+.pop{position:fixed;inset:0;background:rgba(40,30,20,.35);display:flex;align-items:center;justify-content:center;z-index:50}
+.pop .card{max-width:520px;text-align:center;animation:popin .35s}
+/* חלון קופץ (טולי ועוד): לא גבוה מהמסך, גלילה בפנים, והכפתור לסגירה תמיד נראה למטה */
+.pop:not(.balloon){padding:10px;box-sizing:border-box}
+.pop:not(.balloon)>.card{max-height:calc(100vh - 20px);max-height:calc(100dvh - 20px);overflow-y:auto;box-sizing:border-box;width:100%}
+.pop:not(.balloon)>.card>.row:last-child{position:sticky;bottom:-16px;background:inherit;padding:10px 0 12px;margin-bottom:-6px;z-index:2;box-shadow:0 -8px 12px -10px rgba(0,0,0,.25)}
+@media (max-height:600px){.pop:not(.balloon)>.card>.row:last-child{position:static;box-shadow:none;margin-bottom:0}}
+@keyframes popin{from{transform:scale(.6);opacity:0}}
+.plus{position:fixed;top:70px;left:50%;transform:translateX(-50%);font-size:1.6em;font-weight:bold;color:#8a6400;z-index:40;animation:up 1s forwards;pointer-events:none}
+@keyframes up{to{transform:translate(-50%,-50px);opacity:0}}
+.confetti{position:fixed;top:-20px;font-size:1.6em;z-index:60;animation:fall 2.6s linear forwards;pointer-events:none}
+@keyframes fall{to{transform:translateY(105vh) rotate(540deg)}}
+.gifts{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.gift{width:120px;background:#fff;border:3px solid var(--line);border-radius:18px;padding:10px;text-align:center;font-size:.8em}
+.gift .e{font-size:2.4em}
+.gift.lock{opacity:.35}
+.bounce{animation:bounce .5s 3}
+@keyframes bounce{50%{transform:translateY(-18px) scale(1.08)}}
+.world{margin:26px 0 8px;font-weight:bold;font-size:1.05em}
+.path{display:flex;flex-wrap:wrap;gap:12px}
+.node{width:132px;min-height:120px;background:#fff;border:3px solid var(--line);border-radius:20px;padding:10px;text-align:center;font-size:.8em;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:var(--ink)}
+.node .k{font-size:1.4em;font-weight:bold;direction:ltr}
+.node.open{border-color:var(--accent)}
+.node.lock{color:var(--lock);cursor:default}
+.node .st{color:#8a6400;font-size:1.1em;letter-spacing:2px}
+.hint{color:var(--soft);font-size:.9em;text-align:center}
+.legend{font-size:.85em;color:var(--soft)}
+.tiny{background:none;color:var(--soft);text-decoration:underline;font-size:.9em;padding:4px}
+/* ---- css/games.css ---- */
+﻿/* games.css: גן המשחקים והמשחקים עצמם */
+/* ===== גן המשחקים ===== */
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
+.tile{border:3px solid rgba(0,0,0,.08);border-radius:24px;padding:16px 12px;text-align:center;color:var(--ink);font-size:.95em;display:flex;flex-direction:column;align-items:center;gap:6px;transition:transform .15s}
+.tile:hover{transform:translateY(-4px) rotate(-1deg)}
+.tile .e{font-size:2.6em;line-height:1.1}
+.tile b{font-size:1.1em}
+.sis{display:inline-flex;align-items:center;justify-content:center;border-radius:50%;width:2.2em;height:2.2em;font-size:1.6em;flex-shrink:0;border:3px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.12)}
+.big-en{font-family:Verdana,Arial,sans-serif;font-size:3em;font-weight:bold;direction:ltr;text-align:center;letter-spacing:.05em}
+.pic{font-size:5em;text-align:center;line-height:1.2}
+.blank{display:inline-block;min-width:1.1em;border-bottom:6px solid var(--accent);color:var(--focus)}
+.shake{animation:shake .4s}
+@keyframes shake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+/* זיכרון */
+.mem{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;direction:ltr}
+.mcard{height:110px;border-radius:18px;font-size:1.3em;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#ffe0b8,#ffd0e0);border:3px solid #f3d8ae;color:var(--ink)}
+.mcard.up{background:#fff}
+.mcard.got{background:#e6f5ec;border-color:var(--ok)}
+.mcard .en{font-size:1.4em;font-weight:bold}
+/* בלונים */
+.sky{position:relative;height:440px;overflow:hidden;border-radius:22px;background:linear-gradient(#dff1ff,#fff8ec)}
+.balloon{position:absolute;bottom:-150px;width:130px;height:150px;border-radius:50% 50% 46% 46%;display:flex;align-items:center;justify-content:center;font-family:Verdana,Arial;font-weight:bold;font-size:1.5em;color:#1f1a14;border:3px solid rgba(0,0,0,.12);animation:rise linear infinite;cursor:pointer;padding:0}
+.balloon:after{content:"";position:absolute;bottom:-26px;left:50%;width:2px;height:26px;background:#9a8f80}
+.balloon.pop{animation:popb .35s forwards}
+@keyframes rise{to{transform:translateY(-640px)}}
+@keyframes popb{to{transform:scale(1.6);opacity:0}}
+/* נחשים וסולמות */
+.board{display:grid;grid-template-columns:repeat(6,1fr);grid-template-rows:repeat(5,1fr);gap:5px;direction:ltr;max-width:620px;margin:0 auto}
+.cell{aspect-ratio:1;border-radius:12px;background:#fff;border:2px solid var(--line);position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:.85em;font-weight:bold;color:var(--soft)}
+.cell.lad{background:#e6f5ec;border-color:#9fd6b4}
+.cell.snk{background:#fdeee0;border-color:#f0c79a}
+.cell.goal{background:#fff4c2;border-color:#e0b400}
+.cell .tok{font-size:1.9em;line-height:1}
+.cell .mk{font-size:.95em;color:var(--ink)}
+.die{font-size:3em;display:inline-block;min-width:1.4em;text-align:center}
+/* בונים מילה */
+.slots{display:flex;gap:8px;justify-content:center;direction:ltr;margin:14px 0}
+.slot{min-width:70px;height:80px;border:3px dashed var(--accent);border-radius:14px;font-family:Verdana;font-size:2.2em;font-weight:bold;background:#fffaf2;color:var(--ink)}
+.slot.bad{border-color:var(--try);background:#fdf0e2}
+.slot.good{border-style:solid;border-color:var(--ok);background:#e6f5ec}
+.ltiles{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;direction:ltr}
+.ltile{min-width:68px;height:72px;border-radius:14px;font-family:Verdana;font-size:2em;font-weight:bold;background:#e1efff;border:3px solid #b8d4f5;color:var(--ink)}
+.ltile:disabled{opacity:.25}
+/* סלסלות */
+.baskets{display:flex;gap:18px;justify-content:center;flex-wrap:wrap}
+.basket{width:240px;min-height:150px;border-radius:26px;border:4px solid #e8c48c;background:#fff6e4;padding:12px;font-size:1em;color:var(--ink)}
+.basket .e{font-size:2.4em}
+.basket .got{direction:ltr;font-family:Verdana;font-size:.9em;color:var(--soft);min-height:1.4em}
+/* פירמידה */
+.pyr{text-align:center;direction:ltr;font-family:Verdana,Arial;font-size:1.7em;line-height:1.9}
+.pyr div{opacity:.3;padding:2px 10px;border-radius:12px}
+.pyr div.cur{opacity:1;background:#e3f6e9;outline:3px solid #b5e0c4}
+.pyr div.done{opacity:.6}
+.pyr .new{color:var(--focus);text-decoration:underline;text-underline-offset:5px}
+.cue{direction:ltr;font-family:Verdana,Arial;font-size:1.8em;text-align:center;line-height:2.2}
+.cue span{background:#fff4e2;border:2px solid #f3d8ae;border-radius:14px;padding:4px 12px;margin:0 6px;display:inline-block}
+.runs{font-size:1.05em;text-align:center}
+/* מדבקות, חנות, גלגל */
+.album{display:grid;grid-template-columns:repeat(auto-fill,minmax(80px,1fr));gap:10px}
+.stk{font-size:2.6em;text-align:center;background:#fff;border:3px solid var(--line);border-radius:18px;padding:6px}
+.stk.no{opacity:.25;filter:grayscale(1)}
+.petwrap{position:relative;display:inline-block;line-height:1}
+.petwrap .acc{position:absolute;top:-.38em;left:50%;transform:translateX(-50%);font-size:.55em}
+.owlsvg{display:inline-block;vertical-align:middle;overflow:visible}
+.mirror{display:inline-block;background:radial-gradient(circle,#fff8e8 55%,#fbecd0 100%);border-radius:50%;padding:18px 26px;margin:6px auto}
+.wtabs{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:12px 0}
+.wtab{background:#f6eedf;color:var(--ink);border:3px solid #e0d2b8;border-radius:14px;padding:10px 16px;font-size:1.05em;font-weight:bold;cursor:pointer}
+.wtab.on{background:#fff3dc;border-color:var(--accent);box-shadow:0 3px 0 #e0a35c}
+.wtab.big{font-size:1.2em;padding:12px 22px}
+.wgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin:10px 0}
+.wtile{background:#fff;border:3px solid #ddd0ba;border-radius:16px;padding:8px;cursor:pointer;color:var(--ink);font-size:1em;display:flex;flex-direction:column;align-items:center;gap:2px}
+.wtile b{font-size:1.1em}
+.wtile.on{border-color:var(--ok);background:#e6f5ec}
+.wtile.try{border-color:var(--accent);background:#fff3dc}
+.wtile.poor{opacity:.6}
+.chips{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin:10px 0}
+.chipb{display:flex;flex-direction:column;align-items:center;gap:4px;background:none;border:none;cursor:pointer;color:var(--ink);font-size:.95em;font-weight:bold}
+.chipb .dot{width:52px;height:52px;border-radius:50%;border:3px solid #bfb39e;display:block}
+.chipb.on .dot{border:5px solid #1f1a14;transform:scale(1.1)}
+.trybar{background:#fff3dc;border:3px solid var(--accent);border-radius:16px;padding:12px;margin:10px 0;font-size:1.1em}
+.wheel{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.wheel div{width:110px;height:90px;border-radius:18px;border:3px solid var(--line);background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:bold}
+.wheel div .e{font-size:1.8em}
+.wheel div.lit{background:#fff4c2;border-color:#e0b400;transform:scale(1.08)}
+.breath{width:150px;height:150px;border-radius:50%;margin:20px auto;background:radial-gradient(#cfe9ff,#9fd6b4);animation:breathe 8s ease-in-out infinite}
+@keyframes breathe{0%,100%{transform:scale(.6)}50%{transform:scale(1.1)}}
+.syls{display:flex;direction:ltr;justify-content:center;align-items:center;gap:6px;flex-wrap:wrap;margin:14px 0 4px}
+.syl{font-family:Verdana,Arial;font-size:2.4em;font-weight:bold;background:#fff8ec;border:3px solid var(--line);border-radius:16px;padding:4px 14px 2px;color:var(--ink);display:flex;flex-direction:column;align-items:center;line-height:1.15}
+.syl.st{color:var(--focus);border-color:#f0b0a0;font-size:2.9em}
+.syl.sc{color:#7d7366;font-style:italic;background:#f4efe6}
+.syl small{font-size:.3em;color:var(--soft);font-family:"Segoe UI",Arial;font-style:normal;margin-top:2px}
+.syldot{font-size:2em;color:var(--lock)}
+.wbar{border-radius:14px;padding:6px 14px;margin:26px 0 8px;font-weight:bold;font-size:1.05em}
+
+/* בחירת מאיפה לקחת מילים (js/18g-scope-picker.js) */
+.scope-sel{font-size:1.1em;padding:10px;max-width:100%;width:100%}
+.scope-warn{color:#8a4b00;font-weight:bold;text-align:right}
+.tile.nofit{border-style:dashed}
+
+
+/* הסבר קצר ועוד הסבר (js/18j-explain-more.js) */
+.more{margin:8px 0;text-align:center}
+.more-body{text-align:right;margin-top:8px}
+.more-body[hidden]{display:none}
+/* ---- css/map.css ---- */
+/* map.css: מפת האוצר, מפת המסע, האותיות וטולי */
+/* ===== מפת אוצר ועמוד בית ===== */
+.welcome .bubble{font-size:1.05em}
+.btn.big{font-size:1.25em;padding:16px 30px}
+.mapwrap{background:#fff;border:3px solid var(--line);border-radius:28px;padding:10px;margin:14px 0;text-align:center}
+.tmap{width:100%;max-width:900px;height:auto;display:block;margin:0 auto}
+.mstn{cursor:pointer}
+.mstn:hover circle,.mstn:focus circle{filter:brightness(1.06)}
+.mstn:hover{transform-box:fill-box}
+.pulse{animation:pulseR 1.8s ease-in-out infinite;transform-origin:center;transform-box:fill-box}
+@keyframes pulseR{50%{opacity:.25;transform:scale(1.15)}}
+.hometiles{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:14px 0}
+@media (max-width:560px){.hometiles{grid-template-columns:repeat(2,1fr)}}
+.htile{background:#fff;border:3px solid var(--line);border-radius:22px;padding:14px 8px;display:flex;flex-direction:column;align-items:center;gap:6px;color:var(--ink);font-size:1.05em}
+.htile span{font-size:2.4em;line-height:1.1}
+.htile:hover{border-color:var(--accent)}
+.sthead{display:flex;gap:18px;align-items:center}
+.bigdot{width:110px;height:110px;flex-shrink:0;border-radius:50%;background:#fff4e2;border:6px solid var(--accent);display:flex;align-items:center;justify-content:center;font-size:3em}
+.howbox{background:#fff;border:3px solid rgba(0,0,0,.08);border-radius:20px;padding:14px 18px;margin:14px 0}
+.howbox h3{margin:0 0 8px}
+.tulibox{display:flex;gap:14px;align-items:center;background:#f3fbef;border-color:#bfe3b0}
+/* ===== מפת המסע ===== */
+.guide summary{cursor:pointer;font-size:1.15em;padding:4px 0}
+.gitems p{margin:10px 0}
+.glist{margin:6px 0 10px;padding-right:22px}
+.glist li{margin:6px 0}
+.qrow{margin-top:8px}
+.maptitle{text-align:center;font-size:1.6em;margin:26px 0 6px}
+.trail{position:relative;padding-bottom:6px}
+.trail:before{content:"";position:absolute;right:46px;top:10px;bottom:10px;border-right:8px dashed #d9c39a;z-index:0}
+.tflag{position:relative;z-index:1;margin:22px 0;background:#fff4c2;border:3px dashed #e0b400;border-radius:18px;padding:12px 18px;font-weight:bold;text-align:center;font-size:1.05em}
+.tflag.start,.tflag.end{background:#fff;border-style:solid;border-color:var(--accent);font-size:1.15em}
+.stn{display:flex;gap:14px;align-items:flex-start;position:relative;z-index:1;margin:20px 0}
+.dot{width:100px;height:100px;flex-shrink:0;border-radius:50%;border:6px solid #fff;box-shadow:0 3px 10px rgba(0,0,0,.15);font-size:2.5em;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1}
+.dot small{font-size:.38em;font-weight:bold;color:var(--soft);margin-top:2px}
+.stn.done .dot{border-color:var(--ok);color:var(--ok);font-weight:bold}
+.stn.cur .dot{border-color:var(--accent);animation:glow 2s ease-in-out infinite}
+@keyframes glow{50%{box-shadow:0 0 0 10px rgba(224,138,46,.25)}}
+.stn.future{opacity:.62}
+.scard{flex:1;min-width:0;border-radius:22px;border:3px solid rgba(0,0,0,.08);padding:12px 16px}
+.stn.cur .scard{border-color:var(--accent)}
+.shead{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;cursor:pointer}
+.stitle{font-size:1.2em}
+.ssub{margin-top:4px}
+.here{background:var(--accent);color:#fff;border-radius:12px;padding:2px 10px;font-size:.85em;font-weight:bold;white-space:nowrap}
+.donebadge{background:#d7f0e0;color:#1d5e3a;border-radius:12px;padding:2px 10px;font-size:.85em;font-weight:bold}
+.soon{background:#eee6d8;border-radius:12px;padding:2px 10px;font-size:.85em}
+.chev{font-size:1.2em;color:var(--soft)}
+.sbody{margin-top:10px;border-top:2px dashed rgba(0,0,0,.12);padding-top:6px}
+.sbody h4{margin:14px 0 6px;font-size:1.1em}
+.gchips{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
+.gchip{background:#fff;border:3px solid var(--line);border-radius:16px;padding:10px;text-align:right;color:var(--ink);display:flex;flex-direction:column;gap:4px;font-size:.95em}
+.gchip span{color:var(--soft);font-size:.9em}
+.gchip.on{border-color:var(--accent);background:#fff4e2}
+.fcard{background:#fffdf5;border:4px solid #f3d8ae;border-radius:24px;padding:18px;margin:10px auto;max-width:640px;box-shadow:0 4px 0 #ecd2a4}
+.sboxes .chunks{gap:10px}
+.sboxes .ch{border:3px solid #b8d4f5;border-radius:14px;padding:4px 10px;background:#f4f9ff}
+/* ===== האותיות ===== */
+.lgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:10px;direction:ltr;margin-top:12px}
+.ltl{background:#fff;border:3px solid #b8d4f5;border-radius:16px;padding:10px;font-family:Verdana,Arial;font-size:1.6em;color:var(--ink)}
+.ltl b{font-size:1.25em}
+.ltl.seen{background:#e1efff}
+.lcard{text-align:center}
+.lbig{display:flex;justify-content:center;gap:40px;direction:ltr;font-family:Verdana,Arial;font-size:7em;font-weight:bold;line-height:1.1;color:#1f3d7a}
+.lname{font-size:1.4em}
+.lsnd{font-size:1.2em;display:flex;flex-direction:column;gap:6px;align-items:center;margin:8px 0}
+.lex{display:flex;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap;margin-top:10px}
+.small2{padding:8px 14px;min-width:0;font-size:.85em}
+/* ===== טולי ===== */
+.tiny.tulib{background:#eaf7e4;border:2px solid #9fd38a;border-radius:12px;color:#2b4a1f;text-decoration:none;padding:6px 14px;font-size:.95em;font-weight:bold}
+.tulifab{position:fixed;left:18px;bottom:18px;width:74px;height:74px;border-radius:50%;background:#dff3d6;border:4px solid #9fd38a;font-size:40px;line-height:1;overflow:hidden;z-index:44;display:none;box-shadow:0 4px 12px rgba(0,0,0,.15);padding:0}
+body.hasTuli .tulifab{display:block}
+#app .tulib,#app .tulihint{display:none !important} /* עזרה של טולי רק דרך הציור שלה בפינה, אחיד בכל המסכים */
+.morepill{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#fff8d6;border:3px solid #e0b400;border-radius:30px;
+  padding:6px 18px;font-size:1em;font-weight:bold;color:#3a2e00;z-index:45;white-space:nowrap;box-shadow:0 4px 14px rgba(0,0,0,.2);cursor:pointer;
+  font-family:inherit;animation:bob 1.6s ease-in-out infinite;max-width:calc(100vw - 40px)}
+@keyframes bob{0%,100%{transform:translate(-50%,0)}50%{transform:translate(-50%,-7px)}}
+@keyframes bobside{0%,100%{transform:translate(0,0)}50%{transform:translate(0,-7px)}}
+.tulipeek{position:fixed;left:18px;bottom:104px;max-width:340px;background:#fff;border:3px solid #9fd38a;border-radius:20px;padding:14px;z-index:46;box-shadow:0 6px 18px rgba(0,0,0,.18);animation:popin .35s;font-size:1em}
+.tf{min-width:200px;font-size:1.2em}
+/* ---- css/bridge.css ---- */
+/* bridge.css: מהמילה לפסקה */
+/* ===== מהמילה לפסקה ===== */
+:root{--lh:2.1;--ws:.3em;--ls:.03em}
+.rtext{direction:ltr;text-align:left;font-family:Verdana,Arial,sans-serif;font-size:1.75em;line-height:var(--lh);word-spacing:var(--ws);letter-spacing:var(--ls)}
+.rtext .w.hl{background:#ffe08a;outline:3px solid #f0c040}
+.rsent{display:block;padding:6px 12px;border-radius:14px;margin:4px 0;cursor:pointer}
+.rsent.cur{background:#fff8e8;outline:3px solid #f3d8ae}
+.rsent.dim{opacity:.22}
+.rsent.gone{display:none}
+.rsent.ruler{background:#fff4c2;outline:4px solid #e0b400}
+.phr{display:inline-block;background:#fff4e2;border:2px solid #f3d8ae;border-radius:12px;padding:0 8px;margin:2px 0;line-height:1.6}
+.slash{color:#7a3b00;font-weight:bold;margin:0 .3em}
+.wchip{display:inline-block;font-family:Verdana;font-size:1.05em;border:3px solid var(--line);border-radius:12px;padding:4px 12px;margin:4px;background:#fff;direction:ltr;color:var(--ink)}
+.wchip.on{border-color:var(--accent);background:#fff4e2}
+.wchip.ok{border-color:var(--ok);background:#e6f5ec}
+.bigword{font-family:Verdana,Arial;font-size:3.6em;font-weight:bold;text-align:center;direction:ltr;letter-spacing:.06em;margin:10px 0}
+.qtype{display:inline-block;background:#e1efff;border-radius:10px;padding:2px 10px;font-size:.85em;font-weight:bold;margin-bottom:6px}
+.txlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.txt{background:#fff;border:3px solid var(--line);border-radius:18px;padding:12px;text-align:right;color:var(--ink);display:flex;flex-direction:column;gap:4px}
+.txt.done{border-color:var(--ok);background:#f2fbf5}
+.txt .en{font-weight:bold;font-size:1.05em;text-align:left}
+.steps{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin:6px 0}
+.steps span{background:#f1e7d6;border-radius:10px;padding:2px 10px;font-size:.8em}
+.steps span.on{background:#ffdf9e;color:#2b2b2b;font-weight:bold;box-shadow:inset 0 0 0 2px #c98a00}
+.steps span.done{background:#d7f0e0}
+.steps.two span{font-size:1.05em;padding:10px 18px;min-height:44px;display:inline-flex;align-items:center}
+.rsrow{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;align-items:center;margin:8px 0}
+.rsrow b{min-width:160px}
+.rsopt{background:#fff;border:3px solid var(--line);border-radius:12px;padding:8px 14px;color:var(--ink)}
+.rsopt.on{border-color:var(--accent);background:#fff4e2;font-weight:bold}
+
+@media (pointer:coarse){.small,.anc,.tiny{min-height:44px}}
+.stlist{display:none}
+.stbtn{display:flex;align-items:center;gap:12px;width:100%;text-align:right;background:#fff;color:var(--ink);border:3px solid var(--line);border-radius:18px;padding:10px 14px;min-height:68px}
+.stbtn .e{font-size:2em;line-height:1;flex:none}
+.stbtn .t{flex:1;display:flex;flex-direction:column;gap:2px;min-width:0}
+.stbtn .t b{font-size:1.05em}
+.stbtn .t small{font-size:.8em;color:var(--soft)}
+.stbtn .mk{font-size:1.5em;flex:none}
+.stbtn.done{background:#e6f5ec;border-color:var(--ok)}
+.stbtn.cur{border-color:var(--accent);border-width:4px;background:#fff4e2}
+/* ---- css/question-types.css ---- */
+/* question-types.css: עיצוב סוגי השאלות החדשים (איפה כתוב, סידור משפטים, משפט חסר). הקוד ב-js/14c-question-types.js */
+.where{margin-top:12px;padding:10px;border:3px solid #c9def5;border-radius:16px;background:#f6fbff}
+.where .opt,.ordlist .opt{display:block;width:100%;text-align:left;direction:ltr;font-family:Verdana,Arial,sans-serif;line-height:1.6}
+.ordn{display:inline-block;min-width:1.6em;color:#14532d}
+.gapslot{background:#fff4c2;outline:3px dashed #e0b400;color:#5a4300;font-weight:bold}
+.gapslot.gapfilled{background:#e6f5ec;outline:3px solid #2e8b57;color:#14532d}
+/* ---- css/simfile.css ---- */
+/* simfile.css: העיצוב של "מילים דומות מהקובץ" (בחירת צ'אנקים ומבחן). */
+.smk{background:#ffe94d;color:#1f1a14;border-radius:4px;padding:0 2px}
+.smiss{background:#ffd9d2;color:#8a1c0c;border-radius:4px;padding:0 2px;font-weight:bold}
+.sim-q{text-align:center;font-size:1.15em;font-weight:bold;margin:4px 0 10px}
+.sim-he{font-size:1.6em;text-align:center;margin:8px 0}
+.sim-note{background:#fff4c2;border:2px solid #e0b400}
+.sim-up{position:relative;cursor:pointer;display:inline-block}
+.sim-up:focus-within{outline:4px solid var(--focus,#1b5fa8);outline-offset:3px}
+.sim-file{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.sim-list{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.sim-chunk{display:flex;align-items:center;gap:12px;border:2px solid var(--line);border-radius:16px;padding:10px 14px;background:#fff;cursor:pointer;font-size:1.1em}
+.sim-chunk input{width:44px;height:44px;flex-shrink:0;accent-color:#1f6b4a}
+.btn .hint{color:#1f1a14}
+.sim-words{display:flex;flex-wrap:wrap;gap:4px 16px;direction:ltr}
+#simArea .slots{flex-wrap:wrap}
+#simArea .slot{min-width:48px;height:60px;font-size:1.8em;text-align:center}
+.sim-new{background:#e6f5ec;border:2px solid var(--ok);border-radius:10px;padding:0 8px;font-size:.8em;font-weight:bold}
+.sim-match{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:10px 0}
+.sim-col{display:flex;flex-direction:column;gap:10px}
+.sim-col .opt{width:100%}
+.sim-col .opt.sel{outline:4px solid var(--accent);background:#fff4e2}
+.sim-weak{text-align:right;background:#fffaf2;border:2px solid #f3d8ae;border-radius:18px;padding:10px 16px;margin:10px 0}
+.sim-weak p{margin:6px 0;font-size:1.1em}
+@media (max-width:520px){ .sim-match{gap:8px} .sim-col .opt{font-size:.95em;padding:10px 6px} }
+/* ---- css/tour.css ---- */
+/* tour.css: הסיור הראשון (js/18h-tour-engine.js): מסגרת סביב רכיב וחלון הסבר. */
+.tour{position:fixed;inset:0;z-index:9000}
+.tour-hole{position:fixed;border:4px solid var(--accent,#e08a1e);border-radius:18px;box-shadow:0 0 0 100vmax rgba(31,26,20,.55);pointer-events:none;transition:top .25s,left .25s,width .25s,height .25s}
+.tour-card{position:fixed;left:50%;width:min(92vw,440px);max-height:92vh;overflow:auto;background:#fffaf2;color:#1f1a14;border:3px solid var(--accent,#e08a1e);border-radius:22px;padding:14px 18px;box-shadow:0 8px 30px rgba(0,0,0,.35);text-align:right}
+.tour-card h3{margin:4px 0 6px;font-size:1.3em}
+.tour-x{font-size:1.1em;line-height:1.6;margin:6px 0 10px}
+.tour-card .row{justify-content:center;margin:6px 0}
+/* ---- css/report.css ---- */
+/* report.css: שלב 9.7. עיצוב הדוח להדפסה: בהדפסה מסתירים כפתורים, כותרת עליונה ורקעים, והטקסט שחור על לבן וגדול. */
+.report h2{margin-top:0}
+.report li{line-height:1.9;margin-bottom:4px}
+@media print{
+  body{background:#fff!important;color:#000!important}
+  .noprint,.nav,.hud,header,footer,.petbar,.tuli,#tuli,.skiplink{display:none!important}
+  .report{border:none!important;box-shadow:none!important;background:#fff!important;font-size:14pt}
+}
+.ptab{width:100%;border-collapse:collapse;font-size:1.15em}
+.ptab th,.ptab td{border:1px solid #999;padding:8px 10px;text-align:right}
+@media print{.ptab{font-size:14pt}.ptab td{height:2.2em}}
+
+/* טלפון צר: טבלת הדפסה לא רחבה מהמסך */
+@media screen and (max-width:480px){.ptab{font-size:1em}.ptab th,.ptab td{padding:6px;overflow-wrap:anywhere}}
+/* ---- css/comfort.css ---- */
+/* comfort.css: מצב רגוע, הגדרות קריאה מורחבות ומסנני צבע (שלב 17 בתוכנית עבודה 2). המחלקות מוחלות על body מ-js/18ar-comfort.js. */
+body.calm .confetti, body.calm .plus { display: none !important; }
+/* "עוד": רשימה ארוכה במנות (js/18aw-calm-lists.js). הכפתור גדול, כהה וברור */
+.moreList { margin: 12px 0; }
+.moreList > summary { cursor: pointer; display: block; text-align: center; min-height: 44px; padding: 12px 14px; font-size: 1.1em; font-weight: bold; color: #1f1a14; background: #fff4e2; border: 2px solid #e0a84f; border-radius: 14px; list-style: none; }
+.moreList > summary::-webkit-details-marker { display: none; }
+.moreList[open] > summary { margin-bottom: 8px; background: #fffaf0; }
+/* בתוך רשת של כרטיסים: הכפתור על כל הרוחב, והכרטיסים הנוספים באותה רשת */
+.gchips > .moreList, .txlist > .moreList { grid-column: 1 / -1; }
+.gchips > .moreList[open] { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px; }
+.txlist > .moreList[open] { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 12px; }
+.moreList[open] > summary { grid-column: 1 / -1; }
+body.bg-cream { background: #fbf3df; }
+body.bg-cream #app, body.bg-cream .card { background-color: #fffaf0; }
+body.bg-dark { background: #1c1b22; color: #f2f0ea; }
+body.bg-dark #app, body.bg-dark .card, body.bg-dark .bubble { background-color: #2a2933; color: #f2f0ea; }
+body.bg-dark .btn.ghost, body.bg-dark .small, body.bg-dark .opt { color: #1c1b22; }
+body.tint-yellow #app { background-color: #fff9c4; }
+body.tint-blue #app { background-color: #e3f2fd; }
+body.tint-green #app { background-color: #e8f5e9; }
+body.tint-pink #app { background-color: #fde8ef; }
+body.sp-1 #app { line-height: 1.8; letter-spacing: .03em; }
+body.sp-2 #app { line-height: 2.1; letter-spacing: .06em; word-spacing: .15em; }
+/* ---- css/projector.css ---- */
+/* projector.css: מצב הקרנה (שלב 13.8 בתוכנית עבודה 2). המחלקה proj על body מופעלת מהמדריך למורה.
+   גופן גדול, בלי כוכבים ובלי כפתורי עזר, כדי שיהיה קריא על מסך או מקרן בכיתה. הצבעים נשארים כהים על בהיר. */
+body.proj #app{font-size:1.35em;line-height:1.7}
+body.proj .hud,body.proj .petbar,body.proj #morepill,body.proj .tulifab,body.proj .progress{display:none!important}
+body.proj .btn,body.proj .tile{font-size:1.15em}
+body.proj .bigword,body.proj .big-en{font-size:3.4em}
+body.proj .hint{font-size:1em;color:#333}
+/* ---- css/writing-speaking.css ---- */
+/* writing-speaking.css: עיצוב למסכי כתיבה, דיבור, זיכרון וצד המורה (שלבים 11 עד 14 בתוכנית עבודה 2).
+   תיבות סימון ברשימות בדיקה גדולות מספיק למגע (44px שטח לחיצה), וכפתור הקראה קטן לא קטן מ-44px. */
+#app label:has(> input[type=checkbox]){display:flex;align-items:center;gap:10px;min-height:44px;cursor:pointer}
+#app input[type=checkbox]{width:26px;height:26px;flex:none;accent-color:#5b3d8f}
+#app .tiny{min-width:44px;min-height:44px}
+.tws.on{background:#5b3d8f;color:#fff;border-color:#5b3d8f}
+/* ---- css/word-family.css ---- */
+/* word-family.css: תג חלק דיבר ו"המשפחה של המילה" בכרטיסיות האוצר (js/16c-word-family.js). */
+.posChip{display:inline-block;margin:4px 0;padding:2px 12px;border-radius:14px;background:#fff3d6;color:#1f1a14;border:2px solid #e08a1e;font-size:1.05em;font-weight:bold}
+.topicChip{background:#e6f0fb;border-color:#2a5d9f}
+.famBox{margin:12px auto 4px;padding:10px 12px;max-width:520px;background:#f1f7ee;border:2px solid #4a7c3a;border-radius:16px;color:#1f1a14;font-size:1.15em}
+.famRow{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:8px}
+.famWord{font:inherit;font-size:1.05em;color:#1f1a14;background:#fff;border:2px solid #4a7c3a;border-radius:14px;padding:6px 12px;cursor:pointer}
+.famWord .famPos{font-size:.85em;color:#3c3c3c}
+/* ---- css/phone.css ---- */
+/* phone.css: התאמות לטלפון */
+/* ---------- טלפון: שום דבר לא רחב מהמסך, כפתורים וטקסט גדולים ---------- */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{overflow-x:hidden}
+img,svg,video,canvas{max-width:100%}
+@media (max-width:640px){
+  /* הפס העליון עטף לשורות במקום לצאת מהמסך (זה מה שגרם לטלפון לכווץ את כל הדף) */
+  .top{flex-wrap:wrap;gap:6px;padding:8px 10px;position:static}
+  .top h1{flex:1 1 55%;min-width:0;font-size:1.05em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .top .owl{font-size:1.3em!important}
+  .small{min-height:46px;min-width:46px;padding:6px 12px}
+  #app{padding:10px}
+  .card{padding:16px;border-radius:18px}
+  .btn{min-height:52px}
+  .opt{min-width:0}
+  .row{gap:10px}
+  .text{font-size:1.7em;line-height:1.9}
+  .ladder{font-size:1.9em}
+  .node{width:calc(50% - 8px)}
+  /* הכפתור הירוק של טולי והכפתור הצהוב לא יושבים אחד על השני */
+  .tulifab{width:60px;height:60px;font-size:32px;left:10px;bottom:10px}
+  .morepill{left:auto;right:10px;transform:none;bottom:12px;max-width:calc(100% - 90px);animation-name:bobside}
+  .say{gap:10px}
+  .say .owl{font-size:2.3em}
+  .mapwrap{display:none}
+  .stlist{display:grid;gap:10px;margin:14px 0}
+}
+/* ---- css/motion.css ---- */
+/* motion.css: למי שביקש במערכת ההפעלה פחות תנועה: מבטלים אנימציות קישוט (קונפטי, פעימות, קפיצות).
+   אנימציות שהמשחק תלוי בהן (בלונים שעולים, נשימה מודרכת) נשארות, ולכן ב-<html> יש class="keep-motion"
+   שמבטל את הכלל הכללי של a11y-base.css. */
+@media (prefers-reduced-motion: reduce) {
+  .shake, .bounce, .pulse, .plus, .confetti, .pop .card, .tulipeek, .morepill, .btn.mic.on, .stn.cur .dot { animation: none !important; }
+  .confetti { display: none; }
+}

@@ -7,7 +7,9 @@ const page = fs.readFileSync(pagePath, 'utf8');
 
 const sb = { console }; sb.window = sb; vm.createContext(sb);
 // סדר הטעינה נקבע לפי תגי ה-script של העמוד. ההקלטות (base64) לא מכילות טקסט ולכן מדלגים.
-const dataFiles = [...page.matchAll(/<script src="(js\/data\/[^"]+\.js)"/g)].map(m => m[1]).filter(f => !/phoneme/.test(f));
+// הסדר נשמר ב-tools/script-order.json (העמוד עצמו טוען חבילות מאוחדות, ראו tools/build_bundle.py)
+const order = JSON.parse(fs.readFileSync(path.join(__dirname, 'script-order.json'), 'utf8'));
+const dataFiles = order.js_runs.flat().filter(f => /^js\/data\/.+\.js$/.test(f) && !/phoneme/.test(f));
 for (const f of dataFiles) {
   let src = fs.readFileSync(path.join(dir, f), 'utf8').replace(/^(const|let)\s+/mg, 'var ');
   try { vm.runInContext(src, sb, { filename: f }); } catch (e) { /* קובץ עם תלות בקובץ אחר: מדלגים */ }
