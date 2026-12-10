@@ -4,6 +4,13 @@
 /* ---- משחקים בתוך תחנה: SCOPE_W = מספר העולם של התחנה שממנה התחילו את המשחק (null = גן המשחקים הרגיל).
         כשהוא מוגדר, כל המשחקים לוקחים מילים רק מהשלבים של אותה תחנה ולא מכל מה שנלמד עד עכשיו. ---- */
 let SCOPE_W=null;
+/* בחירה של כמה תחנות יחד בגן המשחקים (מערך של מספרי עולמות, למשל [0,1,4]). null = אין. נקבע מ-js/18g-scope-picker.js.
+   כשהוא מוגדר, כל המשחקים לוקחים מילים רק מהשלבים של התחנות האלה, גם אם עוד לא עשתה אותן. */
+let SCOPE_SET=null;
+/** האם המשחקים לוקחים מילים רק מתחנה אחת או מכמה תחנות שנבחרו (ולא מכל מה שלמדה). */
+function scoped(){ return SCOPE_W!==null || !!SCOPE_SET; }
+/** מספר העולם הגבוה ביותר בבחירה (לקביעת רמת קושי), או null כשאין בחירה. */
+function scopeTop(){ return SCOPE_W!==null ? SCOPE_W : (SCOPE_SET ? Math.max(...SCOPE_SET) : null); }
 /** כל השלבים שהתחילה או סיימה (ושלושת הראשונים), בלי קשר לתחנה. */
 function learnedLevelsAll(){
   const done=new Set(save.done||[]), pos=save.pos||{}, st=save.stars||{};
@@ -12,6 +19,7 @@ function learnedLevelsAll(){
 /** השלבים שהמשחקים לוקחים מהם מילים: בתוך תחנה רק של התחנה, אחרת כל מה שלמדה. */
 function learnedLevels(){
   if(SCOPE_W!==null) return LEVELS.filter(L=>L.ready && L.world===SCOPE_W);
+  if(SCOPE_SET) return LEVELS.filter(L=>L.ready && SCOPE_SET.includes(L.world));
   return learnedLevelsAll();
 }
 // קבוצות של מילים דומות לבלונים, בתחנה: מתוך שאלות ההקשבה של השלבים (מילה מהתחנה ושתי מילים שדומות לה בכתיב)
@@ -22,14 +30,15 @@ function scopeGroups(){
 }
 // פירמידת משפט בתחנה: רק משפטים שכל מילה בהם כבר ניתנת לקריאה בתחנה הזאת או בתחנות שלפניה
 function pyramidPool(){
-  if(SCOPE_W===null) return PYRAMIDS;
+  if(SCOPE_W===null && !SCOPE_SET) return PYRAMIDS;
+  const worlds = SCOPE_W===null ? SCOPE_SET : null;   // כמה תחנות שנבחרו, או null: תחנה אחת וכל מה שלפניה
   const ok=new Set(SIGHT);
-  LEVELS.filter(L=>L.ready && L.world<=SCOPE_W).forEach(L=>{
+  LEVELS.filter(L=>L.ready && (worlds ? worlds.includes(L.world) : L.world<=SCOPE_W)).forEach(L=>{
     (L.words||[]).forEach(w=>ok.add(w[0].toLowerCase())); (L.ladder||[]).forEach(w=>ok.add(w)); (L.listen||[]).forEach(q=>q[1].forEach(w=>ok.add(w)));
     (L.reads||[]).concat(L.para||[]).forEach(r=>r[0].toLowerCase().replace(/[^a-z' ]/g," ").split(/\s+/).forEach(w=>{ if(w) ok.add(w.replace(/'s$/,"")); }));
   });
   const base=PYRAMIDS.filter(p=>p.l[p.l.length-1].toLowerCase().replace(/[^a-z' ]/g," ").split(/\s+/).filter(Boolean).every(w=>ok.has(w.replace(/'s$/,""))||isCVC(w)));
-  return base.concat(stationPyramids(SCOPE_W));
+  return base.concat(worlds ? worlds.flatMap(w=>stationPyramids(w)) : stationPyramids(SCOPE_W));
 }
 // פירמידות נוספות מתוך הטקסטים של התחנה עצמה (16.11.2026): כל משפט של 3 עד 6 חלקים נבנה חלק אחרי חלק.
 // הטקסטים של כל תחנה נבדקו שהם בנויים רק מצלילים שכבר נלמדו, ולכן גם הפירמידות מתאימות לרמה.
@@ -44,17 +53,23 @@ function stationPyramids(w){
   }));
   return out;
 }
-const chantFits = c => SCOPE_W===null || c.w===SCOPE_W || (SCOPE_W===0.5 && c.w===4);
-// האם המשחק מתאים לתחנה הזאת? (אם אין מספיק מילים או תמונות מהתחנה, המשחק לא מוצג בה, וממשיך להיות בגן המשחקים)
+const chantFits = c => {
+  if(SCOPE_W!==null) return c.w===SCOPE_W || (SCOPE_W===0.5 && c.w===4);
+  if(SCOPE_SET) return SCOPE_SET.includes(c.w) || (SCOPE_SET.includes(0.5) && c.w===4);
+  return true;
+};
+// האם המשחק מתאים לתחנה הזאת? w הוא מספר עולם, או מערך של כמה עולמות. (אם אין מספיק מילים או תמונות, המשחק לא מוצג בה, וממשיך להיות בגן המשחקים)
 function gameFits(id, w){
-  const keep=SCOPE_W; SCOPE_W=w;
+  const keep=SCOPE_W, keepSet=SCOPE_SET, multi=Array.isArray(w);
+  SCOPE_W = multi ? null : w; SCOPE_SET = multi ? w : null;
+  const hasShortVowels = multi ? w.includes(0) : w===0, notFirst = multi || w>0;
   try{
     switch(id){
-      case "missing": case "baskets": return w===0;          // משחקי תנועות קצרות: רק בעולם התנועות הקצרות
+      case "missing": case "baskets": return hasShortVowels;  // משחקי תנועות קצרות: רק כשהעולם של התנועות הקצרות נבחר
       case "grammar": return false;                           // דקדוק כללי: לא קשור למילים של תחנה
       case "memory": return picWords().length>=6;
       case "build": return picWords().length>=5;
-      case "balloons": return w>0 ? scopeGroups().length>=4 : true;
+      case "balloons": return notFirst ? scopeGroups().length>=4 : true;
       case "snakes": return learnedWords().size>=12;
       case "pyramid": return pyramidPool().length>=1;
       case "chain": return chainPairs().pairs.length>=6;
@@ -63,7 +78,7 @@ function gameFits(id, w){
       case "chants": return (window.CHANTS||[]).some(chantFits);
       default: return true;
     }
-  } finally { SCOPE_W=keep; }
+  } finally { SCOPE_W=keep; SCOPE_SET=keepSet; }
 }
 /** קבוצת המילים שהכירה, בתוך תחנה או בכל המשחק. */
 function learnedWords(){

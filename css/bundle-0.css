@@ -261,6 +261,11 @@ button{font-family:inherit;font-size:1em;cursor:pointer;border:none;border-radiu
 /* בחירת מאיפה לקחת מילים (js/18g-scope-picker.js) */
 .scope-sel{font-size:1.1em;padding:10px;max-width:100%;width:100%}
 .scope-warn{color:#8a4b00;font-weight:bold;text-align:right}
+/* בחירת תחנות לגן המשחקים: כפתורים גדולים, נבחרת מסומנת בירוק ובוי */
+.gchips.scope-chips{margin:10px 0;grid-template-columns:repeat(2,1fr)}
+.scope-more>summary{line-height:1.5}
+.schip{min-height:56px;cursor:pointer}
+.schip.on{background:#e3f6e6;border-color:#2e9e5a}
 .tile.nofit{border-style:dashed}
 
 

@@ -51,7 +51,7 @@ if(save.wallet===undefined) save.wallet=save.total||0; // כוכבים שנאס�
   ["goMap","showGames","showNest","showWardrobe","showAlbum","showBank","showWheel","showBridge","showRS","showStation","showGuide","showTools","showSimFile"].forEach(n=>set(n,null));
   // יוצאים מהתחנה (למפה, לתחנה אחרת או לגן המשחקים): המשחקים חוזרים לקחת מילים מכל מה שנלמד
   ["goMap","showGames","showStation","stationIntro","showTexts","showBank","showTools"].forEach(n=>{ const f=window[n]; if(typeof f!=="function") return;
-    window[n]=function(...a){ SCOPE_W=null; return f.apply(this,a); }; });
+    window[n]=function(...a){ SCOPE_W=null; SCOPE_SET=null; return f.apply(this,a); }; });
 }
 if(location.hostname==="localhost" && location.hash==="#export"){ history.replaceState(null,"",location.pathname); setTimeout(sendToWeb,800); }
 /* ============ "יש עוד למטה": פתק קופץ כשמשהו חשוב מתחבא מתחת לקצה המסך ============ */

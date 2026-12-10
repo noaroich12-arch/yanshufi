@@ -1763,6 +1763,13 @@ const SENT_HE = {jab:"דקירה, מכה קצרה",fat:"שמן",mat:"שטיחו�
 /* ---- משחקים בתוך תחנה: SCOPE_W = מספר העולם של התחנה שממנה התחילו את המשחק (null = גן המשחקים הרגיל).
         כשהוא מוגדר, כל המשחקים לוקחים מילים רק מהשלבים של אותה תחנה ולא מכל מה שנלמד עד עכשיו. ---- */
 let SCOPE_W=null;
+/* בחירה של כמה תחנות יחד בגן המשחקים (מערך של מספרי עולמות, למשל [0,1,4]). null = אין. נקבע מ-js/18g-scope-picker.js.
+   כשהוא מוגדר, כל המשחקים לוקחים מילים רק מהשלבים של התחנות האלה, גם אם עוד לא עשתה אותן. */
+let SCOPE_SET=null;
+/** האם המשחקים לוקחים מילים רק מתחנה אחת או מכמה תחנות שנבחרו (ולא מכל מה שלמדה). */
+function scoped(){ return SCOPE_W!==null || !!SCOPE_SET; }
+/** מספר העולם הגבוה ביותר בבחירה (לקביעת רמת קושי), או null כשאין בחירה. */
+function scopeTop(){ return SCOPE_W!==null ? SCOPE_W : (SCOPE_SET ? Math.max(...SCOPE_SET) : null); }
 /** כל השלבים שהתחילה או סיימה (ושלושת הראשונים), בלי קשר לתחנה. */
 function learnedLevelsAll(){
   const done=new Set(save.done||[]), pos=save.pos||{}, st=save.stars||{};
@@ -1771,6 +1778,7 @@ function learnedLevelsAll(){
 /** השלבים שהמשחקים לוקחים מהם מילים: בתוך תחנה רק של התחנה, אחרת כל מה שלמדה. */
 function learnedLevels(){
   if(SCOPE_W!==null) return LEVELS.filter(L=>L.ready && L.world===SCOPE_W);
+  if(SCOPE_SET) return LEVELS.filter(L=>L.ready && SCOPE_SET.includes(L.world));
   return learnedLevelsAll();
 }
 // קבוצות של מילים דומות לבלונים, בתחנה: מתוך שאלות ההקשבה של השלבים (מילה מהתחנה ושתי מילים שדומות לה בכתיב)
@@ -1781,14 +1789,15 @@ function scopeGroups(){
 }
 // פירמידת משפט בתחנה: רק משפטים שכל מילה בהם כבר ניתנת לקריאה בתחנה הזאת או בתחנות שלפניה
 function pyramidPool(){
-  if(SCOPE_W===null) return PYRAMIDS;
+  if(SCOPE_W===null && !SCOPE_SET) return PYRAMIDS;
+  const worlds = SCOPE_W===null ? SCOPE_SET : null;   // כמה תחנות שנבחרו, או null: תחנה אחת וכל מה שלפניה
   const ok=new Set(SIGHT);
-  LEVELS.filter(L=>L.ready && L.world<=SCOPE_W).forEach(L=>{
+  LEVELS.filter(L=>L.ready && (worlds ? worlds.includes(L.world) : L.world<=SCOPE_W)).forEach(L=>{
     (L.words||[]).forEach(w=>ok.add(w[0].toLowerCase())); (L.ladder||[]).forEach(w=>ok.add(w)); (L.listen||[]).forEach(q=>q[1].forEach(w=>ok.add(w)));
     (L.reads||[]).concat(L.para||[]).forEach(r=>r[0].toLowerCase().replace(/[^a-z' ]/g," ").split(/\s+/).forEach(w=>{ if(w) ok.add(w.replace(/'s$/,"")); }));
   });
   const base=PYRAMIDS.filter(p=>p.l[p.l.length-1].toLowerCase().replace(/[^a-z' ]/g," ").split(/\s+/).filter(Boolean).every(w=>ok.has(w.replace(/'s$/,""))||isCVC(w)));
-  return base.concat(stationPyramids(SCOPE_W));
+  return base.concat(worlds ? worlds.flatMap(w=>stationPyramids(w)) : stationPyramids(SCOPE_W));
 }
 // פירמידות נוספות מתוך הטקסטים של התחנה עצמה (16.11.2026): כל משפט של 3 עד 6 חלקים נבנה חלק אחרי חלק.
 // הטקסטים של כל תחנה נבדקו שהם בנויים רק מצלילים שכבר נלמדו, ולכן גם הפירמידות מתאימות לרמה.
@@ -1803,17 +1812,23 @@ function stationPyramids(w){
   }));
   return out;
 }
-const chantFits = c => SCOPE_W===null || c.w===SCOPE_W || (SCOPE_W===0.5 && c.w===4);
-// האם המשחק מתאים לתחנה הזאת? (אם אין מספיק מילים או תמונות מהתחנה, המשחק לא מוצג בה, וממשיך להיות בגן המשחקים)
+const chantFits = c => {
+  if(SCOPE_W!==null) return c.w===SCOPE_W || (SCOPE_W===0.5 && c.w===4);
+  if(SCOPE_SET) return SCOPE_SET.includes(c.w) || (SCOPE_SET.includes(0.5) && c.w===4);
+  return true;
+};
+// האם המשחק מתאים לתחנה הזאת? w הוא מספר עולם, או מערך של כמה עולמות. (אם אין מספיק מילים או תמונות, המשחק לא מוצג בה, וממשיך להיות בגן המשחקים)
 function gameFits(id, w){
-  const keep=SCOPE_W; SCOPE_W=w;
+  const keep=SCOPE_W, keepSet=SCOPE_SET, multi=Array.isArray(w);
+  SCOPE_W = multi ? null : w; SCOPE_SET = multi ? w : null;
+  const hasShortVowels = multi ? w.includes(0) : w===0, notFirst = multi || w>0;
   try{
     switch(id){
-      case "missing": case "baskets": return w===0;          // משחקי תנועות קצרות: רק בעולם התנועות הקצרות
+      case "missing": case "baskets": return hasShortVowels;  // משחקי תנועות קצרות: רק כשהעולם של התנועות הקצרות נבחר
       case "grammar": return false;                           // דקדוק כללי: לא קשור למילים של תחנה
       case "memory": return picWords().length>=6;
       case "build": return picWords().length>=5;
-      case "balloons": return w>0 ? scopeGroups().length>=4 : true;
+      case "balloons": return notFirst ? scopeGroups().length>=4 : true;
       case "snakes": return learnedWords().size>=12;
       case "pyramid": return pyramidPool().length>=1;
       case "chain": return chainPairs().pairs.length>=6;
@@ -1822,7 +1837,7 @@ function gameFits(id, w){
       case "chants": return (window.CHANTS||[]).some(chantFits);
       default: return true;
     }
-  } finally { SCOPE_W=keep; }
+  } finally { SCOPE_W=keep; SCOPE_SET=keepSet; }
 }
 /** קבוצת המילים שהכירה, בתוך תחנה או בכל המשחק. */
 function learnedWords(){
@@ -2039,7 +2054,7 @@ const SISTERS = {
         וגם אז מה שהיה בסיבוב האחרון לא חוזר מיד. נשמר בין פתיחות של המשחק ---- */
 function freshPick(key, pool, n, idf){
   idf = idf || (x=>typeof x==="string"?x:JSON.stringify(x));
-  if(typeof SCOPE_W!=="undefined" && SCOPE_W!==null) key=key+"@"+SCOPE_W; // לכל תחנה זיכרון נפרד של מה שכבר הוצג
+  if(typeof scoped==="function" && scoped()) key=key+"@"+(SCOPE_W!==null?SCOPE_W:SCOPE_SET.join("-")); // לכל תחנה זיכרון נפרד של מה שכבר הוצג
   save.seen=save.seen||{}; const seen=save.seen[key]||[];
   const fresh=pool.filter(x=>!seen.includes(idf(x)));
   if(fresh.length>=n){
@@ -2193,7 +2208,7 @@ const PIC = {
 function picWords(filter){
   const ids=new Set(learnedLevels().map(L=>L.id)), r1=ids.has("r1");
   // בתוך תחנה: כל מילה עם תמונה שמופיעה בשלבים של התחנה
-  const own=SCOPE_W!==null ? learnedWords() : null;
+  const own=scoped() ? learnedWords() : null;
   let w=Object.keys(PIC).filter(k=> own ? own.has(k) : (ids.has(PIC[k][1]) || (r1 && "aeiou".includes(PIC[k][1]))));
   if(filter) w=w.filter(filter);
   return w;
@@ -3937,7 +3952,7 @@ function startNonsense(lv){
   if(window.speechSynthesis) speechSynthesis.cancel();
   ACTIVE="nonsense"; document.body.classList.add("hasTuli");
   if(lv===undefined){
-    const mw=maxWorld(), def=SCOPE_W!==null ? ({0:0,0.5:4,1:1,2:2,3:3,4:4,5:5}[SCOPE_W]??6) : Math.min(6,mw);
+    const mw=maxWorld(), def=scoped() ? ({0:0,0.5:4,1:1,2:2,3:3,4:4,5:5}[scopeTop()]??6) : Math.min(6,mw);
     $app.innerHTML=gameTop("tzlila","מילות תפל")+`<div class="card">${sisSay("tzlila","🔊 <b>מילות תפל</b> הן מילים שלא קיימות, כמו <bdi class='en'>zop</bdi> או <bdi class='en'>mib</bdi>. אי אפשר לנחש אותן מהזיכרון, ולכן הן מאמנות את <b>הפענוח עצמו</b>: צליל אחרי צליל. קוראים בקול, מקליטים, ומשווים להגייה הנכונה.")}
       <h3>באיזו רמה?</h3><div class="gchips">${NW_LV.map((x,i)=>`<button class="gchip ${i===def?"on":""}" data-act="startNonsense(${i})"><b>${i+1}. ${x.n}</b><span class="en" style="direction:ltr">${x.ex}</span></button>`).join("")}</div></div>`;
     window.scrollTo(0,0); return;
@@ -3964,7 +3979,7 @@ function drawNonsense(){
 /** מאגר מילים פשוטות (2 עד 7 אותיות, בלי צירופים מורכבים) למשחק קופסת הצלילים. */
 function sboxPool(){
   const ok=w=>/^[a-z]{2,7}$/.test(w) && !/e$|y$|x|q|gh|kn|wr|mb|ar|or|er|ir|ur|aw|ow|ou|oi|oy|tion|ture|le$/.test(w);
-  return [...new Set([...(SCOPE_W!==null?[]:Object.keys(PIC).filter(ok)), ...[...learnedWords()].filter(ok)])].filter(w=>{ const n=chunk(w).length; return n>=2&&n<=6; });
+  return [...new Set([...(scoped()?[]:Object.keys(PIC).filter(ok)), ...[...learnedWords()].filter(ok)])].filter(w=>{ const n=chunk(w).length; return n>=2&&n<=6; });
 }
 /** מתחיל משחק קופסת הצלילים: כמה צלילים יש במילה. */
 function startSoundBox(){
@@ -3979,7 +3994,7 @@ function startSoundBox(){
 /* ---- ⛓️ שרשרת מילים: מחליפים אות אחת ---- */
 /** אוסף מילים קצרות (3 עד 4 אותיות) שהכירה, ומחזיר זוגות וקבוצה למשחק השרשרת. */
 function chainPairs(){
-  const ws=[...new Set([...learnedWords(),...(SCOPE_W!==null?[]:[...Object.keys(PIC),...Object.keys(TWIN_HE)])])].filter(w=>/^[a-z]{3,4}$/.test(w));
+  const ws=[...new Set([...learnedWords(),...(scoped()?[]:[...Object.keys(PIC),...Object.keys(TWIN_HE)])])].filter(w=>/^[a-z]{3,4}$/.test(w));
   const set=new Set(ws), pairs=[];
   ws.forEach(a=>ws.forEach(b=>{ if(a<b && a.length===b.length){ let d=0; for(let i=0;i<a.length;i++) if(a[i]!==b[i]) d++; if(d===1) pairs.push([a,b]); } }));
   return {pairs,set};
@@ -4295,12 +4310,14 @@ const RUNS=[];
 /** רושם את הפעולה run להפעלה אחרי מסך ההסבר של משחק id, ומחזיר אותה לכפתור. */
 function introOn(id, run){ RUNS.push(run); const n=RUNS.length-1; return act(()=>showIntroG(id,n)); }
 /* מריץ מחרוזת הפעלה של משחק, למשל "SCOPE_W=3;startMemory()", בלי eval (ה-CSP אוסרת Function ו-eval).
-   מותרים רק: השמה ל-SCOPE_W (מספר או null), וקריאה לפונקציה גלובלית עם ארגומנטים של מחרוזת, מספר, true, false או null */
+   מותרים רק: השמה ל-SCOPE_W (מספר או null), השמה ל-SCOPE_SET (מערך מספרים או null), וקריאה לפונקציה גלובלית עם ארגומנטים של מחרוזת, מספר, true, false או null */
 function runCode(code){
   const ARG=/\s*(?:'((?:[^'\\]|\\.)*)'|"((?:[^"\\]|\\.)*)"|(-?\d+(?:\.\d+)?)|(true|false|null|undefined))\s*(,|$)/y;
   String(code).split(";").map(s=>s.trim()).filter(Boolean).forEach(st=>{
     let m=st.match(/^SCOPE_W\s*=\s*(null|undefined|-?\d+)$/);
     if(m){ SCOPE_W = (m[1]==="null"||m[1]==="undefined") ? null : +m[1]; return; }
+    m=st.match(/^SCOPE_SET\s*=\s*(null|\[[\d.,\s]*\])$/);   // כמה תחנות יחד, למשל SCOPE_SET=[0,1,4]
+    if(m){ SCOPE_SET = m[1]==="null" ? null : JSON.parse(m[1]); return; }
     m=st.match(/^([A-Za-z_$][\w$]*)\((.*)\)$/);
     if(!m || typeof window[m[1]]!=="function") return;
     const args=[]; ARG.lastIndex=0; let a;
@@ -5041,8 +5058,10 @@ function showSimFile(){
 ;
 /* ---- js/18g-scope-picker.js ---- */
 /* 18g-scope-picker.js: בחירת "מאיפה לקחת מילים" למשחקים בגן המשחקים.
-   הבחירה נשמרת ב-save.scopePick (מספר העולם של תחנה, או ריק = כל מה שלמדתי). המשחקים עצמם לא השתנו:
-   כשבוחרים תחנה, ההפעלה של משחק מקבלת SCOPE_W=מספר, כמו בכפתורי המשחקים שבתוך דף תחנה.
+   אפשר לבחור תחנה אחת או כמה תחנות יחד, בלי קשר למה שכבר הושלם במפה. הבחירה נשמרת ב-save.scopeSet
+   (מערך של מספרי עולמות; ריק = כל מה שלמדתי; הישן save.scopePick עדיין נקרא אם אין scopeSet).
+   תחנה אחת: ההפעלה של משחק מקבלת SCOPE_W=מספר, כמו בכפתורי המשחקים שבתוך דף תחנה.
+   כמה תחנות: ההפעלה מקבלת SCOPE_SET=[...] (09-station-games.js). המשחקים עצמם לא השתנו.
    סקריפט רגיל (לא מודול, בלי use strict): חולק היקף גלובלי עם שאר הקבצים. הסדר ב-המסע של ינשופי.html חשוב. */
 
 const SCOPE_SMALL=40;   // מאגר קטן מזה: מילים יחזרו מהר, ומציעים להרחיב
@@ -5052,41 +5071,63 @@ function scopeStations(){
   const all=CHAPTERS.filter(c=>c.id);
   return all.map((c,i)=>({c,i})).filter(o=>!o.c.future && o.c.w!==undefined && o.c.w<=8);
 }
-/** העולם שנבחר, או null אם בחרה "כל מה שלמדתי". */
-function scopePick(){ const v=save.scopePick; return (v===undefined||v===null)?null:+v; }
-/** כמה מילים יש במאגר של תחנה w (או של כל מה שלמדה, כש-w הוא null). */
-function scopeCount(w){ const keep=SCOPE_W; SCOPE_W=w; try{ return learnedWords().size; } finally{ SCOPE_W=keep; } }
+/** העולמות שנבחרו (מערך). ריק = "כל מה שלמדתי". */
+function scopeWorlds(){
+  if(Array.isArray(save.scopeSet)) return save.scopeSet;
+  const v=save.scopePick; return (v===undefined||v===null)?[]:[+v];
+}
+/** העולם שנבחר כשבחרה תחנה אחת בלבד, אחרת null. */
+function scopePick(){ const s=scopeWorlds(); return s.length===1?s[0]:null; }
+/** מערך העולמות כשבחרה כמה תחנות יחד, אחרת null. */
+function scopeMulti(){ const s=scopeWorlds(); return s.length>1?s:null; }
+/** כמה מילים יש במאגר של w: מספר עולם, מערך של עולמות, או null (כל מה שלמדה). */
+function scopeCount(w){
+  const kw=SCOPE_W, ks=SCOPE_SET; SCOPE_W=(Array.isArray(w)||w===null)?null:w; SCOPE_SET=Array.isArray(w)?w:null;
+  try{ return learnedWords().size; } finally{ SCOPE_W=kw; SCOPE_SET=ks; }
+}
 /** התחנה שנועה נמצאת בה עכשיו (הראשונה שלא הושלמה), אם היא תחנת צלילים. */
 function myStation(){ const c=curChapter(), all=CHAPTERS.filter(x=>x.id); return (c && c.w!==undefined && c.w<=8) ? {c,i:all.indexOf(c)} : null; }
-/** שומר את הבחירה ומצייר מחדש את גן המשחקים. v הוא "all" או מספר עולם. */
-function setScope(v){ save.scopePick = v==="all" ? null : +v; persist(); showGames(); }
+/** שומר את הבחירה (מערך עולמות) ומצייר מחדש את גן המשחקים. */
+let SCOPE_OPEN=false;   // רשימת התחנות פתוחה (אחרי שהתחילה לבחור)
+function saveScope(list){ save.scopeSet=list.slice().sort((a,b)=>a-b); save.scopePick=null; SCOPE_OPEN=true; persist(); showGames(); }
+/** מוסיף את העולם w לבחירה, או מוריד אותו אם כבר נבחר. */
+function toggleScope(w){ const s=scopeWorlds().slice(), i=s.indexOf(w); if(i>=0) s.splice(i,1); else s.push(w); saveScope(s); }
+/** מנקה את הבחירה: המשחקים לוקחים מכל מה שלמדתי. */
+function clearScope(){ saveScope([]); }
+/** בוחרת את כל התחנות. */
+function allScope(){ saveScope(scopeStations().map(o=>o.c.w)); }
 
-/** כרטיס הבחירה שמוצג בראש גן המשחקים: התחנה שלה, מאיפה המילים, וגודל המאגר. */
+/** כרטיס הבחירה בראש גן המשחקים: לחיצה על תחנה מוסיפה אותה או מורידה אותה, אפשר כמה יחד. */
 function scopeBar(){
-  const cur=scopePick(), mine=myStation(), n=scopeCount(cur);
-  const opt=(v,label,sel)=>`<option value="${v}" ${sel?"selected":""}>${label}</option>`;
-  const options=opt("all",`כל מה שלמדתי (${scopeCount(null)} מילים)`,cur===null)
-    + scopeStations().map(o=>opt(o.c.w,`תחנה ${o.i}: ${o.c.t} (${scopeCount(o.c.w)} מילים)${mine&&mine.c===o.c?" · התחנה שלי":""}`,cur===o.c.w)).join("");
-  const warn = n<SCOPE_SMALL ? `<p class="hint scope-warn">המאגר הזה קטן, ולכן מילים יחזרו מהר. אפשר לבחור "כל מה שלמדתי", או להתקדם לתחנה הבאה.</p>` : "";
+  const sel=scopeWorlds(), mine=myStation(), n=scopeCount(sel.length?sel:null);
+  const chip=o=>{ const on=sel.includes(o.c.w);
+    return `<button class="gchip schip ${on?"on":""}" aria-pressed="${on}" data-act="${act(w=>toggleScope(w), o.c.w)}">${on?"✅":"⬜"} <b>תחנה ${o.i}: ${o.c.t}</b><span>${scopeCount(o.c.w)} מילים${mine&&mine.c===o.c?" · התחנה שלי":""}</span></button>`; };
+  const warn = n<SCOPE_SMALL ? `<p class="hint scope-warn">המאגר הזה קטן, ולכן מילים יחזרו מהר. אפשר להוסיף עוד תחנות.</p>` : "";
+  const summary = sel.length ? `נבחרו ${sel.length} ${sel.length===1?"תחנה":"תחנות"}` : `לא נבחרה תחנה: המשחקים לוקחים מכל מה שלמדת`;
+  const names=sel.map(w=>{ const o=scopeStations().find(x=>x.c.w===w); return o?o.i:""; }).filter(x=>x!=="").join(", ");
+  const head = sel.length ? `תחנות ${names} (${n} מילים)` : `כל מה שלמדתי (${n} מילים)`;
+  // מקופל כברירת מחדל, כדי שהמשחקים יהיו בהישג עין. אחרי שבוחרת תחנה הוא נשאר פתוח, כדי שאפשר יהיה לסמן עוד.
   return `<div class="card scope">
-    <h3 style="margin-top:0">🎯 מאיפה לקחת מילים למשחקים?</h3>
+    <details class="moreList scope-more" ${SCOPE_OPEN?"open":""}><summary>🎯 מילים למשחקים: ${head}. לחיצה לבחירת תחנות</summary>
+    <p>לוחצות על תחנה כדי לבחור אותה. אפשר לבחור כמה תחנות יחד, גם כאלה שעוד לא הושלמו.</p>
     ${mine?`<p>📍 התחנה שלך עכשיו: <b>תחנה ${mine.i}: ${mine.c.t}</b></p>`:""}
-    <label for="scopeSel">המשחקים ישתמשו ב:</label>
-    <select id="scopeSel" class="inp scope-sel" data-change="${act((el)=>setScope(el.value))}">${options}</select>
-    <p class="hint" style="text-align:right">במאגר שבחרת: <b>${n}</b> מילים.</p>${warn}</div>`;
+    <div class="gchips scope-chips">${scopeStations().map(chip).join("")}</div>
+    <div class="row"><button class="btn ghost" data-act="${act(()=>clearScope())}">↩ כל מה שלמדתי (${scopeCount(null)} מילים)</button><button class="btn ghost" data-act="${act(()=>allScope())}">בחירת כל התחנות</button></div>
+    <p class="hint" style="text-align:right">${summary}. במאגר שבחרת: <b>${n}</b> מילים.</p>${warn}</details></div>`;
 }
 /** האם משחק id מתאים לבחירה הנוכחית (תמיד כן כשבחרה "כל מה שלמדתי"). */
-function scopeFits(id){ const w=scopePick(); return w===null || gameFits(id,w); }
+function scopeFits(id){ const s=scopeWorlds(); return s.length===0 || gameFits(id, s.length===1?s[0]:s); }
 
-/* מפעילים את הבחירה: הפעלה של משחק מגן המשחקים מקבלת SCOPE_W, אלא אם המשחק לא מתאים לתחנה (אז נשארים עם כל מה שלמדה) */
+/* מפעילים את הבחירה: הפעלה של משחק מגן המשחקים מקבלת SCOPE_W (תחנה אחת) או SCOPE_SET (כמה תחנות),
+   אלא אם המשחק לא מתאים לבחירה (אז נשארים עם כל מה שלמדה) */
 { const baseRun=runCode;
   runCode=function(code){
-    let c=String(code); const w=scopePick();
-    if(w!==null && !/SCOPE_W\s*=/.test(c)){
+    let c=String(code); const s=scopeWorlds();
+    if(s.length && !/SCOPE_(W|SET)\s*=/.test(c)){
       const g=GAMES.find(x=>x.run===c.trim().replace(/;$/,""));
       if(g && g.id!=="bridge" && g.id!=="tuli"){
-        if(gameFits(g.id,w)) c="SCOPE_W="+w+";"+c;
-        else setTimeout(()=>toast("המשחק הזה לא מתאים לתחנה שבחרת, אז לקחתי מכל מה שלמדת"),400);
+        if(scopeFits(g.id)) c=(s.length===1?"SCOPE_W="+s[0]:"SCOPE_SET=["+s.join(",")+"]")+";"+c;
+        else setTimeout(()=>toast("המשחק הזה לא מתאים לבחירה, אז לקחתי מכל מה שלמדת"),400);
       }
     }
     return baseRun(c);

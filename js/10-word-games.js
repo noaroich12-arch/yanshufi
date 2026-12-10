@@ -29,7 +29,7 @@ const PIC = {
 function picWords(filter){
   const ids=new Set(learnedLevels().map(L=>L.id)), r1=ids.has("r1");
   // בתוך תחנה: כל מילה עם תמונה שמופיעה בשלבים של התחנה
-  const own=SCOPE_W!==null ? learnedWords() : null;
+  const own=scoped() ? learnedWords() : null;
   let w=Object.keys(PIC).filter(k=> own ? own.has(k) : (ids.has(PIC[k][1]) || (r1 && "aeiou".includes(PIC[k][1]))));
   if(filter) w=w.filter(filter);
   return w;

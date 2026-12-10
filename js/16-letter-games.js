@@ -118,7 +118,7 @@ function startNonsense(lv){
   if(window.speechSynthesis) speechSynthesis.cancel();
   ACTIVE="nonsense"; document.body.classList.add("hasTuli");
   if(lv===undefined){
-    const mw=maxWorld(), def=SCOPE_W!==null ? ({0:0,0.5:4,1:1,2:2,3:3,4:4,5:5}[SCOPE_W]??6) : Math.min(6,mw);
+    const mw=maxWorld(), def=scoped() ? ({0:0,0.5:4,1:1,2:2,3:3,4:4,5:5}[scopeTop()]??6) : Math.min(6,mw);
     $app.innerHTML=gameTop("tzlila","מילות תפל")+`<div class="card">${sisSay("tzlila","🔊 <b>מילות תפל</b> הן מילים שלא קיימות, כמו <bdi class='en'>zop</bdi> או <bdi class='en'>mib</bdi>. אי אפשר לנחש אותן מהזיכרון, ולכן הן מאמנות את <b>הפענוח עצמו</b>: צליל אחרי צליל. קוראים בקול, מקליטים, ומשווים להגייה הנכונה.")}
       <h3>באיזו רמה?</h3><div class="gchips">${NW_LV.map((x,i)=>`<button class="gchip ${i===def?"on":""}" data-act="startNonsense(${i})"><b>${i+1}. ${x.n}</b><span class="en" style="direction:ltr">${x.ex}</span></button>`).join("")}</div></div>`;
     window.scrollTo(0,0); return;
@@ -145,7 +145,7 @@ function drawNonsense(){
 /** מאגר מילים פשוטות (2 עד 7 אותיות, בלי צירופים מורכבים) למשחק קופסת הצלילים. */
 function sboxPool(){
   const ok=w=>/^[a-z]{2,7}$/.test(w) && !/e$|y$|x|q|gh|kn|wr|mb|ar|or|er|ir|ur|aw|ow|ou|oi|oy|tion|ture|le$/.test(w);
-  return [...new Set([...(SCOPE_W!==null?[]:Object.keys(PIC).filter(ok)), ...[...learnedWords()].filter(ok)])].filter(w=>{ const n=chunk(w).length; return n>=2&&n<=6; });
+  return [...new Set([...(scoped()?[]:Object.keys(PIC).filter(ok)), ...[...learnedWords()].filter(ok)])].filter(w=>{ const n=chunk(w).length; return n>=2&&n<=6; });
 }
 /** מתחיל משחק קופסת הצלילים: כמה צלילים יש במילה. */
 function startSoundBox(){
@@ -160,7 +160,7 @@ function startSoundBox(){
 /* ---- ⛓️ שרשרת מילים: מחליפים אות אחת ---- */
 /** אוסף מילים קצרות (3 עד 4 אותיות) שהכירה, ומחזיר זוגות וקבוצה למשחק השרשרת. */
 function chainPairs(){
-  const ws=[...new Set([...learnedWords(),...(SCOPE_W!==null?[]:[...Object.keys(PIC),...Object.keys(TWIN_HE)])])].filter(w=>/^[a-z]{3,4}$/.test(w));
+  const ws=[...new Set([...learnedWords(),...(scoped()?[]:[...Object.keys(PIC),...Object.keys(TWIN_HE)])])].filter(w=>/^[a-z]{3,4}$/.test(w));
   const set=new Set(ws), pairs=[];
   ws.forEach(a=>ws.forEach(b=>{ if(a<b && a.length===b.length){ let d=0; for(let i=0;i<a.length;i++) if(a[i]!==b[i]) d++; if(d===1) pairs.push([a,b]); } }));
   return {pairs,set};

@@ -85,7 +85,7 @@ const SISTERS = {
         וגם אז מה שהיה בסיבוב האחרון לא חוזר מיד. נשמר בין פתיחות של המשחק ---- */
 function freshPick(key, pool, n, idf){
   idf = idf || (x=>typeof x==="string"?x:JSON.stringify(x));
-  if(typeof SCOPE_W!=="undefined" && SCOPE_W!==null) key=key+"@"+SCOPE_W; // לכל תחנה זיכרון נפרד של מה שכבר הוצג
+  if(typeof scoped==="function" && scoped()) key=key+"@"+(SCOPE_W!==null?SCOPE_W:SCOPE_SET.join("-")); // לכל תחנה זיכרון נפרד של מה שכבר הוצג
   save.seen=save.seen||{}; const seen=save.seen[key]||[];
   const fresh=pool.filter(x=>!seen.includes(idf(x)));
   if(fresh.length>=n){

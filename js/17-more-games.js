@@ -112,12 +112,14 @@ const RUNS=[];
 /** רושם את הפעולה run להפעלה אחרי מסך ההסבר של משחק id, ומחזיר אותה לכפתור. */
 function introOn(id, run){ RUNS.push(run); const n=RUNS.length-1; return act(()=>showIntroG(id,n)); }
 /* מריץ מחרוזת הפעלה של משחק, למשל "SCOPE_W=3;startMemory()", בלי eval (ה-CSP אוסרת Function ו-eval).
-   מותרים רק: השמה ל-SCOPE_W (מספר או null), וקריאה לפונקציה גלובלית עם ארגומנטים של מחרוזת, מספר, true, false או null */
+   מותרים רק: השמה ל-SCOPE_W (מספר או null), השמה ל-SCOPE_SET (מערך מספרים או null), וקריאה לפונקציה גלובלית עם ארגומנטים של מחרוזת, מספר, true, false או null */
 function runCode(code){
   const ARG=/\s*(?:'((?:[^'\\]|\\.)*)'|"((?:[^"\\]|\\.)*)"|(-?\d+(?:\.\d+)?)|(true|false|null|undefined))\s*(,|$)/y;
   String(code).split(";").map(s=>s.trim()).filter(Boolean).forEach(st=>{
     let m=st.match(/^SCOPE_W\s*=\s*(null|undefined|-?\d+)$/);
     if(m){ SCOPE_W = (m[1]==="null"||m[1]==="undefined") ? null : +m[1]; return; }
+    m=st.match(/^SCOPE_SET\s*=\s*(null|\[[\d.,\s]*\])$/);   // כמה תחנות יחד, למשל SCOPE_SET=[0,1,4]
+    if(m){ SCOPE_SET = m[1]==="null" ? null : JSON.parse(m[1]); return; }
     m=st.match(/^([A-Za-z_$][\w$]*)\((.*)\)$/);
     if(!m || typeof window[m[1]]!=="function") return;
     const args=[]; ARG.lastIndex=0; let a;
