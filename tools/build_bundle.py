@@ -70,7 +70,8 @@ def main():
         for j, group in enumerate(chunk(files), 1):
             if group[0] in STANDALONE:
                 v = hashlib.md5(open(os.path.join(ROOT, group[0]), "rb").read()).hexdigest()[:8]
-                tags.append('<script src="%s?v=%s"></script>' % (group[0], v)); n_js += 1; continue
+                # defer: מפת ההקלטות (420 ק"ב דחוס) לא עוצרת את פתיחת המשחק. clipFile בודק typeof, ובינתיים הקול של הדפדפן
+                tags.append('<script src="%s?v=%s" defer></script>' % (group[0], v)); n_js += 1; continue
             name = "js/bundle-%d-%d.js" % (i, j)
             text = write_bundle(name, group, "\n;\n")
             tags.append('<script src="%s?v=%s"></script>' % (name, hashlib.md5(text.encode("utf-8")).hexdigest()[:8])); n_js += 1
