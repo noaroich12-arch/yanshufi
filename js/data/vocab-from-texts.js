@@ -72,9 +72,9 @@ situation||מצב|Most inhabitants considered the situation inevitable and did n
 response||תגובה, תשובה|The initial response was disappointing, and the group faced one obstacle after another.
 record||להקליט, שיא|Volunteers count birds, photograph insects, record rainfall, and even classify galaxies in images taken by telescopes.
 electricity||חשמל|I am worried that it may damage the electricity.
-story||סיפור|That is only part of the story.
+story||סיפור. גם: קומה בבניין|That is only part of the story.
 structure||מבנה|After baking, the starch slowly changes its structure and becomes firm again.
-perfect||מושלם|Noa: Tomorrow is perfect! I will check the time online.
+perfect||מושלם|Tomorrow is perfect! I will check the time online.
 across||לרוחב, מעבר ל-|There was no fence. Instead, there was a bridge across the creek.
 expect||לצפות, לצפות ש-|Hospitals, schools, and shops must stay open, and customers expect service every day.
 sense||תחושה, היגיון|In this sense, libraries have become community centers as much as houses of books.
@@ -205,7 +205,6 @@ replicate||לשכפל|However, more recent studies with larger samples have fail
 adolescence||גיל ההתבגרות|During adolescence, the body's internal clock, known as the circadian rhythm, undergoes a significant shift.
 circadian||של השעון הביולוגי|During adolescence, the body's internal clock, known as the circadian rhythm, undergoes a significant shift.
 earliest||המוקדם ביותר|The earliest known writing system emerged in Mesopotamia more than five thousand years ago.
-mesopotamia||מסופוטמיה|The earliest known writing system emerged in Mesopotamia more than five thousand years ago.
 plumber||שרברב|Could you please send a plumber to repair it as soon as possible?
 breeze||רוח קלה, בריזה|GRAND OPENING! The Sea Breeze Swimming Pool opens on June 1st.
 lifeguard||מציל|A lifeguard is on duty at all times.

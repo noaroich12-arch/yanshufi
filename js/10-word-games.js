@@ -179,7 +179,7 @@ function drawBuild(){
   $app.innerHTML=gameTop("otiya","בונים מילה",BW.i,BW.ws.length)+`<div class="card">${sisSay("otiya","🧩 שמעי את המילה, ובני אותה מהאותיות. צמד כמו <span class='en'>sh</span> נמצא על קובייה אחת. לחיצה על אות שכבר הנחת מחזירה אותה.")}
     <div class="pic">${PIC[w][0]}</div>
     <div class="row"><button class="btn alt" data-act="speak('${w}',0.5)">🔊 הקשבה</button></div>
-    <div class="slots">${BW.slots.map((s,i)=>`<button class="slot ${BW.mark?BW.mark[i]:""}" data-act="bwBack(${i})">${s?s.t:""}</button>`).join("")}</div>
+    <div class="slots">${BW.slots.map((s,i)=>`<button class="slot ${BW.mark?BW.mark[i]:""}" aria-label="${s?"האות "+s.t+", לחיצה מחזירה אותה":"מקום ריק מספר "+(i+1)}" data-act="bwBack(${i})">${s?s.t:""}</button>`).join("")}</div>
     <div class="ltiles">${BW.tiles.map((t,i)=>`<button class="ltile" ${BW.slots.includes(t)?"disabled":""} data-act="bwPut(${i})">${t.t}</button>`).join("")}</div>
     <div class="msg" id="msg"></div><div class="row" id="nx"></div></div>`;
 }

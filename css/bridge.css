@@ -9,7 +9,7 @@
 .rsent.gone{display:none}
 .rsent.ruler{background:#fff4c2;outline:4px solid #e0b400}
 .phr{display:inline-block;background:#fff4e2;border:2px solid #f3d8ae;border-radius:12px;padding:0 8px;margin:2px 0;line-height:1.6}
-.slash{color:var(--accent);font-weight:bold;margin:0 .3em}
+.slash{color:#7a3b00;font-weight:bold;margin:0 .3em}
 .wchip{display:inline-block;font-family:Verdana;font-size:1.05em;border:3px solid var(--line);border-radius:12px;padding:4px 12px;margin:4px;background:#fff;direction:ltr;color:var(--ink)}
 .wchip.on{border-color:var(--accent);background:#fff4e2}
 .wchip.ok{border-color:var(--ok);background:#e6f5ec}

@@ -72,7 +72,7 @@
   S("b1b", 3, "Its wings / match the log, / so a bat / can not see it.", "הכנפיים שלו דומות לבול העץ, אז עטלף לא רואה אותו.", ["למה העטלף לא רואה את העש?", ["הכנפיים דומות לבול העץ", "הוא קטן מאוד", "הוא שקוף"], 0]);
   S("b1b", 4, "Moths / rush / to a light / at night.", "עשים ממהרים אל אור בלילה.");
   Q("b1b", 0, ["פרט", "מתי עשים עפים?", ["בלילה", "רק בצהריים", "בחורף בלבד"], 0]);
-  Q("b1b", 1, ["הסקה", "למה מסוכן לעש להתקרב לאור?", ["עטלף יכול לתפוס אותו", "האור קר", "הוא נרטב"], 0]);
+  Q("b1b", 1, ["הסקה", "למה מסוכן לעש להתקרב לאור?", ["עטלף יכול לתפוס אותו", "האור קר מדי והעש מתקרר", "הוא נרטב מהאור ולא יכול לעוף"], 0]);
 
   /* ---------- צירופים (w2): צירופים כן, אבל בלי e קסומה, בלי ar/or, בלי סיומות ומילים ארוכות ---------- */
   S("w2a", 1, "It was hot, / and the frog / felt it had to / get wet.", "היה חם, והצפרדע הרגישה שהיא חייבת להירטב.");
@@ -257,7 +257,7 @@
   S("w7d", 7, "The mouse / chewed / at the ropes, / one by one, / until the hippo / was free.", "העכבר כרסם את החבלים, אחד אחד, עד שההיפופוטם היה חופשי.");
   S("w7d", 8, "'You kept / your promise,' / said the hippo. / 'I will never / forget it.'", "קיימת את ההבטחה שלך, אמר ההיפופוטם. לעולם לא אשכח את זה.");
   Q("w7d", 0, ["רעיון", "מה המסר?", ["גם הקטן יכול לעזור לגדול", "היפופוטמים חזקים מכולם", "אסור להיכנס ליער"], 0]);
-  Q("w7d", 1, ["הסקה", "למה ההיפופוטם צחקק בהתחלה?", ["הוא לא האמין שעכבר יוכל לעזור לו", "כי העכבר היה מצחיק", "כי הוא שמח"], 0]);
+  Q("w7d", 1, ["הסקה", "למה ההיפופוטם צחקק בהתחלה?", ["הוא לא האמין שעכבר יוכל לעזור לו", "כי העכבר היה מצחיק מאוד בעיניו", "כי הוא שמח לראות עכבר בבוקר"], 0]);
   Q("w7d", 2, ["סדר", "מה קרה קודם?", ["ההיפופוטם שחרר את העכבר", "העכבר כרסם חבלים", "הציידים הציבו רשת"], 0]);
   S("w7e", 4, "Activities include / painting, / pottery, / clay models, / and comic drawing.", "הפעילויות כוללות ציור, קדרות, פיסול בחימר וציור קומיקס.");
   S("w7e", 6, "Kids / should bring / a full bottle / and a hat.", "ילדים צריכים להביא בקבוק מלא וכובע.");
@@ -319,7 +319,7 @@
   ["A technician / came / to install / a new part / for free.", "טכנאי הגיע להתקין חלק חדש בחינם."],
   ["Meanwhile, / we ate / leftovers / from the weekend: / bland rice / and very spicy soup.", "בינתיים אכלנו שאריות מסוף השבוע: אורז תפל ומרק חריף מאוד."],
   ["By Friday / I had recovered, / the fridge / was working, / and I was / so relieved.", "עד יום שישי התאוששתי, המקרר עבד, והרגשתי הקלה גדולה."]],
- q:[["רעיון","על מה היומן?",["שבוע עם בעיות קטנות שנפתרו","טיול לחו״ל","מסיבת יום הולדת"],0],
+ q:[["רעיון","על מה היומן?",["שבוע עם בעיות קטנות שנפתרו","טיול משפחתי לחו״ל באמצע הקיץ","מסיבת יום הולדת עם הרבה אורחים"],0],
     ["סדר","מה קרה לפני שהמקרר התקלקל?",["היא קיבלה מרשם","הטכנאי הגיע","היא התאוששה"],0],
     ["מילה","מה פירוש postpone?",["לדחות למועד מאוחר","לבטל לגמרי","להקדים"],0]]},
 {id:"g10a", w:10, type:"article", t:"How One Village Saved Its River", he:"איך כפר אחד הציל את הנהר שלו",
@@ -334,7 +334,7 @@
   ["The results / revealed / a dramatic decrease / in pollution / within two years.", "התוצאות חשפו ירידה חדה בזיהום תוך שנתיים.", ["מה הבדיקות הראו?", ["ירידה חדה בזיהום", "שהנהר התייבש", "שאין שינוי"], 0]],
   ["Moreover, / fish / that had disappeared / began to emerge / again.", "יתרה מזאת, דגים שנעלמו התחילו להופיע שוב."],
   ["The project / reinforced / the village's reputation / and transformed / the way people / see their river.", "הפרויקט חיזק את המוניטין של הכפר ושינה מהותית את האופן שבו אנשים רואים את הנהר שלהם."]],
- q:[["רעיון","מה הרעיון המרכזי?",["יוזמה קטנה שינתה את מצב הנהר","כפר שעזב את הנהר","נהר שהתייבש"],0],
+ q:[["רעיון","מה הרעיון המרכזי?",["יוזמה קטנה שינתה את מצב הנהר","כפר שעזב את הנהר ועבר למקום אחר","נהר שהתייבש לגמרי בקיץ"],0],
     ["הסקה","למה הכפר נתן ארוחות חינם?",["כדי לעודד אנשים להתנדב","כי היה להם הרבה אוכל","כדי למכור מסעדה"],0],
     ["מילה","מה פירוש Moreover?",["יתרה מזאת","לעומת זאת","לכן"],0]]},
 {id:"g11a", w:11, type:"opinion", t:"Why Curiosity Deserves a Place in School", he:"למה לסקרנות מגיע מקום בבית הספר",
@@ -350,7 +350,7 @@
   ["Still, / the most compelling / argument / is simple: / students / who ask / are students / who learn.", "ועדיין, הטיעון המשכנע ביותר הוא פשוט: תלמידים ששואלים הם תלמידים שלומדים.", ["What is the writer's main claim?", ["Students who ask questions learn", "Schools should have no rules", "Science is too difficult"], 0]]],
  q:[["רעיון","What is the writer's opinion?",["Schools should make room for curiosity","Curiosity disturbs learning","Teachers ask too many questions"],0],
     ["הסקה","Why does the writer mention structure?",["To show the idea has limits","To reject curiosity","To describe a building"],0],
-    ["מילה","'neglect' means...",["to fail to give attention to","to praise","to measure"],0]]},
+    ["מילה","'neglect' means...",["to fail to give attention to","to praise someone in front of others","to measure something very carefully"],0]]},
 {id:"g12a", w:12, type:"academic", t:"Measuring Happiness: A Methodological Problem", he:"למדוד אושר: בעיה מתודולוגית",
  gl:{methodology:"שיטת מחקר", variable:"משתנה", correlation:"מתאם", indicator:"מדד", validity:"תוקף", dispute:"לערער על", synthesis:"שילוב", systematic:"שיטתי"},
  s:[
@@ -364,7 +364,7 @@
   ["Such work / cannot verify / happiness / directly, / but it can / reduce / the complexity / of the question / to measurable parameters.", "עבודה כזו לא יכולה לאמת אושר ישירות, אבל היא יכולה לצמצם את מורכבות השאלה לפרמטרים מדידים."]],
  q:[["רעיון","What is the main idea of the passage?",["Happiness is hard to measure reliably","Money always brings happiness","Surveys are perfect tools"],0],
     ["מבנה","What is the role of the word 'However' in sentence 4?",["It introduces a criticism","It gives an example","It ends the argument"],0],
-    ["מילה","'linear' in this context means...",["changing at a steady, constant rate","very fast","unclear"],0]]},
+    ["מילה","'linear' in this context means...",["changing at a steady, constant rate","changing very fast and then stopping","unclear and hard to understand"],0]]},
 {id:"g13a", w:13, type:"essay", t:"The Paradox of Resilience", he:"הפרדוקס של החוסן",
  gl:{resilient:"עמיד, גמיש נפשית", paradox:"פרדוקס", mundane:"שגרתי", exacerbate:"להחמיר", mitigate:"למתן", tenacious:"נחוש, עקשן", cumulative:"מצטבר", candid:"גלוי לב"},
  s:[
@@ -376,8 +376,8 @@
   ["It would be / superficial, / however, / to deduce / that resilience / is merely / a matter of willpower.", "עם זאת, יהיה זה שטחי להסיק שחוסן הוא רק עניין של כוח רצון."],
   ["Circumstances / matter: / a person / facing / scarce resources / may be / tenacious / and still struggle.", "הנסיבות חשובות: אדם שמשאביו מועטים יכול להיות נחוש ועדיין להתקשות."],
   ["A lucid account / of resilience / must therefore / reconcile / individual effort / with the conditions / that make / such effort / feasible.", "תיאור צלול של חוסן חייב אפוא ליישב בין מאמץ אישי לבין התנאים שמאפשרים מאמץ כזה."]],
- q:[["רעיון","What is the author's central argument?",["Resilience depends on flexibility, habits and circumstances","Resilience is only willpower","Rigid people recover fastest"],0],
-    ["הסקה","Why does the author mention scarce resources?",["To show that effort alone is not enough","To praise poverty","To change the subject"],0],
+ q:[["רעיון","What is the author's central argument?",["Resilience depends on flexibility, habits and circumstances","Resilience is only a matter of willpower","Rigid people always recover the fastest"],0],
+    ["הסקה","Why does the author mention scarce resources?",["To show that effort alone is not enough","To praise poverty as a way of life","To change the subject to a new topic"],0],
     ["מילה","'dwindle' is closest in meaning to...",["gradually decrease","suddenly explode","stay the same"],0],
     ["מילה","'exacerbate' is the opposite of...",["mitigate","deduce","withstand"],0]]}
   ];

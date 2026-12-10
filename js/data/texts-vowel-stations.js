@@ -207,9 +207,9 @@
   fixS("b7b",0,["Deep beneath / the surface / of the Earth, / it is so hot / that rock / melts / and becomes / a liquid / called magma.","עמוק מתחת לפני כדור הארץ חם כל כך שסלע נמס והופך לנוזל שנקרא מאגמה."]);
   fixQ("w3b",2,["פרט","מי היא גרייס?",["חברה של רוז","הדודה","המורה"],0]);
   fixQ("w5a",4,["הפניה","במשפט 'Carl found her', מי זו her?",["פרל","הרועה","הסערה"],0]);
-  fixQ("w5c",3,["רעיון","למי מיועד המכתב?",["לראש העיר","לחברה","לרופא"],0]);
+  fixQ("w5c",3,["רעיון","למי מיועד המכתב?",["לראש העיר","לחברה הכי טובה של נורה","לרופא של העיירה"],0]);
   fixQ("w5d",1,["הסקה","מה רוי החליט?",["לחסוך ולחכות","לקנות צעצוע אחר","לבקש מפול הנחה"],0]);
-  fixQ("w6d",1,["פרט","מי היא גברת פרקר?",["מנהלת המקלט","המורה","הרופאה"],0]);
+  fixQ("w6d",1,["פרט","מי היא גברת פרקר?",["מנהלת המקלט","המורה של הכיתה","הרופאה של המקלט"],0]);
   fixS("b8b",3,["When light / passes / from air / to water, / it bends / slightly.","כשאור עובר מאוויר למים, הוא מתכופף מעט."]);
 })();
 /* גם בתחנת התנועות הקצרות (עולם 0) כבר אין "אמא" / Mom: הפתק מאבא, והשועלה בלי "mom" */
@@ -232,7 +232,7 @@
 (function(){
   const T = id => (window.TEXTS||[]).find(x => x.id === id);
   const fixS = (id,i,s) => { const t=T(id); if(t&&t.s[i]){ const old=t.s[i]; t.s[i]=[s[0],s[1]].concat(old.slice(2)); } };
-  fixS("a9b",5,["Make four small holes / in the sauce / and crack an egg / in each hole.","עושים ארבעה גומות ברוטב ושוברים ביצה בכל גומה."]);
+  fixS("a9b",5,["Make four small holes / in the sauce / and crack an egg / in each hole.","עושים ארבע גומות ברוטב ושוברים ביצה בכל גומה."]);
   fixS("a13c",3,["At first, / small clay tokens / represented / specific objects; / later, / these were replaced / by marks / pressed on / clay tablets.","בהתחלה, אסימוני חימר קטנים ייצגו חפצים מסוימים; מאוחר יותר הם הוחלפו בסימנים שנלחצו על לוחות חימר."]);
   fixS("c11a",0,["Two brothers / had farmed / side by side / for forty years, / until a small quarrel / became / a long silence.","שני אחים עיבדו אדמה זה לצד זה ארבעים שנה, עד שמריבה קטנה הפכה לשתיקה ארוכה."]);
   fixS("c11b",2,["The main reason / is that / water flows in, / mainly from the Jordan River, / but it has / no outlet.","הסיבה העיקרית היא שמים זורמים פנימה, בעיקר מנהר הירדן, אבל אין לו מוצא."]);

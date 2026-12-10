@@ -16,8 +16,8 @@ window.TEXTS = (window.TEXTS||[]).concat([
  q:[
   ["רעיון","What is the writer's position?",["Working from home has clear benefits","Offices should never be used","People should work only at night"],0],
   ["פרט","Which benefit is mentioned for employers?",["Lower costs","Higher salaries","Longer hours"],0],
-  ["השוואה","The text 'Working from Home: The Case Against' will probably say...",["Home work has problems such as loneliness and weak teamwork","Home work is perfect","Nobody works from home"],0],
-  ["מטרת הכותב","What is the writer's purpose?",["To persuade readers that working from home is good","To describe an office","To explain a computer program"],0]
+  ["השוואה","The text 'Working from Home: The Case Against' will probably say...",["Home work has problems such as loneliness and weak teamwork","Home work is perfect and has no problems","Nobody works from home these days"],0],
+  ["מטרת הכותב","What is the writer's purpose?",["To persuade readers that working from home is good","To describe an office building in the city","To explain how a computer program works"],0]
  ]},
 {id:"p12b",w:12,type:"opinion",t:"Working from Home: The Case Against",he:"עבודה מהבית: נגד",
  gl:{isolated:"מבודד",collaboration:"שיתוף פעולה",boundaries:"גבולות",spontaneous:"ספונטני",reliable:"אמין",culture:"תרבות ארגונית",disadvantages:"חסרונות",mentoring:"הדרכה"},
@@ -34,9 +34,9 @@ window.TEXTS = (window.TEXTS||[]).concat([
  q:[
   ["רעיון","What is the writer's position?",["Working from home has serious disadvantages","Working from home is always best","Offices are too expensive"],0],
   ["פרט","What happens to the boundary between work and home?",["It can disappear","It becomes stronger","It is moved to the office"],0],
-  ["השוואה","What do 'The Case For' and 'The Case Against' agree on?",["Both discuss how work and life are balanced","Both say offices are bad","Both talk only about money"],0],
+  ["השוואה","What do 'The Case For' and 'The Case Against' agree on?",["Both discuss how work and life are balanced","Both say that offices are bad places","Both talk only about money and salaries"],0],
   ["השוואה","Which point appears only in 'The Case Against'?",["Young workers lose mentoring","Employers save money","People can choose when to work"],0],
-  ["מטרת הכותב","What is the writer's purpose?",["To warn about the problems of working from home","To sell computers","To tell a story"],0]
+  ["מטרת הכותב","What is the writer's purpose?",["To warn about the problems of working from home","To sell computers to people who work at home","To tell a story about a worker at an office"],0]
  ]},
 
 {id:"m7a",w:7,type:"message",t:"Plans for Saturday",he:"תוכניות לשבת",
@@ -52,7 +52,7 @@ window.TEXTS = (window.TEXTS||[]).concat([
   ["Let's meet at ten / by the gate.","בואו ניפגש בעשר ליד השער."]
  ],
  q:[
-  ["פרט","What are Tom and Ben going to do?",["Have a picnic in the park","Go to school","Watch a film"],0],
+  ["פרט","What are Tom and Ben going to do?",["Have a picnic in the park","Go to school and meet the teacher","Watch a film at the cinema"],0],
   ["פרט","Where do they want to meet?",["By the gate at ten","At the bus stop at nine","At Dana's house"],0],
   ["מילה","'Don't bring food' means...",["Dana does not need to bring food","Dana must bring a lot of food","There is no food at the park"],0],
   ["הסקה","Why does Tom say 'I checked'?",["He looked at the weather","He counted the food","He asked Ben"],0]
@@ -72,8 +72,8 @@ window.TEXTS = (window.TEXTS||[]).concat([
  q:[
   ["פרט","Why is Ruth sorry?",["She did not reply sooner","She lost a page","She was late to a meeting"],0],
   ["פרט","What will she do tomorrow morning?",["Send the pages","Call a friend","Finish everything"],0],
-  ["מילה","'We can't finish everything by Friday' means...",["The whole job will not be done by Friday","Nothing will be done","Friday is a holiday"],0],
-  ["טון","What is the tone of the email?",["Polite and friendly","Angry","Funny"],0]
+  ["מילה","'We can't finish everything by Friday' means...",["The whole job will not be done by Friday","Nothing will be done by Friday","Friday is a holiday and nobody works"],0],
+  ["טון","What is the tone of the email?",["Polite and friendly","Angry and impatient, like a complaint","Funny and silly, like a joke"],0]
  ]},
 {id:"m9a",w:9,type:"talk",t:"A Quick Chat After School",he:"שיחה קצרה אחרי בית הספר",
  gl:{homework:"שיעורי בית",borrow:"ללוות",library:"ספרייה",exactly:"בדיוק","what's":"מה"},

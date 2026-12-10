@@ -9,7 +9,7 @@ I want ___ go home.=to
 Can I come ___?=too
 I have ___ cats.=two
 
-their=שלהם; there=שם; they're=הם הם (they are)
+their=שלהם; there=שם; they're=הם (they are)
 טיפ: there היא מקום, ובתוכה here. their שייכת (חבר של אנשים). they're = they are.
 ___ house is big.=their
 Put the book over ___.=there

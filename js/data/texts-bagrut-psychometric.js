@@ -14,7 +14,7 @@ window.TEXTS = (window.TEXTS||[]).concat([
   ["Otherwise, / the law / may deteriorate / into / an empty rule.","אחרת החוק עלול להידרדר לכלל ריק."]
  ],
  q:[
-  ["רעיון","What is the writer's main point?",["Compulsory voting is a debated idea that needs broad agreement","Voting should always be forced","Nobody should vote"],0],
+  ["רעיון","What is the writer's main point?",["Compulsory voting is a debated idea that needs broad agreement","Voting should always be forced on everyone","Nobody should be asked to vote at all"],0],
   ["פרט","What compromise is suggested?",["A small reward for voters","A fine for non-voters","A longer election day"],0],
   ["מילה","'undermine' means...",["to weaken gradually","to support strongly","to measure"],0],
   ["הסקה","Why might a broad consensus matter?",["A law without wide support may fail","Because voting is easy","Because elections are expensive"],0]
@@ -32,10 +32,10 @@ window.TEXTS = (window.TEXTS||[]).concat([
   ["Its story / is now / a legacy / of hope.","הסיפור שלה הוא כיום מורשת של תקווה."]
  ],
  q:[
-  ["רעיון","What is the main idea of the article?",["A town recovered through cooperation and determination","A factory made big profits","Energy companies left the town"],0],
-  ["פרט","What new jobs did the project bring?",["A substantial number of jobs","Only a few jobs","No jobs"],0],
+  ["רעיון","What is the main idea of the article?",["A town recovered through cooperation and determination","A factory made big profits and closed the town","Energy companies left the town and never returned"],0],
+  ["פרט","What new jobs did the project bring?",["A substantial number of jobs","Only a few jobs for local workers","No new jobs at all"],0],
   ["מילה","'endure' in sentence 2 means...",["to survive hard times","to enjoy a rest","to travel far"],0],
-  ["הסקה","Why does the writer call the story 'a legacy of hope'?",["Other towns can learn from it","It ended sadly","It is very old"],0]
+  ["הסקה","Why does the writer call the story 'a legacy of hope'?",["Other towns can learn from it","It ended sadly for most of the people","It is a very old story from long ago"],0]
  ]},
 {id:"e13a",w:13,type:"essay",t:"The Ubiquitous Illusion of Control",he:"אשליית השליטה הנמצאת בכל מקום",
  gl:{ubiquitous:"נמצא בכל מקום",fallacy:"כשל לוגי",trivial:"זניח",oblivious:"לא מודע",volatile:"תנודתי",precarious:"רעוע, מסוכן",elusive:"חמקמק",indispensable:"הכרחי, שאין בלעדיו"},
@@ -52,10 +52,10 @@ window.TEXTS = (window.TEXTS||[]).concat([
   ["Recognizing it / will not remove it, / but it can / limit the damage.","זיהוי ההטיה לא יסיר אותה, אך הוא יכול להגביל את הנזק."]
  ],
  q:[
-  ["רעיון","The passage mainly argues that...",["the illusion of control is widespread and should be recognized","gambling should be banned","financial markets are stable"],0],
+  ["רעיון","The passage mainly argues that...",["the illusion of control is widespread and should be recognized","gambling should be banned in all countries","financial markets are always stable and safe"],0],
   ["פרט","According to the passage, what is still unclear?",["The precise mechanism of the bias","Whether the bias exists","Who first described it"],0],
   ["מילה","In sentence 3, 'trivial' is closest in meaning to...",["unimportant","dangerous","surprising"],0],
-  ["הפניה","In sentence 3, 'the same bias' refers to...",["the illusion of control","the gamblers","the researchers"],0],
+  ["הפניה","In sentence 3, 'the same bias' refers to...",["the illusion of control","the gamblers who took part in the study","the researchers who wrote the report"],0],
   ["הסקה","What does the writer imply about awareness of the bias?",["It helps, but does not cure the problem","It solves the problem completely","It is useless"],0]
  ]},
 {id:"e13b",w:13,type:"opinion",t:"Can Experts Ever Be Impartial?",he:"האם מומחים יכולים להיות חסרי פניות?",
@@ -73,9 +73,9 @@ window.TEXTS = (window.TEXTS||[]).concat([
     ["What attitude does the writer recommend?",["Respect without blind trust","Complete distrust","Total obedience"],0]]
  ],
  q:[
-  ["רעיון","What is the writer's main point?",["Experts should be judged by the quality of their evidence","Experts are always wrong","Only neutral experts exist"],0],
+  ["רעיון","What is the writer's main point?",["Experts should be judged by the quality of their evidence","Experts are always wrong about everything","Only neutral experts can be trusted at all"],0],
   ["מילה","'Futile' in sentence 6 means...",["pointless","helpful","original"],0],
-  ["מבנה","What is the function of sentence 7?",["To show the cost of rejecting expertise","To present a new theory","To tell a personal story"],0],
+  ["מבנה","What is the function of sentence 7?",["To show the cost of rejecting expertise","To present a new theory about experts","To tell a personal story about the writer"],0],
   ["הסקה","Which statement would the writer most likely support?",["Experts' arguments should be tested, not trusted blindly","Experts never make mistakes","Public opinion is more reliable than science"],0]
  ]}
 ]);

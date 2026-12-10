@@ -14,7 +14,7 @@ window.TEXTS = (window.TEXTS||[]).concat([
   ["I will ask / the landlord / to fix it / before I move in.","אבקש מבעל הדירה לתקן אותה לפני שאעבור.",["What problem is there?",["A leak under the sink","A broken door","A loud neighbor"],0]],
   ["Come and visit / next weekend! / Maya","בואי לבקר בסוף השבוע הבא! מאיה"]
  ],
- q:[["רעיון","Why is the writer happy?",["She found a flat she can afford","She lost her job","She bought a car"],0],["פרט","What does the rent include?",["Utilities","Furniture","Breakfast"],0],["מילה","'renovate' means...",["to repair and improve","to sell","to paint outside"],0],["הסקה","What will the writer do about the leak?",["Ask the landlord to fix it","Ignore it","Move out"],0]]},
+ q:[["רעיון","Why is the writer happy?",["She found a flat she can afford","She lost her job and has no money","She bought a car and a new bed"],0],["פרט","What does the rent include?",["Utilities","Furniture","Breakfast"],0],["מילה","'renovate' means...",["to repair and improve","to sell","to paint outside"],0],["הסקה","What will the writer do about the leak?",["Ask the landlord to fix it","Ignore it","Move out"],0]]},
 {id:"e9b",w:9,type:"story",t:"A Delayed Flight",he:"טיסה מאוחרת",
  gl:{departure:"יציאה, המראה",delay:"עיכוב",complain:"להתלונן",apologized:"התנצל",refund:"החזר כספי",souvenir:"מזכרת",destination:"יעד",baggage:"כבודה, מזוודות"},
  s:[
@@ -40,7 +40,7 @@ window.TEXTS = (window.TEXTS||[]).concat([
   ["However, / it also creates / problems / for both / people and animals.","עם זאת, היא גם יוצרת בעיות הן לאנשים והן לחיות."],
   ["Therefore, / cities / should protect / green spaces.","לכן ערים צריכות להגן על שטחים ירוקים."]
  ],
- q:[["רעיון","What is the main idea?",["Wildlife is adapting to city life","Cities should be smaller","Animals dislike parks"],0],["פרט","What do parks provide?",["A safe habitat","Free food","New roads"],0],["מילה","'gradually' means...",["slowly, step by step","suddenly","never"],0],["הסקה","What does the writer recommend?",["Protecting green spaces in cities","Closing parks","Hunting foxes"],0]]},
+ q:[["רעיון","What is the main idea?",["Wildlife is adapting to city life","Cities should be smaller","Animals dislike parks"],0],["פרט","What do parks provide?",["A safe habitat","Free food","New roads"],0],["מילה","'gradually' means...",["slowly, step by step","suddenly","never"],0],["הסקה","What does the writer recommend?",["Protecting green spaces in cities","Closing parks in the city centre","Hunting foxes in city gardens"],0]]},
 {id:"e10b",w:10,type:"report",t:"The Water Shortage",he:"מחסור במים",
  gl:{shortage:"מחסור",demand:"ביקוש",supply:"אספקה",predict:"לחזות",resource:"משאב",recycle:"למחזר",reduce:"להפחית",economy:"כלכלה",issue:"סוגיה",decade:"עשור"},
  s:[
@@ -53,7 +53,7 @@ window.TEXTS = (window.TEXTS||[]).concat([
   ["These steps / protect / the economy / and local families.","הצעדים האלה מגינים על הכלכלה ועל משפחות מקומיות."],
   ["It is / a serious issue / that needs / action now.","זו סוגיה חמורה שדורשת פעולה עכשיו."]
  ],
- q:[["רעיון","What is the report about?",["A shortage of water and how to respond","A new kind of farming","A cheap source of energy"],0],["פרט","Which sector uses most of the water?",["Farming","Schools","Hospitals"],0],["מילה","'demand' in sentence 2 means...",["how much people want or need","a long list","a kind of tax"],0],["הסקה","Why do cities reduce the loss from old pipes?",["To save water","To save time","To build roads"],0]]},
+ q:[["רעיון","What is the report about?",["A shortage of water and how to respond","A new kind of farming in the north","A cheap source of energy for homes"],0],["פרט","Which sector uses most of the water?",["Farming","Schools","Hospitals"],0],["מילה","'demand' in sentence 2 means...",["how much people want or need","a long list of things to buy","a kind of tax on water"],0],["הסקה","Why do cities reduce the loss from old pipes?",["To save water","To save time","To build roads"],0]]},
 {id:"e12a",w:12,type:"academic",t:"Evidence and Bias in Research",he:"ראיות והטיה במחקר",
  gl:{bias:"הטיה",criterion:"קריטריון",empirical:"אמפירי, מבוסס ניסיון",premise:"הנחת יסוד",scrutiny:"בחינה מדוקדקת",refute:"להפריך",validate:"לאמת",infer:"להסיק",underlying:"שבבסיס",cumulative:"מצטבר",integrity:"יושרה"},
  s:[
@@ -66,7 +66,7 @@ window.TEXTS = (window.TEXTS||[]).concat([
   ["Cumulative evidence / from many studies / is stronger / than a single result.","ראיות מצטברות מהרבה מחקרים חזקות יותר מתוצאה בודדת.",["What is stronger than a single result?",["Cumulative evidence","A loud argument","An old theory"],0]],
   ["Finally, / integrity / matters: / researchers / must report / the facts / honestly.","לבסוף, יושרה חשובה: חוקרים חייבים לדווח על העובדות ביושר."]
  ],
- q:[["רעיון","What is the passage mainly about?",["How research is tested and trusted","How to write a long essay","Why experiments are expensive"],0],["מילה","'refute' means...",["to prove wrong","to repeat","to publish"],0],["מבנה","What is the function of sentence 7?",["To explain why many studies matter","To give a personal story","To introduce a new theory"],0],["הסקה","Which would the writer trust most?",["Evidence repeated by many studies","One surprising result","A confident speaker"],0]]},
+ q:[["רעיון","What is the passage mainly about?",["How research is tested and trusted","How to write a long essay","Why experiments are expensive"],0],["מילה","'refute' means...",["to prove wrong","to repeat","to publish"],0],["מבנה","What is the function of sentence 7?",["To explain why many studies matter","To give a personal story","To introduce a new theory"],0],["הסקה","Which would the writer trust most?",["Evidence repeated by many studies","One surprising result from a single study","A confident speaker with a loud voice"],0]]},
 {id:"e12b",w:12,type:"essay",t:"Why Societies Need Resilience",he:"למה חברות צריכות חוסן",
  gl:{anticipate:"לצפות מראש",resilience:"חוסן",allocates:"מקצה",diversity:"גיוון",tangible:"מוחשי",mitigate:"למתן",stability:"יציבות",proportion:"חלק יחסי",accumulate:"להצטבר",threshold:"סף"},
  s:[
@@ -79,5 +79,5 @@ window.TEXTS = (window.TEXTS||[]).concat([
   ["Yet / a small proportion / of the budget / is usually / spent on prevention.","ועם זאת, חלק קטן מהתקציב מושקע בדרך כלל במניעה.",["What does 'proportion' mean here?",["a part of a whole","a mistake","a promise"],0]],
   ["If / losses accumulate / past a certain threshold, / recovery / becomes / very hard.","אם הפסדים מצטברים מעבר לסף מסוים, ההתאוששות נעשית קשה מאוד."]
  ],
- q:[["רעיון","What is the writer's main argument?",["Societies should prepare to recover from crises","Crises can be fully predicted","Budgets should be smaller"],0],["פרט","What example of diversity is given?",["Several sources of power","One large factory","A single road"],0],["מילה","'threshold' in sentence 8 means...",["a limit point","a small door","a kind of loss"],0],["הסקה","What does the writer imply about prevention?",["It is under-funded","It is too expensive","It is useless"],0]]}
+ q:[["רעיון","What is the writer's main argument?",["Societies should prepare to recover from crises","Crises can be fully predicted in advance","Budgets should be made smaller every year"],0],["פרט","What example of diversity is given?",["Several sources of power","One large factory","A single road"],0],["מילה","'threshold' in sentence 8 means...",["a limit point","a small door","a kind of loss"],0],["הסקה","What does the writer imply about prevention?",["It is under-funded","It is too expensive","It is useless"],0]]}
 ]);

@@ -161,15 +161,16 @@ function showBank(){
       ${b.he?`<span>${A11y.escapeHtml(b.he)}</span>`:`<input class="inp" placeholder="מה זה בעברית?" aria-label="התרגום לעברית" data-change="${act((p0, el)=>{bank()[p0].he=el.value;persist()}, i)}">`}
       <span title="כמה היא כבר יושבת" style="color:#8a6400">${"●".repeat(b.lvl)}${"○".repeat(3-b.lvl)}</span>
       <button class="tiny" style="${b.lvl>=3?"background:#2e9e5a;color:#fff;border-color:#2e9e5a;font-weight:bold":""}" data-act="graduate(${i})" title="המילה יוצאת מהחזרות">🎓 למדתי</button>
-      <button class="tiny" data-act="${act((p0)=>{bank().splice(p0,1);persist();showBank()}, i)}" title="להוציא מהבנק, למשל אם נכנסה בטעות">✖ להוציא</button></div>`).join("");
+      <button class="tiny" data-act="${act((p0)=>{bank().splice(p0,1);persist();showBank()}, i)}" title="להוציא מהבנק, למשל אם נכנסה בטעות">✖ להוציא</button></div>`);
   const done=save.bankDone||[], ripe=bank().filter(b=>b.lvl>=3).length;
   const doneList = done.length ? `<details style="margin-top:18px"><summary style="cursor:pointer;font-size:1.1em;font-weight:bold">🎓 מילים שכבר למדתי: ${done.length}</summary>
       <p class="hint" style="text-align:right">הן לא מופיעות יותר בחזרות. אם מילה נשכחה, אפשר להחזיר אותה לתרגול.</p>
       ${done.map((b,i)=>`<div class="twinrow"><button class="anc" data-act="speak('${b.w}',0.6)">🔊 <bdi>${b.w}</bdi></button><span>${A11y.escapeHtml(b.he||"")}</span>
         <button class="tiny" data-act="ungraduate(${i})">↩ להחזיר לתרגול</button></div>`).join("")}</details>` : "";
-  $app.innerHTML = `<div class="card">${owlSay("<b>📒 בנק המילים שלי.</b> העיגולים מראים כמה כל מילה כבר יושבת: ○○○ חדשה, ●●● יושבת טוב.<br>מילה שכבר יושבת טוב אפשר לסמן <b>🎓 למדתי</b>, והיא תצא מהחזרות. כך הבנק נשאר קל, ויש מקום למילים חדשות.")}
+  $app.innerHTML = `<div class="card">${owlSay("<b>📒 בנק המילים שלי.</b> העיגולים מראים כמה המילה כבר יושבת: ○○○ חדשה, ●●● יושבת טוב.")}
+    <details class="moreList"><summary>➕ עוד על "למדתי"</summary><p>מילה שיושבת טוב אפשר לסמן <b>🎓 למדתי</b>, והיא תצא מהחזרות. כך הבנק נשאר קל, ויש מקום למילים חדשות.</p></details>
     ${ripe?`<div class="arbox" style="font-size:1.05em">🌟 ${ripe} מילים כבר יושבות טוב (●●●). הכפתור <b>🎓 למדתי</b> ${ripe===1?"שלה":"שלהן"} צבוע בירוק.</div>`:""}
-    ${rows||'<p class="hint">הבנק עוד ריק. במשחק, לחצי "➕ לבנק" ליד מילה שלא הכרת, או הוסיפי כאן למטה.</p>'}
+    ${foldList(rows,10,"מילים")||'<p class="hint">הבנק עוד ריק. במשחק, לחצי "➕ לבנק" ליד מילה שלא הכרת, או הוסיפי כאן למטה.</p>'}
     ${doneList}
     <h3 style="margin-top:22px">הוספת מילה בעצמי</h3>
     <p class="hint" style="text-align:right">אפשר לכתוב רק בעברית (למשל "ברז"), ואם אני מכיר את המילה אמצא אותה באנגלית. אפשר גם רק באנגלית, או את שתיהן.</p>

@@ -17,7 +17,7 @@ function showListening(){
   if(window.speechSynthesis) speechSynthesis.cancel(); const best=save.listen||{};
   $app.innerHTML=`<div class="nav"><button class="small" data-act="showGames()">→ לגן המשחקים</button><span class="hint">הבנת הנשמע</span><span></span></div>
     <div class="card">${sisSay("tzlila","מקשיבים לפסקה קצרה, <b>בלי לראות אותה</b>, ועונים על שאלות. אפשר לבחור מהירות, ואפשר לתרגל כמו במבחן: שמיעה אחת 🎧")}${listenOptsHTML()}
-    <div class="tiles" style="margin-top:14px">${LISTEN.map((p,i)=>`<button class="tile" style="background:#e6f3ff" data-act="startListen(${i})"><span class="e">${"⭐".repeat(p.lv)}</span><b>פסקה ${i+1}</b><span class="hint">${best[p.id]!=null?`✓ הכי טוב: ${best[p.id]} מתוך ${p.q.length}`:"עוד לא ניסית"}</span></button>`).join("")}</div></div>`;
+    <div class="tiles" style="margin-top:14px">${LISTEN.map((p,i)=>`<button class="tile" style="background:#e6f3ff" data-act="startListen(${i})"><span class="e" style="font-size:1.4em;max-width:100%;overflow-wrap:anywhere">${"⭐".repeat(p.lv)}</span><b>פסקה ${i+1}</b><span class="hint">${best[p.id]!=null?`✓ הכי טוב: ${best[p.id]} מתוך ${p.q.length}`:"עוד לא ניסית"}</span></button>`).join("")}</div></div>`;
   window.scrollTo(0,0);
 }
 /** מתחיל פסקה מספר idx: מערבב את התשובות בכל שאלה. */

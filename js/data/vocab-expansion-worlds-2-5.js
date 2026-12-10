@@ -85,7 +85,7 @@ Object.assign(window.LEVEL_REWRITE, {
  },
  bl2:{
   words:[["hand","יד"],["sand","חול"],["tent","אוהל"],["nest","קן"],["lamp","מנורה"],["jump","לקפוץ"],["milk","חלב"],["gift","מתנה"],
-         ["belt","חגורה"],["desk","שולחן כתיבה"],["best","הכי טוב"],["help","לעזור"],["pond","בריכה, אגם קטן"],["wind","רוח"],["lift","להרים"],["mask","מסכה"]],
+         ["belt","חגורה"],["desk","שולחן כתיבה"],["best","הכי טוב"],["help","לעזור"],["pond","בריכה, אגם קטן"],["wind","רוח. גם: לפתל (נהגה וַיינְד)"],["lift","להרים"],["mask","מסכה"]],
   listen:[["went",["wet","went","west"]],["mint",["mitt","mint"]],["camp",["cap","camp","cramp"]]],
   ladder:["men","mend","bend","bent","rent","rest"],
   reads:[["a soft hat","כובע רך"],["a list and a pen","רשימה ועט"],["Kent can bend and stand.","קנט יכול להתכופף ולעמוד."],

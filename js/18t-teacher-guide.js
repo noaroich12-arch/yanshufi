@@ -17,7 +17,7 @@ function tgStations(){
       :c.adv?"טקסטים, 50 מילים של התחנה ותרגול דקדוק קצר."
       :"שלבים: בכל שלב חוק קריאה אחד, ואחריו מילים ומשפטים בקול.";
     const time=c.kind==="letters"?"כ-20 דקות":c.adv?"כמה מפגשים, לפי מספר הטקסטים":`כ-${Math.max(10,n*TG_MIN_PER_LEVEL)} דקות (${n} שלבים)`;
-    return `<p><b>תחנה ${i}: ${c.t}</b> ${c.e}<br>${c.sub}<br><span class="hint" style="text-align:right">מה עושים: ${what} זמן משוער: ${time}.</span></p>`;
+    return `<p><b>תחנה ${i}: ${c.t}</b> ${c.e}<br>${c.sub}<br><span class="hint" style="text-align:right">${typeof levelTag==="function"?levelTag(c.id)+". ":""}מה עושים: ${what} זמן משוער: ${time}.</span></p>`;
   }).join("");
 }
 /** מסך המדריך למורה. */

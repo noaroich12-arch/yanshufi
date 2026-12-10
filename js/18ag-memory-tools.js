@@ -49,7 +49,7 @@ function showWordGarden(){
     <div class="card">${owlSay(ws.length?`בגן יש ${ws.length} מילים. מילה שחוזרים אליה ועונים נכון עליה גדלה ופורחת 🌳`:"הגן עוד ריק. כל מילה שמתרגלים נשתלת כאן 🌱")}
     ${MASTERY.map((m,i)=>`<details style="margin:6px 0"><summary style="font-size:1.15em"><b>${m.e} ${m.n}</b> · ${by[i].length}</summary><p style="line-height:2;margin:6px 12px">${by[i].slice(0,60).map(w=>`<bdi class="en">${w}</bdi>${heOf(w)?` = ${heOf(w)}`:""}`).join(" · ")||"עוד אין מילים"}</p></details>`).join("")}
     <p class="hint">${MASTERY.map(m=>m.e+" "+m.n).join(" › ")}</p>
-    <div class="row"><button class="btn" data-act="startTodayReview()">🔁 לחזרה של היום</button></div></div>`;
+    <div class="row"><button class="btn" data-act="${act(()=>startTodayReview())}">🔁 לחזרה של היום</button></div></div>`;
   window.scrollTo(0,0);
 }
 /** מחברת טעויות: מילים חלשות עם טיפ אישי, ובלבולים. */
@@ -60,7 +60,7 @@ function showMistakes(){
     <div class="card">${owlSay("כאן המילים שעוד מתבלבלות. אפשר לכתוב לכל מילה מה עוזר לי לזכור אותה. הטיפים נשמרים רק במכשיר 📓")}
     ${weak.length?weak.map(w=>`<div class="card" style="text-align:right;margin:8px 0;padding:10px 14px"><b><bdi class="en">${w}</bdi></b>${heOf(w)?` = ${heOf(w)}`:""} <button class="tiny" data-act="${act((p0)=>speak(p0,0.8),w)}">🔊</button>
       <input class="en" dir="rtl" lang="he" aria-label="מה עוזר לי לזכור את ${w}" value="${(tips[w]||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;")}" placeholder="מה עוזר לי לזכור?" data-input="${act((k,el)=>{ tips[k]=el.value; persist(); },w)}" style="width:100%;font-size:1.05em;padding:8px;margin-top:6px;border:2px solid #7a5ca8;border-radius:10px;box-sizing:border-box"></div>`).join(""):"<p>אין כרגע מילים חלשות. כל הכבוד!</p>"}
-    ${conf.length?`<h3>מילים שמתבלבלות ביניהן</h3><p>${conf.map(c=>`<bdi class="en">${c.a}</bdi> ו-<bdi class="en">${c.b}</bdi> (${c.n} פעמים)`).join("<br>")}</p><div class="row"><button class="btn alt" data-act="startConfusionPractice()">🎯 תרגול ממוקד</button></div>`:""}</div>`;
+    ${conf.length?`<h3>מילים שמתבלבלות ביניהן</h3><p>${conf.map(c=>`<bdi class="en">${c.a}</bdi> ו-<bdi class="en">${c.b}</bdi> (${c.n} פעמים)`).join("<br>")}</p><div class="row"><button class="btn alt" data-act="${act(()=>startConfusionPractice())}">🎯 תרגול ממוקד</button></div>`:""}</div>`;
   window.scrollTo(0,0);
 }
 /** הסבירי לינשופי: בוחרת חוק, מסבירה בקול, ובודקת עם רשימה. בלי ציון. */

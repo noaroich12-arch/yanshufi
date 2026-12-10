@@ -33,11 +33,11 @@ window.TEXTS = (window.TEXTS||[]).concat([
  q:[
   ["רעיון","What is the main idea of the text?",["Teenagers need more sleep and it is not laziness","Teenagers should go to school later every day","Screens are the only cause of tiredness"],0],
   ["פרט","How many hours of sleep do most teenagers need?",["Between eight and ten","Between five and six","Between eleven and twelve"],0],
-  ["מילה","'alert' in the text means...",["awake and ready to think","angry","slow"],0],
+  ["מילה","'alert' in the text means...",["awake and ready to think","angry and ready to shout","slow and tired in the morning"],0],
   ["הסקה","Why do some teenagers feel awake late at night?",["A hormone makes them sleepy later","They drink too much water","School ends too late"],0],
-  ["מטרת הכותב","Why did the writer write this text?",["To explain why teenagers sleep late and how to help","To tell a story about one student","To sell a new bed"],0],
+  ["מטרת הכותב","Why did the writer write this text?",["To explain why teenagers sleep late and how to help","To tell a story about one student in class","To sell a new bed to parents"],0],
   ["כותרת","Which title also fits the text?",["Sleep: Not a Waste of Time","How to Make Better Phones","The History of School"],0],
-  ["סיכום","Which sentence is the best summary?",["Teenage bodies sleep later, so enough sleep and a regular routine help them study and feel well.","Teenagers like screens, and parents do not.","Schools should not start in the morning."],0],
+  ["סיכום","Which sentence is the best summary?",["Teenage bodies sleep later, so enough sleep and a regular routine help them study and feel well.","Teenagers like screens, and parents do not like it at all.","Schools should not start in the morning, because everyone is tired."],0],
   ["לא כתוב","What is NOT mentioned in the text?",["Food that helps people sleep","A later school start","Turning off screens before bed"],0]
  ]},
 
@@ -73,10 +73,10 @@ window.TEXTS = (window.TEXTS||[]).concat([
   ["רעיון","What is the writer's main point?",["Homework should be moderate, meaningful and fair","Homework should be stopped completely","Homework always raises marks"],0],
   ["פרט","What did some studies find about younger children?",["Almost no link between homework and marks","Homework doubled their marks","They liked homework more than older children"],0],
   ["מילה","'excessive' means...",["too much","very useful","hard to read"],0],
-  ["הסקה","Why might homework widen the gap between students?",["Not all students have a quiet place or help at home","Some students are lazy","Teachers give different marks"],0],
-  ["מטרת הכותב","What is the writer's purpose?",["To discuss both sides and suggest a balanced approach","To prove that homework is useless","To describe one school day"],0],
-  ["טון","What is the writer's tone?",["Thoughtful and balanced","Angry and sharp","Funny and light"],0],
-  ["סיכום","Which sentence is the best summary?",["Homework has benefits and problems, so schools should give less, better and fairer tasks.","Homework is the best way to learn.","Students do not need to rest."],0],
+  ["הסקה","Why might homework widen the gap between students?",["Not all students have a quiet place or help at home","Some students are lazy and do not want to learn","Teachers give different marks to different students"],0],
+  ["מטרת הכותב","What is the writer's purpose?",["To discuss both sides and suggest a balanced approach","To prove that homework is useless for everyone","To describe one school day in detail"],0],
+  ["טון","What is the writer's tone?",["Thoughtful and balanced","Angry and sharp, like a complaint","Funny and light, like a joke"],0],
+  ["סיכום","Which sentence is the best summary?",["Homework has benefits and problems, so schools should give less, better and fairer tasks.","Homework is the best way to learn, and schools should give more of it.","Students do not need to rest after school, so homework is fine."],0],
   ["לא כתוב","What does the writer NOT suggest?",["Giving more homework on weekends","Offering a quiet study place","Asking students what helps them"],0]
  ]},
 
@@ -109,13 +109,13 @@ window.TEXTS = (window.TEXTS||[]).concat([
   ["It is an investment / in the health and future / of everyone who lives there.","זו השקעה בבריאות ובעתיד של כל מי שחי שם."]
  ],
  q:[
-  ["רעיון","What is the main idea?",["Green space in cities brings real benefits, but needs careful planning","Cities should stop growing","Trees are more important than buildings"],0],
-  ["פרט","What can a street with trees be on a hot day?",["Several degrees cooler","Much noisier","Closed to cars"],0],
-  ["מילה","'sustainable' means...",["able to continue over a long time","very expensive","only for rich cities"],0],
+  ["רעיון","What is the main idea?",["Green space in cities brings real benefits, but needs careful planning","Cities should stop growing in the next years","Trees are more important than buildings in cities"],0],
+  ["פרט","What can a street with trees be on a hot day?",["Several degrees cooler","Much noisier because of the birds","Closed to cars all day long"],0],
+  ["מילה","'sustainable' means...",["able to continue over a long time","very expensive and hard to keep","only suitable for rich cities"],0],
   ["הסקה","Why are planners looking for plants that need little water?",["Rooftop gardens need a lot of water and care","Plants with little water are more beautiful","Cities have no rain"],0],
-  ["מטרת הכותב","What is the writer's purpose?",["To explain the benefits of green cities and the difficulties","To advertise a gardening company","To tell about a trip"],0],
+  ["מטרת הכותב","What is the writer's purpose?",["To explain the benefits of green cities and the difficulties","To advertise a company that plants gardens","To tell about a trip to a green city"],0],
   ["כותרת","Which title also fits the text?",["Why Cities Need Nature","The End of Tall Buildings","A Guide to Cooking"],0],
-  ["סיכום","Which sentence is the best summary?",["Plants help city air, temperature, wildlife and health, but green projects cost money and need planning.","Cities have too many people.","Rooftop gardens are always a bad idea."],0],
+  ["סיכום","Which sentence is the best summary?",["Plants help city air, temperature, wildlife and health, but green projects cost money and need planning.","Cities have too many people, and that is the main problem.","Rooftop gardens are always a bad idea for every building."],0],
   ["לא כתוב","What is NOT mentioned in the text?",["A law that forbids building","Walls covered with plants","Lower stress near parks"],0]
  ]},
 
@@ -147,13 +147,13 @@ window.TEXTS = (window.TEXTS||[]).concat([
   ["With patience and the right / design, they can be reshaped.","עם סבלנות ותכנון נכון אפשר לעצב אותם מחדש."]
  ],
  q:[
-  ["רעיון","What is the main idea?",["Habits are automatic, but they can be changed with patience and the right design","Willpower is the best way to change","Habits cannot be changed"],0],
+  ["רעיון","What is the main idea?",["Habits are automatic, but they can be changed with patience and the right design","Willpower is the best way to change any habit","Habits cannot be changed after childhood"],0],
   ["פרט","What are the three parts of the habit loop?",["Cue, routine and reward","Goal, plan and result","Sleep, food and exercise"],0],
   ["מילה","'ingrained' means...",["deeply fixed","easy to forget","very new"],0],
-  ["הסקה","Why does the writer say willpower alone is rarely enough?",["Changing the environment is often more effective","Willpower does not exist","Habits are always good"],0],
+  ["הסקה","Why does the writer say willpower alone is rarely enough?",["Changing the environment is often more effective","Willpower does not exist at all","Habits are always good for us"],0],
   ["מטרת הכותב","What is the writer's purpose?",["To explain how habits work and how to change them","To criticize people with bad habits","To tell a personal story"],0],
-  ["טון","What is the tone of the text?",["Informative and encouraging","Sad and serious","Sarcastic"],0],
-  ["סיכום","Which sentence is the best summary?",["Habits run on a cue, routine and reward loop, and small steps, new triggers and patience can change them.","Everyone has bad habits.","Stress always causes people to eat sweets."],0],
+  ["טון","What is the tone of the text?",["Informative and encouraging","Sad and serious, with no hope","Sarcastic and making fun of the reader"],0],
+  ["סיכום","Which sentence is the best summary?",["Habits run on a cue, routine and reward loop, and small steps, new triggers and patience can change them.","Everyone has bad habits, and nothing can be done about it.","Stress always causes people to eat sweets at night."],0],
   ["לא כתוב","What is NOT mentioned in the text?",["A medicine that removes habits","Replacing a routine with a walk","Treating a slip as information"],0]
  ]}
 ]);

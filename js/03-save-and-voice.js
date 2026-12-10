@@ -14,15 +14,21 @@ function zoom(d){ save.fs = Math.min(1.6,Math.max(.8,+(save.fs+d*.1).toFixed(2))
 var enAudio=null;
 /** הופך טקסט אנגלי למפתח חיפוש של קובץ שמע: אותיות קטנות ורווחים בודדים. */
 function enKey(t){ return String(t).toLowerCase().replace(/\s+/g," ").trim(); }
+/** מחזיר את שם קובץ השמע של t: קודם התאמה מדויקת, ואז בלי סימני פיסוק וגרשיים בקצוות ("dog," נשמע כמו "dog"). */
+function clipFile(t){
+  if(typeof EN_AUDIO==="undefined") return "";
+  const k=enKey(String(t).replace(/[‘’]/g,"'"));
+  return EN_AUDIO[k] || EN_AUDIO[k.replace(/^[^a-z0-9]+|[^a-z0-9!?.]+$/g,"").replace(/[,;:"]+$/,"")] || EN_AUDIO[k.replace(/^[^a-z0-9]+|[^a-z0-9]+$/g,"")] || "";
+}
 /** בודק אם יש קובץ שמע מוקלט למילה או למשפט t. */
-function hasClip(t){ return typeof EN_AUDIO!=="undefined" && !!EN_AUDIO[enKey(t)]; }
+function hasClip(t){ return !!clipFile(t); }
 /** עוצר קובץ שמע שמתנגן כרגע ומנקה אותו. */
 function stopClip(){ if(enAudio){ enAudio.onended=null; enAudio.onerror=null; try{enAudio.pause();}catch(e){} enAudio=null; } }
 // מנגן הקלטה. onend: בסיום. onfail: אם הקובץ לא נטען. onmeta(sec): אורך ההשמעה בפועל
 function playClip(t, rate, onend, onfail, onmeta){
   if(!hasClip(t)) return false;
   stopClip();
-  const a=new Audio("audio/en/"+EN_AUDIO[enKey(t)]); enAudio=a;
+  const a=new Audio("audio/en/"+clipFile(t)); enAudio=a;
   try{ a.preservesPitch=true; }catch(e){}
   a.playbackRate=Math.min(1.5,Math.max(.5,(rate||0.85)/0.9));
   let ended=false;

@@ -77,6 +77,7 @@ function drawCard(){
         ${posChipHTML(v[0])}
         <p class="en" style="font-size:1.35em;text-align:center">${exHTML(v[2],v[0])}</p>
         ${FC.flip?`<p style="font-size:1.6em"><b>${v[1]}</b></p>${familyHTML(v[0])}`:""}</div>
+      ${FC.flip?twinBox(v[0].toLowerCase()):""}
       <div class="row"><button class="btn alt" data-act="${act((p0)=>{speak(p0,0.7)}, v[0].replace(/'/g,""))}">🔊 המילה</button><button class="btn ghost" data-act="${act((p0)=>{speak(p0,0.75)}, v[2].replace(/`/g,""))}">🔊 המשפט</button></div>
       <div class="row">${FC.flip?`<button class="btn" data-act="cardMark(1)">✔ ידעתי</button><button class="btn ghost" data-act="cardMark(0)">🔁 עוד לא</button>`:`<button class="btn" data-act="${act(()=>{FC.flip=true;drawCard()})}">🔄 להפוך את הכרטיס</button>`}</div></div>`;
   window.scrollTo(0,0);

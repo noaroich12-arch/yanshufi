@@ -32,6 +32,7 @@ function showWhereAmI(){
       ${weakList?`<div class="howbox"><b>מילים שכדאי לחזק:</b><p style="line-height:2">${weakList}</p></div>`:""}
       <p>${due?`מחכות היום ${due} מילים לחזרה.`:"אין היום מילים לחזרה."}</p>
       <div class="row">${due?`<button class="btn alt" data-act="${act(()=>startTodayReview())}">🔁 לחזרה של היום</button>`:""}<button class="btn ghost" data-act="showTools()">🧰 המילים שלי</button></div></div>
+    ${typeof waLevelsCard==="function"?waLevelsCard():""}
     <div class="card"><h3>📖 קריאה</h3><p>קראת ${txRead} מתוך ${tx.length} טקסטים.</p>
       <div class="row"><button class="btn ghost" data-act="showTexts()">📖 לטקסטים</button></div></div>
     <div class="card"><h3>✍️ כתיבה ודיבור</h3><p>כתבת ${Object.values(save.write||{}).filter(x=>x.done).length} מתוך ${(window.WRITE_TASKS||[]).length} משימות כתיבה, וניסית ${Object.keys(save.speak||{}).length} מתוך ${(window.SPEAK_TASKS||[]).length} משימות דיבור.</p>

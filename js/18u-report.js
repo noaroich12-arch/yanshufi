@@ -34,7 +34,7 @@ function showReport(){
   const d=new Date().toLocaleDateString("he-IL");
   $app.innerHTML=`<div class="nav noprint"><button class="small" data-act="showWhereAmI()">→ איפה אני</button><span class="hint">דוח להדפסה</span><span></span></div>
     <div class="card report"><h2>דוח התקדמות: המסע של ינשופי</h2><p class="hint" style="text-align:right">תאריך: ${d}</p>
-      <h3>מה נלמד</h3><ul>${reportLearned()}</ul><h3>טעויות חוזרות</h3>${reportMistakes()}<h3>המלצה להמשך</h3>${reportAdvice()}</div>
+      <h3>מה נלמד</h3><ul>${reportLearned()}</ul><h3>מילים לפי רמה</h3>${typeof reportLevelsHTML==="function"?reportLevelsHTML():""}<h3>טעויות חוזרות</h3>${reportMistakes()}<h3>המלצה להמשך</h3>${reportAdvice()}</div>
     <div class="row noprint"><button class="btn" data-act="${act(()=>window.print())}">🖨️ להדפיס</button><button class="btn ghost" data-act="showWhereAmI()">חזרה</button></div>`;
   window.scrollTo(0,0);
 }

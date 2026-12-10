@@ -53,11 +53,13 @@ function guideCard(){
     <div class="gitems">
       <p>🗺️ <b>המפה</b> היא שביל של תחנות, מהקל לקשה. מתחילים <b>מהאותיות</b>, וממשיכים לפי הסדר. בכל תחנה לומדים חוק קריאה וקוראים בקול. לחיצה על תחנה פותחת אותה.</p>
       <p>📍 <b>"את כאן"</b> מסמן את התחנה הבאה שלך. הכפתור <b>"להמשיך מאיפה שעצרתי"</b> לוקח ישר לשם.</p>
+      <details class="moreList"><summary>➕ עוד: טקסטים, גן המשחקים, טולי והפרסים</summary>
       <p>📖 <b>טקסטים:</b> בכל תחנה יש טקסטים שמתאימים למה שכבר למדת. קוראים את הטקסט כולו, ועונים על שאלות. ולקרוא צעד אחר צעד אפשר בגן המשחקים, ב"מהמילה לפסקה".</p>
       <p>🎪 <b>רוצים גרסה משחקית יותר?</b> נכנסים לתחנה שלכם, ומשם לגן המשחקים. המשחקים משתמשים במילים מהשלבים שכבר התחלתם, ולכן הכי טוב לעבור קודם בתחנה ואז לשחק. בגן יש:</p>
       <ul class="glist">${gl.map(g=>`<li>${g.e} <b>${g.name}</b>: ${g.d}</li>`).join("")}</ul>
       <p>🐛 <b>טולי התולעת:</b> נתקעים בתרגיל? הכפתור הירוק למטה בצד קורא לה. ובפינה של טולי יש שאלות על חוקי הקריאה.</p>
       <p>🦉 <b>ינשופי:</b> כל תשובה נכונה מביאה כוכב ובלוט. בכוכבים ינשופי גדל, ובבלוטים מאכילים אותו וקונים לו בגדים בארון.</p>
+      </details>
     </div></details>`;
 }
 /** כפתורי המשך מהיר בראש המפה. */
@@ -104,18 +106,18 @@ function chapterBody(c){
   if(c.adv){ const tx=(window.TEXTS||[]).filter(t=>t.w===c.w), V=(window.VOCAB||{})[c.id]||[], gt=GTOPICS();
     const gch=id=>{ const g=XGAMES.find(x=>x.id===id); return g?`<button class="gchip" data-act="${introOn(id,g.run.replace("$C",c.id))}">${g.e} <b>${g.name}</b><span>${g.d}</span></button>`:""; };
     return `<div class="sbody">
-      <h4>📖 טקסטים לתחנה הזאת</h4><div class="txlist">${tx.map(txTile).join("")}</div>
+      <h4>📖 טקסטים לתחנה הזאת</h4><div class="txlist">${foldList(tx.map(txTile),4,"טקסטים")}</div>
       <h4>🃏 ${V.length} מילים של התחנה <span class="hint">${vocabKnown(c.id)} כבר יודעת</span></h4>
-      <div class="gchips">${c.games.map(gch).join("")}</div>
+      <div class="gchips">${foldList(c.games.map(gch),4,"משחקים")}</div>
       ${c.gram.length?`<h4>✏️ דקדוק לתחנה</h4><div class="gchips">${c.gram.map(id=>{ const i=gt.findIndex(t=>t.id===id); return i<0?"":`<button class="gchip" data-act="startGrTopic(${i})">${gIcon(gt[i])} <b>${gName(gt[i])}</b><span>${gt[i].qs.length} משפטים</span></button>`; }).join("")}</div>`:""}
       <h4>🐛 ועוד</h4><div class="gchips">${gch("tuli")}</div></div>`; }
   const ls=chLevels(c), tx=(window.TEXTS||[]).filter(t=>t.w===c.w);
   const gl=GAMES.filter(g=>!["bridge","tuli"].includes(g.id) && (c.w>=1 || !["pyramid"].includes(g.id)) && (g.minW||0)<=c.w && gameFits(g.id,c.w));
   return `<div class="sbody">
     <h4>📚 השלבים של התחנה <span class="hint">לפי הסדר, מימין לשמאל</span></h4><div class="path">${ls.map(([L,li])=>nodeHTML(L,li)).join("")}</div>
-    ${tx.length?`<h4>📖 טקסטים לתחנה הזאת</h4><div class="txlist">${tx.map(txTile).join("")}</div>`:""}
+    ${tx.length?`<h4>📖 טקסטים לתחנה הזאת</h4><div class="txlist">${foldList(tx.map(txTile),4,"טקסטים")}</div>`:""}
     <h4>🎪 לשחק עם המילים של התחנה</h4><p class="hint" style="text-align:right">המשחקים כאן לוקחים מילים רק מהשלבים של התחנה הזאת.</p>
-    <div class="gchips">${gl.map(g=>`<button class="gchip" data-act="${introOn(g.id,"SCOPE_W="+c.w+";"+g.run)}">${g.e} <b>${g.name}</b><span>${g.d}</span></button>`).join("")}</div></div>`;
+    <div class="gchips">${foldList(gl.map(g=>`<button class="gchip" data-act="${introOn(g.id,"SCOPE_W="+c.w+";"+g.run)}">${g.e} <b>${g.name}</b><span>${g.d}</span></button>`),4,"משחקים")}</div></div>`;
 }
 
 /* ==================================================================

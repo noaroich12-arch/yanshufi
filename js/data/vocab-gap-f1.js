@@ -12,7 +12,7 @@ boyfriend|n|חבר (זוגי)|Her boyfriend gave her flowers.
 girlfriend|n|חברה (זוגית)|His girlfriend is a singer.
 capital|n|בירה|Paris is the capital of France.
 career|n|קריירה|She has a career in music.
-club|n|מועדון|I go to the chess club.
+club|n|מועדון. גם: אלה|I go to the chess club.
 college|n|מכללה|My sister goes to college.
 dancing|n|ריקוד|Dancing is fun.
 description|n|תיאור|Write a description of your room.

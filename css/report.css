@@ -9,3 +9,6 @@
 .ptab{width:100%;border-collapse:collapse;font-size:1.15em}
 .ptab th,.ptab td{border:1px solid #999;padding:8px 10px;text-align:right}
 @media print{.ptab{font-size:14pt}.ptab td{height:2.2em}}
+
+/* טלפון צר: טבלת הדפסה לא רחבה מהמסך */
+@media screen and (max-width:480px){.ptab{font-size:1em}.ptab th,.ptab td{padding:6px;overflow-wrap:anywhere}}

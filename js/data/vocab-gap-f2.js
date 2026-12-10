@@ -189,5 +189,5 @@ volume|n|עוצמת קול, כרך|Turn down the volume.
 wealthy|adj|עשיר|A wealthy man gave money to the school.
 willing|adj|מוכן, מוכנה|I am willing to help.
 wire|n|חוט (חשמל, מתכת)|A wire connects the lamp.
-wound|n|פצע|The nurse cleans the wound.
+wound|n|פצע. גם: פיתל (עבר של wind, נהגה וָאונד)|The nurse cleans the wound.
 `;

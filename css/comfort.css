@@ -1,0 +1,23 @@
+/* comfort.css: מצב רגוע, הגדרות קריאה מורחבות ומסנני צבע (שלב 17 בתוכנית עבודה 2). המחלקות מוחלות על body מ-js/18ar-comfort.js. */
+body.calm .confetti, body.calm .plus { display: none !important; }
+/* "עוד": רשימה ארוכה במנות (js/18aw-calm-lists.js). הכפתור גדול, כהה וברור */
+.moreList { margin: 12px 0; }
+.moreList > summary { cursor: pointer; display: block; text-align: center; min-height: 44px; padding: 12px 14px; font-size: 1.1em; font-weight: bold; color: #1f1a14; background: #fff4e2; border: 2px solid #e0a84f; border-radius: 14px; list-style: none; }
+.moreList > summary::-webkit-details-marker { display: none; }
+.moreList[open] > summary { margin-bottom: 8px; background: #fffaf0; }
+/* בתוך רשת של כרטיסים: הכפתור על כל הרוחב, והכרטיסים הנוספים באותה רשת */
+.gchips > .moreList, .txlist > .moreList { grid-column: 1 / -1; }
+.gchips > .moreList[open] { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px; }
+.txlist > .moreList[open] { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 12px; }
+.moreList[open] > summary { grid-column: 1 / -1; }
+body.bg-cream { background: #fbf3df; }
+body.bg-cream #app, body.bg-cream .card { background-color: #fffaf0; }
+body.bg-dark { background: #1c1b22; color: #f2f0ea; }
+body.bg-dark #app, body.bg-dark .card, body.bg-dark .bubble { background-color: #2a2933; color: #f2f0ea; }
+body.bg-dark .btn.ghost, body.bg-dark .small, body.bg-dark .opt { color: #1c1b22; }
+body.tint-yellow #app { background-color: #fff9c4; }
+body.tint-blue #app { background-color: #e3f2fd; }
+body.tint-green #app { background-color: #e8f5e9; }
+body.tint-pink #app { background-color: #fde8ef; }
+body.sp-1 #app { line-height: 1.8; letter-spacing: .03em; }
+body.sp-2 #app { line-height: 2.1; letter-spacing: .06em; word-spacing: .15em; }

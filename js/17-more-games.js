@@ -57,8 +57,8 @@ function stationIntro(id){
   const what = c.kind==="letters"
     ? "1. לוחצים על אות, ושומעים את השם שלה ואת הצליל שלה.<br>2. עוברים אות אחרי אות, מ-A ועד Z.<br>3. בסוף יש משחקי אותיות קצרים."
     : c.adv
-    ? "1. <b>טקסטים:</b> קוראים את הטקסט כולו, ועונים על שאלות.<br>2. <b>מילים:</b> כרטיסיות ומשחקים עם 50 המילים של התחנה.<br>3. <b>דקדוק:</b> כרטיס חוק, ואחריו תרגול."
-    : "1. <b>שלבים:</b> בכל שלב יש חוק קריאה אחד. קוראים את החוק, ואז מילים ומשפטים בקול.<br>2. לוחצים 🎤 וקוראים, וינשופי מקשיב. אפשר גם לשמוע 🔊 ולהקליט את עצמך.<br>3. <b>טקסטים ומשחקים:</b> אחרי השלבים, קוראים טקסטים ומשחקים עם המילים של התחנה.";
+    ? "1. <b>טקסטים:</b> קוראים ועונים על שאלות.<br>2. <b>מילים:</b> כרטיסיות ומשחקים.<br>3. <b>דקדוק:</b> כרטיס חוק ותרגול."
+    : "1. <b>שלבים:</b> בכל שלב חוק קריאה אחד, ואז מילים ומשפטים בקול.<br>2. לוחצים 🎤 וקוראים, וינשופי מקשיב.<br>3. <b>אחרי השלבים:</b> טקסטים ומשחקים.";
   $app.innerHTML=`<div class="nav"><button class="small" data-act="goMap()">→ למפת האוצר</button><span class="hint">תחנה ${i}</span><span></span></div>
     <div class="card intro">
       <div style="text-align:center"><div class="bigdot" style="margin:0 auto">${c.e}</div><h2 style="margin:10px 0 4px">תחנה ${i}: ${c.t}</h2><p style="font-size:1.1em;margin:0">${c.sub}</p></div>
@@ -79,6 +79,7 @@ function showStation(id, skip){
   if(c.kind==="letters") prog=`${(save.letters||[]).length} מתוך 26 אותיות`;
   else if(c.adv){ const tx=(window.TEXTS||[]).filter(t=>t.w===c.w); prog=`${tx.filter(t=>txDone(t.id)).length} מתוך ${tx.length} טקסטים · ${vocabKnown(c.id)} מתוך ${((window.VOCAB||{})[c.id]||[]).length} מילים`; }
   else { const ls=chLevels(c); prog=`${ls.filter(([L])=>(save.stars[L.id]||0)>0).length} מתוך ${ls.length} שלבים`; }
+  if(typeof levelTag==="function" && levelTag(c.id)) prog+=" · "+levelTag(c.id);
   $app.innerHTML=`<div class="nav"><button class="small" data-act="goMap()">→ למפת האוצר</button><span class="hint">תחנה ${i} מתוך ${all.length-1}</span><span></span></div>
     <div class="card sthead"><div class="bigdot">${chState(c)==="done"?"✓":c.e}</div>
       <div><h2 style="margin:0">תחנה ${i}: ${c.t}</h2><p style="margin:6px 0">${c.sub}</p><p class="hint" style="text-align:right;margin:0">${prog}</p></div></div>
@@ -99,8 +100,10 @@ function showTools(){
     + bankCard()
     + `<div class="card" style="text-align:center">${owlSay("<b>מילים דומות אבל שונות</b> 👀 כמו <span class='en'>hat</span> ו-<span class='en'>hot</span>. אימון קצר של העין והאוזן, לאות האמצעית.")}
       <div class="row"><button class="btn alt" data-act="${introOn("pairs","startPairs()")}">👂👀 לאימון מילים דומות</button></div>${typeof confusionBlock==="function"?confusionBlock():""}</div>`
+    + `<details class="moreList"><summary>➕ עוד כלים: הזוגות שלי, חזרה להיום, מבחן מיון ומורה</summary>`
     + myPairsCard()
     + (typeof srsToolsCard==="function"?srsToolsCard():"") + (typeof ptToolsCard==="function"?ptToolsCard():"") + (typeof tgToolsCard==="function"?tgToolsCard():"")
+    + `</details>`
     + `<p class="legend">🎤 המיקרופון עובד ב-Edge או ב-Chrome כשיש אינטרנט. בפעם הראשונה הדפדפן ישאל אם מותר להשתמש בו, ולוחצים "אפשר".<br>מילה עם קו מנוקד ירוק היא <b>מילה שזוכרים בעל פה</b>, כמו the ו-is, כי היא לא לפי החוק.</p>`;
   window.scrollTo(0,0);
 }
